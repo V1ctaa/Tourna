@@ -1,0 +1,11 @@
+# Open research items (blueprint §46) — all OPEN
+- DLS27 actual availability, multiplayer modes, integration possibilities
+- Which mobile publishers permit result/account integrations
+- Anti-cheat / match-verification integrations for esports
+- Requirements for FIDE-rated event submissions
+- Licensable/importable professional rankings
+- Ugandan and international payment provider availability (MTN MoMo, Airtel Money, cards)
+- Legal requirements for prize payouts
+- Platform certificates vs recognised qualifications
+- Livestream/video embedding rights
+- Jurisdiction-specific privacy, payments, competition rules (incl. Uganda data protection)

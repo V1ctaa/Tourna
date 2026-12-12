@@ -1,0 +1,13 @@
+# Task <ID>
+- Parent:
+- Objective:
+- Assigned agent:
+- Reviewer (must differ):
+- Dependencies:
+- Research sources (registry IDs):
+- Expected outputs:
+- Acceptance criteria:
+- Test requirements:
+- Version:
+- Status: PROPOSED
+- Evidence:
