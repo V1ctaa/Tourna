@@ -1,0 +1,17 @@
+012 AutoTest Tournament 1407
+001    1      Test0001 Player0001               2626                             4.5    2     8 b 1     4 w +     3 w =     5 b 0     6 w 1     4 b =     2 w =
+001    2      Test0002 Player0002               2622                             4.5    3     9 w +     3 b =     5 w =     4 b 0     7 w 1    13 b 1     1 b =
+001    3      Test0003 Player0003               2598                             3.5    6    10 b 1     2 w =     1 b =     6 w =    12 b =     5 w 0     8 b =
+001    4      Test0004 Player0004               2572                             4.5    4    11 w 1     1 b -    12 b 1     2 w 1     5 b =     1 w =     6 b =
+001    5      Test0005 Player0005               2556                             5.0    1    12 b =     6 w 1     2 b =     1 w 1     4 w =     3 b 1    13 w =
+001    6      Test0006 Player0006               2453                             4.0    5    13 w 1     5 b 0     9 w 1     3 b =     1 b 0    10 w 1     4 w =
+001    7      Test0007 Player0007               2448                             3.0    9    14 b =    12 w 0    10 b =     8 w =     2 b 0     9 b 1    11 w =
+001    8      Test0008 Player0008               2438                             3.5    7     1 w 0    11 b =    13 w 0     7 b =     9 w 1    14 b 1     3 w =
+001    9      Test0009 Player0009               2364                             1.5   14     2 b -    14 w 1     6 b 0    11 b -     8 b 0     7 w 0    10 b =
+001   10      Test0010 Player0010               2339                             3.0   10     3 w 0    13 b =     7 w =    14 w =    11 b 1     6 b 0     9 w =
+001   11      Test0011 Player0011               2326                             3.0   11     4 b 0     8 w =    14 b 0     9 w +    10 w 0    12 w 1     7 b =
+001   12      Test0012 Player0012               2318                             2.5   13     5 w =     7 b 1     4 w 0    13 b =     3 w =    11 b 0    14 w 0
+001   13      Test0013 Player0013               2306                             3.5    8     6 b 0    10 w =     8 b 1    12 w =    14 b 1     2 w 0     5 b =
+001   14      Test0014 Player0014               2306                             3.0   12     7 w =     9 b 0    11 w 1    10 b =    13 w 0     8 w 0    12 b 1
+
+092 FIDE_DUTCH_2025

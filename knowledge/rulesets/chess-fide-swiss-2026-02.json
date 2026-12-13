@@ -1,0 +1,128 @@
+{
+  "rulesetId": "chess-fide-swiss-2026-02",
+  "gameId": 9,
+  "governingOrganisation": "FIDE",
+  "edition": "FIDE Swiss Rules (C.04.1, C.04.2, C.04.3) applied from 1 February 2026",
+  "effectiveDate": "2026-02-01",
+  "supersededDate": null,
+  "jurisdiction": "worldwide (FIDE-rated events)",
+  "competitionLevel": "FIDE-rated Swiss tournaments; recommended for others",
+  "sourceUrl": "https://handbook.fide.com/chapter/C0403202602",
+  "verificationStatus": "VERIFIED WITH LIMITATIONS",
+  "reviewStatus": "AUTHOR_CHECKED",
+  "reviewer": null,
+  "author": "Claude",
+  "revisionHistory": [
+    {
+      "date": "2026-12-13",
+      "change": "Initial record: Swiss rule editions and top-level principles only"
+    },
+    {
+      "date": "2026-12-13",
+      "change": "Read full C.04.3; resolved numbering conflict; added current-edition index finding, Dutch criteria summaries, reference-engine plan; logged forfeit-rematch assumption"
+    }
+  ],
+  "claims": [
+    {
+      "statement": "The updated FIDE Swiss Rules (including C.04.1 Basic Rules and C.04.3 FIDE (Dutch) System) came into effect on 1 February 2026; the previous edition applied from 1 July 2025.",
+      "classification": "VERIFIED",
+      "sources": [
+        "SRC-027",
+        "SRC-030"
+      ]
+    },
+    {
+      "statement": "Basic Swiss rules: two players may not meet more than once; no player receives the same colour three times in a row, though a pairing system may define exceptions; the number of rounds is declared beforehand.",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-028"
+      ],
+      "note": "Excerpts only; complete rule list and exceptions not read."
+    },
+    {
+      "statement": "A FIDE-rated Swiss tournament should use a published FIDE Swiss system; the arbiter declares which system and acceleration method (if any) was used when reporting.",
+      "classification": "VERIFIED",
+      "sources": [
+        "SRC-029"
+      ]
+    },
+    {
+      "statement": "FIDE Swiss systems must pair in an objective, reproducible way: different arbiters or FIDE-approved programs must reach identical pairings.",
+      "classification": "VERIFIED",
+      "sources": [
+        "SRC-029"
+      ],
+      "note": "This makes the Dutch system testable against independent reference pairings."
+    },
+    {
+      "statement": "The platform's Swiss module must therefore implement C.04.3 (Dutch) exactly and be verified against independent FIDE-derived reference tournaments; a self-invented pairing is not acceptable for FIDE-rated events.",
+      "classification": "PROPOSED",
+      "sources": [
+        "SRC-029"
+      ]
+    },
+    {
+      "statement": "FIDE-rated events are registered and reported through the organising national federation, not by a third-party platform; the platform should plan an export for arbiters, not direct FIDE submission.",
+      "classification": "PROPOSED",
+      "sources": [
+        "SRC-029"
+      ],
+      "note": "Based on older rating-regulation texts; confirm against the current regulations."
+    },
+    {
+      "statement": "Since the 1 February 2026 edition the handbook numbers the Swiss chapters as C.04.5 Double-Swiss, C.04.6 Swiss Team and C.04.7 Accelerated Systems; the earlier C.04.5 numbering for accelerated systems belongs to editions that applied until 31 January 2026.",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-035"
+      ],
+      "note": "Resolves the numbering conflict recorded on 2026-12-13 (earlier snapshots were simply older editions)."
+    },
+    {
+      "statement": "The handbook index lists the latest Laws of Chess as taking effect 1 January 2023, the latest Rating Regulations and Rapid & Blitz Rating Regulations as effective 1 March 2024, and the Play-Off and Tie-Break Regulations as effective 1 March 2026.",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-035"
+      ],
+      "note": "Index only; contents not read; the retrieved copy may lag. Rating-report and registration requirements remain UNVERIFIED."
+    },
+    {
+      "statement": "Dutch system ordering: for pairing, players are ordered by score, then by ascending tournament pairing number; a scoregroup is all players on the same score; brackets are paired from the top scoregroup down, with unpaired players moving down.",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-027"
+      ],
+      "note": "Terms and Definitions document not read."
+    },
+    {
+      "statement": "Dutch system absolute criteria: no rematch; no second pairing-allocated bye (or equivalent full-point unplayed round); non-topscorers with the same absolute colour preference must not meet. Quality criteria C6 to C21 then apply in descending priority (fewest downfloaters first, then colour, then float-history criteria).",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-027"
+      ],
+      "note": "Summary of C1 to C21; exact wording and the full colour-preference definitions must be implemented from the source text."
+    },
+    {
+      "statement": "Colour allocation for a pair is decided in this order: grant both preferences; grant the stronger preference (wider colour difference if both absolute); alternate from the most recent time the two had opposite colours; grant the higher-ranked player's preference; otherwise by parity of the higher-ranked player's pairing number against the drawn initial colour.",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-027"
+      ]
+    },
+    {
+      "statement": "A forfeited game (TRF result +/-) does not count as a meeting, so such players may be paired again; a double forfeit is possible.",
+      "classification": "ASSUMED",
+      "sources": [
+        "SRC-036"
+      ],
+      "note": "Inferred from bbpPairings behaviour in the generated corpus (swiss_p10_r5_s1005: players 9 and 10, forfeit in round 2, paired again in round 5). Confirm against FIDE C.04.1/C.04.2 and the TRF definitions."
+    },
+    {
+      "statement": "Verification plan: the Swiss module must reproduce, round by round, the pairings and colours in 57 reference tournaments generated by bbpPairings at a pinned commit, plus the checks in C.04.3; a second independent engine should be added before any claim of FIDE conformance.",
+      "classification": "PROPOSED",
+      "sources": [
+        "SRC-036"
+      ],
+      "note": "The reference engine's authors say it implements the same rules via weighted matching rather than the text's candidate enumeration; equivalence is their claim and is not independently confirmed."
+    }
+  ]
+}

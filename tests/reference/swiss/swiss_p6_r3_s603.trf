@@ -1,0 +1,9 @@
+012 AutoTest Tournament 603
+001    1      Test0001 Player0001               2612                             2.5    1     4 b =     6 w 1     5 b 1
+001    2      Test0002 Player0002               2586                             2.0    2     5 w 0     3 b 1     6 w 1
+001    3      Test0003 Player0003               2466                             0.5    5     6 b =     2 w 0     4 b 0
+001    4      Test0004 Player0004               2405                             2.0    3     1 w =     5 b =     3 w 1
+001    5      Test0005 Player0005               2352                             1.5    4     2 b 1     4 w =     1 w 0
+001    6      Test0006 Player0006               2326                             0.5    6     3 w =     1 b 0     2 b 0
+
+092 FIDE_DUTCH_2025

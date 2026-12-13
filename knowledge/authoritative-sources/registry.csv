@@ -1,22 +1,37 @@
-id,name,url,tier,scope,classification,reviewer,date_reviewed,game_version
-SRC-001,IFAB,https://www.theifab.com/,Tier1,Football,UNVERIFIED,,,
-SRC-002,FIFA,https://www.fifa.com/,Tier1,Football,UNVERIFIED,,,
-SRC-003,FIDE,https://www.fide.com/,Tier1,Chess,UNVERIFIED,,,
-SRC-004,First Touch Games,https://www.ftgames.com/,Tier1,DLS,UNVERIFIED,,,
-SRC-005,FIBA,https://www.fiba.basketball/,Tier1,Basketball,UNVERIFIED,,,
-SRC-006,World Rugby,https://www.world.rugby/,Tier1,Rugby,UNVERIFIED,,,
-SRC-007,FIVB,https://www.fivb.com/,Tier1,Volleyball,UNVERIFIED,,,
-SRC-008,ITF,https://www.itftennis.com/,Tier1,Tennis,UNVERIFIED,,,
-SRC-009,BWF,https://bwfbadminton.com/,Tier1,Badminton,UNVERIFIED,,,
-SRC-010,World Athletics,https://worldathletics.org/,Tier1,Athletics,UNVERIFIED,,,
-SRC-011,EA,https://www.ea.com/,Tier1,EA SPORTS FC,UNVERIFIED,,,
-SRC-012,KONAMI eFootball,https://www.konami.com/efootball/,Tier1,eFootball,UNVERIFIED,,,
-SRC-013,Rocket League,https://www.rocketleague.com/,Tier1,Rocket League,UNVERIFIED,,,
-SRC-014,Esports Charts,https://escharts.com/,Tier3,Esports popularity metrics,UNVERIFIED,,,
-SRC-015,Challonge,https://challonge.com/,Tier2,Formats/publishing,UNVERIFIED,,,
-SRC-016,Toornament,https://www.toornament.com/,Tier2,Multi-stage, API,UNVERIFIED,,,
-SRC-017,Battlefy,https://battlefy.com/,Tier2,Check-in, match pages,UNVERIFIED,,,
-SRC-018,start.gg,https://www.start.gg/,Tier2,Pools, venue ops,UNVERIFIED,,,
-SRC-019,FACEIT,https://www.faceit.com/,Tier2,Ladders, integrity,UNVERIFIED,,,
-SRC-020,TeamSnap,https://www.teamsnap.com/,Tier2,Sports registration,UNVERIFIED,,,
-SRC-021,TournamentSoftware,https://www.tournamentsoftware.com/,Tier2,Racket draws,UNVERIFIED,,,
+id,name,url,tier,scope,classification,reviewer,date_reviewed,game_version,notes
+SRC-001,IFAB,https://www.theifab.com/,Tier1,Football,VERIFIED WITH LIMITATIONS,"Claude (author, UNREVIEWED)",2026-12-13,Laws of the Game 2026/27,Edition and effective date confirmed from IFAB circulars and booklet. Law text not yet ingested into the rules library.
+SRC-002,FIFA,https://www.fifa.com/,Tier1,Football,UNVERIFIED,,,,Only used as a mirror of IFAB media releases this round.
+SRC-003,FIDE,https://www.fide.com/,Tier1,Chess,VERIFIED WITH LIMITATIONS,"Claude (author, UNREVIEWED)",2026-12-13,Swiss Rules effective 2026-02-01,Swiss rules edition verified. Current Laws of Chess edition and Rating Regulations edition NOT established.
+SRC-004,First Touch Games,https://www.ftgames.com/,Tier1,DLS,UNVERIFIED,,,,No first-party page could be retrieved. Only App Store snapshots and third-party sites seen.
+SRC-005,FIBA,https://www.fiba.basketball/,Tier1,Basketball,UNVERIFIED,,,,
+SRC-006,World Rugby,https://www.world.rugby/,Tier1,Rugby,UNVERIFIED,,,,
+SRC-007,FIVB,https://www.fivb.com/,Tier1,Volleyball,UNVERIFIED,,,,
+SRC-008,ITF,https://www.itftennis.com/,Tier1,Tennis,UNVERIFIED,,,,
+SRC-009,BWF,https://bwfbadminton.com/,Tier1,Badminton,UNVERIFIED,,,,
+SRC-010,World Athletics,https://worldathletics.org/,Tier1,Athletics,UNVERIFIED,,,,
+SRC-011,EA,https://www.ea.com/,Tier1,EA SPORTS FC,UNVERIFIED,,,,
+SRC-012,KONAMI eFootball,https://www.konami.com/efootball/,Tier1,eFootball,UNVERIFIED,,,,
+SRC-013,Rocket League,https://www.rocketleague.com/,Tier1,Rocket League,UNVERIFIED,,,,
+SRC-014,Esports Charts,https://escharts.com/,Tier3,Esports popularity metrics,UNVERIFIED,,,,
+SRC-015,Challonge,https://challonge.com/,Tier2,Formats/publishing,UNVERIFIED,,,,
+SRC-016,Toornament,https://www.toornament.com/,Tier2,"Multi-stage, API",UNVERIFIED,,,,
+SRC-017,Battlefy,https://battlefy.com/,Tier2,"Check-in, match pages",UNVERIFIED,,,,
+SRC-018,start.gg,https://www.start.gg/,Tier2,"Pools, venue ops",UNVERIFIED,,,,
+SRC-019,FACEIT,https://www.faceit.com/,Tier2,"Ladders, integrity",UNVERIFIED,,,,
+SRC-020,TeamSnap,https://www.teamsnap.com/,Tier2,Sports registration,UNVERIFIED,,,,
+SRC-021,TournamentSoftware,https://www.tournamentsoftware.com/,Tier2,Racket draws,UNVERIFIED,,,,
+SRC-022,IFAB Circular 32 (31 Mar 2026),https://downloads.theifab.com/downloads/circular-32?l=en,Tier1,"Football: 2026/27 changes, effective date",VERIFIED,"Claude (author, UNREVIEWED)",2026-12-13,Laws of the Game 2026/27,States effective 1 July 2026; competitions starting earlier may adopt early or delay until the next competition start.
+SRC-023,IFAB Laws of the Game 2026/27 booklet,https://downloads.theifab.com/downloads/laws-of-the-game-202627-double-pages?l=en,Tier1,Football: full Laws,VERIFIED WITH LIMITATIONS,"Claude (author, UNREVIEWED)",2026-12-13,Laws of the Game 2026/27,Cover confirms 'Effective from 1st July 2026'. Only excerpts seen; not ingested.
+SRC-024,IFAB Circular 33 (19 May 2026),https://downloads.theifab.com/downloads/circular-33?l=en,Tier1,Football: additional changes to Laws 3 and 7,VERIFIED,"Claude (author, UNREVIEWED)",2026-12-13,Laws of the Game 2026/27,Approved 28 Apr 2026; applies to competitions starting on/after 1 Jul 2026. Not in the printed booklet.
+SRC-025,IFAB Circular 34 (27 Jul 2026),https://downloads.theifab.com/downloads/circular-34?l=en,Tier1,"Football: clarifications, GK-injury trials, VAR protocol",VERIFIED WITH LIMITATIONS,"Claude (author, UNREVIEWED)",2026-12-13,Laws of the Game 2026/27,Only the opening was seen. Content must be read before the rules library is built.
+SRC-026,IFAB General modifications (national FAs),https://www.theifab.com/laws/latest/general-modifications/,Tier1,Football: organiser modifications to organisational Laws,VERIFIED WITH LIMITATIONS,"Claude (author, UNREVIEWED)",2026-12-13,Laws of the Game 2026/27,Confirms national FAs may modify some organisational Laws. The exact list was not retrieved.
+SRC-027,FIDE Handbook C.04.3 FIDE (Dutch) System,https://handbook.fide.com/chapter/C0403202602,Tier1,Chess: Swiss pairing,VERIFIED WITH LIMITATIONS,"Claude (author, UNREVIEWED)",2026-12-13,Applied from 2026-02-01 (approved 2025-10-28),"FULL text of C.04.3 (articles 0-5) read on 2026-12-13. Not read: the separate Terms and Definitions document (tec.fide.com), and the full C.04.1 / C.04.2 texts."
+SRC-028,FIDE Handbook C.04.1 Basic rules for Swiss Systems,https://doc.fide.com/docs/DOC/2025_3FC/CM3-202517.pdf,Tier1,Chess: Swiss basic rules,VERIFIED WITH LIMITATIONS,"Claude (author, UNREVIEWED)",2026-12-13,Applied from 2026-02-01,Excerpts seen only: no repeat pairings; no player gets the same colour three times in a row (systems may define exceptions). Full text not read.
+SRC-029,FIDE Handbook C.04.2 General handling rules,https://handbook.fide.com/chapter/GeneralHandlingRulesForSwissTournaments202602,Tier1,"Chess: Swiss handling, reporting",VERIFIED WITH LIMITATIONS,"Claude (author, UNREVIEWED)",2026-12-13,Applied from 2026-02-01,FIDE-rated Swiss events should use a published FIDE Swiss system; the arbiter declares the system when reporting; different arbiters/programs must be able to reach identical pairings.
+SRC-030,FIDE news: Swiss Rules effective 1 Feb 2026,https://www.fide.com/fide-reminds-organizers-and-arbiters-of-updated-swiss-rules-effective-from-february-1-2026/,Tier1,Chess: confirms edition dates,VERIFIED,"Claude (author, UNREVIEWED)",2026-12-13,Swiss Rules 2026-02-01,Confirms C.04.1 and C.04.3 amendments came into effect 1 Feb 2026.
+SRC-031,Apple App Store: Dream League Soccer,https://apps.apple.com/us/app/-/id1462911602,Tier1,DLS: store listing (cached snapshot),VERIFIED WITH LIMITATIONS,"Claude (author, UNREVIEWED)",2026-12-13,Snapshot titled 'Dream League Soccer 2026',Store listing is first-party but the snapshot date is unknown and the title shown is 2026. States the game requires an internet connection.
+SRC-032,dls27.me (fan site),https://dls27.me/release-status/,Tier4,DLS27 release claims,CONFLICTING,,,,"Claims DLS 27 live, build 27.010. Unofficial."
+SRC-033,fifaworldcupnews.com,https://www.fifaworldcupnews.com/dream-league-soccer-2027-dls-27/,Tier4,DLS27 release claims,CONFLICTING,,,,"Claims release 8 Dec 2026, build 27.020. Conflicts with dls27.me build number. Unofficial."
+SRC-034,dreamleaguesoccer2027game.wiki,https://dreamleaguesoccer2027game.wiki/news/dls-27-release-date/,Tier4,DLS27 release claims,CONFLICTING,,,,States no release as of 10 Nov 2026 with store titles still 2026. Unofficial.
+SRC-035,FIDE Handbook contents index (stored copy retrieved 2026-12-12),https://handbook.fide.com/chapter/C0403202602,Tier1,Chess: which editions the handbook lists as current,VERIFIED WITH LIMITATIONS,"Claude (author, UNREVIEWED)",2026-12-13,Handbook index as retrieved,"Lists: Laws of Chess latest 'taking effect from 1 January 2023'; Rating Regulations 'from 1 March 2024'; Rapid and Blitz Rating Regs 'from 1 March 2024'; Play-Off and Tie-Break Regs 'from 1 March 2026'; C.04.5 Double-Swiss, C.04.6 Swiss Team, C.04.7 Accelerated Systems (all from 1 Feb 2026). Index only: contents of those documents not read, and the copy may lag the live site."
+SRC-036,"bbpPairings (independent Swiss engine, Apache-2.0)",https://github.com/BieremaBoyzProgramming/bbpPairings,Tier2,Chess: independent implementation used as a test oracle,VERIFIED WITH LIMITATIONS,"Claude (author, UNREVIEWED)",2026-12-13,commit 8f9e3c5ffdc4d7a08a33d31c6fb49b4e7acef4d5 (30 Jul 2026),"Its README says it implements the 2025 Dutch rules whose effective date was delayed to 2026, and that it supports TRF-2026. FIDE endorsement of this exact version was NOT verified. It is a third-party program, not FIDE text. Conformance to the Feb 2026 text has not been independently confirmed (a second engine such as JaVaFo would help)."

@@ -1,8 +1,8 @@
 # Open research items (blueprint §46) — all OPEN
-- DLS27 actual availability, multiplayer modes, integration possibilities
+- DLS27 actual availability, multiplayer modes, integration possibilities  — PARTLY RESEARCHED 2026-12-13: release status CONFLICTING (third-party only), no official API found; see stage0-football-chess-dls.md
 - Which mobile publishers permit result/account integrations
 - Anti-cheat / match-verification integrations for esports
-- Requirements for FIDE-rated event submissions
+- Requirements for FIDE-rated event submissions  — PARTLY RESEARCHED 2026-12-13: Swiss edition verified; current Laws of Chess and Rating Regulations editions NOT established
 - Licensable/importable professional rankings
 - Ugandan and international payment provider availability (MTN MoMo, Airtel Money, cards)
 - Legal requirements for prize payouts

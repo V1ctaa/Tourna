@@ -1,0 +1,27 @@
+012 AutoTest Tournament 2405
+001    1      Test0001 Player0001               2568                             4.5    1    13 b 1     8 w 1     6 b 1     2 w 1     3 b =
+001    2      Test0002 Player0002               2340                             3.0    6    14 w 1     7 b 1     3 w 1     1 b 0     5 w 0
+001    3      Test0003 Player0003               2302                             3.5    4    15 b 1    10 w 1     2 b 0    21 w 1     1 w =
+001    4      Test0004 Player0004               2270                             3.5    5    16 w 1     9 b 0     5 w =    13 b 1    12 w +
+001    5      Test0005 Player0005               2267                             4.0    2    17 b 1    12 w =     4 b =    10 w 1     2 b 1
+001    6      Test0006 Player0006               2253                             4.0    3    18 w 1    11 b 1     1 w 0    12 b 1     9 w 1
+001    7      Test0007 Player0007               2164                             2.5   10    19 b 1     2 w 0    13 b =    15 w =     8 b =
+001    8      Test0008 Player0008               2138                             3.0    7    20 w 1     1 b 0    11 w 1     9 b =     7 w =
+001    9      Test0009 Player0009               2130                             2.5   11    21 b 1     4 w 1    12 b 0     8 w =     6 b 0
+001   10      Test0010 Player0010               2085                             3.0    8    22 w 1     3 b 0    19 w 1     5 b 0    15 w 1
+001   11      Test0011 Player0011               2059                             3.0    9    23 b 1     6 w 0     8 b 0    17 w 1    21 b 1
+001   12      Test0012 Player0012               2057                             2.5   12    24 w +     5 b =     9 w 1     6 w 0     4 b -
+001   13      Test0013 Player0013               1958                             2.5   13     1 w 0    20 b 1     7 w =     4 w 0    17 b 1
+001   14      Test0014 Player0014               1899                             2.5   14     2 b 0    19 w 0    23 b 1    20 w =    24 b 1
+001   15      Test0015 Player0015               1886                             2.0   15     3 w 0    22 b =    24 w 1     7 b =    10 b 0
+001   16      Test0016 Player0016               1883                             1.0   22     4 b 0    21 w 0    20 b 0    22 b =    18 w =
+001   17      Test0017 Player0017               1856                             1.5   20     5 w 0    24 b =    22 w 1    11 b 0    13 w 0
+001   18      Test0018 Player0018               1813                             1.5   21     6 b 0    23 w =    21 b 0    24 w =    16 b =
+001   19      Test0019 Player0019               1782                             2.0   16     7 w 0    14 b 1    10 b 0    23 w =    20 b =
+001   20      Test0020 Player0020               1770                             2.0   17     8 b 0    13 w 0    16 w 1    14 b =    19 w =
+001   21      Test0021 Player0021               1739                             2.0   18     9 w 0    16 b 1    18 w 1     3 b 0    11 w 0
+001   22      Test0022 Player0022               1726                             2.0   19    10 b 0    15 w =    17 b 0    16 w =    23 b 1
+001   23      Test0023 Player0023               1724                             1.0   23    11 w 0    18 b =    14 w 0    19 b =    22 w 0
+001   24      Test0024 Player0024               1596                             1.0   24    12 b -    17 w =    15 b 0    18 b =    14 w 0
+
+092 FIDE_DUTCH_2025

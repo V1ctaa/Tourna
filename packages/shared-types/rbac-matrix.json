@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "scopes": ["platform", "organisation", "team"],
+  "permissions": {
+    "user.manage": "Suspend, verify and administer user accounts",
+    "audit.read": "Read the audit trail",
+    "org.manage": "Edit organisation profile and settings",
+    "org.members.manage": "Invite, approve and remove organisation members",
+    "tournament.create": "Create tournaments",
+    "tournament.manage": "Edit tournament configuration, fixtures and registrations",
+    "tournament.publish": "Publish or unpublish a tournament",
+    "tournament.view_private": "View private tournaments and drafts",
+    "match.score": "Record live match events and submit official scores",
+    "match.verify": "Verify a submitted result",
+    "match.revise": "Create a result revision (requires reason; original is preserved)",
+    "match.dispute.submit": "Open a dispute on a match the actor took part in",
+    "match.dispute.resolve": "Decide a dispute",
+    "team.create": "Create a team",
+    "team.manage": "Manage team roster, invitations and registrations",
+    "training.programme.create": "Create training programmes"
+  },
+  "roles": {
+    "platform_admin": { "scope": "platform", "permissions": ["user.manage", "audit.read", "tournament.view_private", "match.revise", "match.dispute.resolve"] },
+    "organiser": { "scope": "organisation", "permissions": ["org.manage", "org.members.manage", "tournament.create", "tournament.manage", "tournament.publish", "tournament.view_private", "audit.read"] },
+    "tournament_supervisor": { "scope": "organisation", "permissions": ["tournament.manage", "tournament.view_private", "match.verify", "match.revise", "match.dispute.resolve"] },
+    "official": { "scope": "organisation", "permissions": ["match.score", "match.verify"] },
+    "team_manager": { "scope": "team", "permissions": ["team.manage", "match.dispute.submit"] },
+    "player": { "scope": "platform", "permissions": ["team.create", "match.dispute.submit"] },
+    "coach": { "scope": "platform", "permissions": ["team.create", "training.programme.create"] },
+    "spectator": { "scope": "platform", "permissions": [] }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "rulesetId": "football-ifab-2026-27",
+  "gameId": 1,
+  "governingOrganisation": "IFAB",
+  "edition": "Laws of the Game 2026/27",
+  "effectiveDate": "2026-07-01",
+  "supersededDate": null,
+  "jurisdiction": "worldwide",
+  "competitionLevel": "all (organiser modifications permitted where IFAB allows)",
+  "sourceUrl": "https://downloads.theifab.com/downloads/circular-32?l=en",
+  "verificationStatus": "VERIFIED WITH LIMITATIONS",
+  "reviewStatus": "AUTHOR_CHECKED",
+  "reviewer": null,
+  "author": "Claude",
+  "revisionHistory": [
+    {
+      "date": "2026-12-13",
+      "change": "Initial record from IFAB circulars 32-34 and booklet cover; law text not ingested"
+    }
+  ],
+  "claims": [
+    {
+      "statement": "The 2026/27 Laws of the Game take effect on 1 July 2026.",
+      "classification": "VERIFIED",
+      "sources": [
+        "SRC-022",
+        "SRC-023"
+      ]
+    },
+    {
+      "statement": "Competitions that start before 1 July 2026 may apply the changes early, or delay them until the start of their next competition.",
+      "classification": "VERIFIED",
+      "sources": [
+        "SRC-022"
+      ]
+    },
+    {
+      "statement": "Additional changes to Laws 3 and 7 (players covering their mouths) were approved 28 April 2026 and apply to competitions starting on or after 1 July 2026; they are not in the printed booklet.",
+      "classification": "VERIFIED",
+      "sources": [
+        "SRC-024"
+      ],
+      "note": "Platform rules library must not rely on the booklet alone."
+    },
+    {
+      "statement": "A further circular (27 July 2026) clarifies the 2026/27 Laws and reports trials on tactical goalkeeper injuries and the VAR protocol.",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-025"
+      ],
+      "note": "Body of circular not read."
+    },
+    {
+      "statement": "National FAs, confederations and FIFA may modify certain organisational Laws; the Laws are otherwise not to be changed without IFAB permission.",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-026"
+      ],
+      "note": "The permitted-modification list must be retrieved before organiser-level rule editing is built."
+    },
+    {
+      "statement": "Specific rule content (substitution procedure, time-limited substitutions, countdown protocols, tie-break procedures) has NOT been ingested.",
+      "classification": "UNVERIFIED",
+      "sources": [],
+      "note": "Do not present any specific football rule as official until ingested."
+    }
+  ]
+}

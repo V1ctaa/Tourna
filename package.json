@@ -1,12 +1,18 @@
 {
   "name": "global-arena",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@9.12.0",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
   },
   "scripts": {
-    "test": "echo \"No tests yet (Stage 0)\"",
-    "lint": "echo \"lint configured in Stage 1\""
+    "test": "node --test backend/identity/test/*.test.ts backend/competition-engine/test/*.test.ts backend/matches/test/*.test.ts backend/tournaments/test/*.test.ts scripts/test/validate-knowledge.test.js",
+    "db:seed:gen": "node scripts/migration/gen-rbac-seed.ts && node scripts/migration/gen-match-seed.ts && node scripts/migration/gen-games-seed.ts",
+    "test:db": "bash scripts/test/db-migration-test.sh && bash scripts/test/db-match-test.sh && bash scripts/test/db-tournament-test.sh",
+    "check": "node scripts/test/validate-catalogue.js && node scripts/test/validate-knowledge.js"
   }
 }

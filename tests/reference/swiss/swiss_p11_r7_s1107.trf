@@ -1,0 +1,14 @@
+012 AutoTest Tournament 1107
+001    1      Test0001 Player0001               2390                             5.5    1     6 w =     4 b 1     7 w =     8 w +     2 b 1     9 w =    10 b 1
+001    2      Test0002 Player0002               2213                             5.0    2     7 b 1    11 w 1     8 b =     6 w 1     1 w 0    10 b 1     9 b =
+001    3      Test0003 Player0003               2198                             4.5    3     8 w 0    10 b 1     4 w 0    11 b =  0000 - U     5 w +     6 w 1
+001    4      Test0004 Player0004               2167                             3.5    6     9 b =     1 w 0     3 b 1    10 w 0     5 b =  0000 - U     7 w =
+001    5      Test0005 Player0005               2151                             3.5    7    10 w 1     8 b 0     9 w =     7 b =     4 w =     3 b -  0000 - U
+001    6      Test0006 Player0006               2110                             4.5    4     1 b =     9 w 1    11 b +     2 b 0     8 w +     8 w 1     3 b 0
+001    7      Test0007 Player0007               2062                             3.5    8     2 w 0  0000 - U     1 b =     5 w =     9 b 0    11 w 1     4 b =
+001    8      Test0008 Player0008               2030                             3.0    9     3 b 1     5 w 1     2 w =     1 b -     6 b -     6 b 0    11 b =
+001    9      Test0009 Player0009               2000                             4.0    5     4 w =     6 b 0     5 b =  0000 - U     7 w 1     1 b =     2 w =
+001   10      Test0010 Player0010               1969                             3.0   10     5 b 0     3 w 0  0000 - U     4 b 1    11 w +     2 w 0     1 w 0
+001   11      Test0011 Player0011               1954                             2.0   11  0000 - U     2 b 0     6 w -     3 w =    10 b -     7 b 0     8 w =
+
+092 FIDE_DUTCH_2025

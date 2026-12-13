@@ -1,0 +1,52 @@
+{
+  "rulesetId": "dls-27-config",
+  "gameId": 21,
+  "governingOrganisation": "First Touch Games Ltd",
+  "edition": "Dream League Soccer 2027 (DLS 27) - existence and build not confirmed first-party",
+  "effectiveDate": null,
+  "supersededDate": null,
+  "jurisdiction": "worldwide (mobile)",
+  "competitionLevel": "community tournaments (no official tournament ruleset found)",
+  "sourceUrl": "https://apps.apple.com/us/app/-/id1462911602",
+  "verificationStatus": "CONFLICTING",
+  "reviewStatus": "AUTHOR_CHECKED",
+  "reviewer": null,
+  "author": "Claude",
+  "revisionHistory": [
+    {
+      "date": "2026-12-13",
+      "change": "Initial record: release status conflicting; no official tournament or API documentation found"
+    }
+  ],
+  "claims": [
+    {
+      "statement": "Third-party sites disagree on whether DLS 27 has shipped: one says it was not released as of 10 Nov 2026; others say it launched in early December 2026, giving different build numbers (27.010 vs 27.020).",
+      "classification": "CONFLICTING",
+      "sources": [
+        "SRC-032",
+        "SRC-033",
+        "SRC-034"
+      ],
+      "note": "All three are unofficial; no first-party announcement was retrieved."
+    },
+    {
+      "statement": "The cached App Store listing seen is titled 'Dream League Soccer 2026' and states the game requires an internet connection; its snapshot date is unknown.",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-031"
+      ]
+    },
+    {
+      "statement": "No official First Touch Games tournament ruleset, result-reporting API or account-verification integration was found.",
+      "classification": "UNVERIFIED",
+      "sources": [],
+      "note": "Absence of evidence from a limited search, not proof of absence."
+    },
+    {
+      "statement": "The platform will run DLS competitions through manual result submission with evidence, with the game version a free-text configurable field.",
+      "classification": "PROPOSED",
+      "sources": [],
+      "note": "Matches blueprint section 46 guidance. Disconnection and match-settings rules must be set by each organiser and labelled organiser-specific, not official."
+    }
+  ]
+}
