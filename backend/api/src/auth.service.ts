@@ -9,6 +9,7 @@ import { audit, sha256 } from './audit.ts';
 import { ApiError, isMinor } from './validation.ts';
 import type { LoginDto, RegisterDto } from './validation.ts';
 import { RateLimiter } from './ratelimit.ts';
+import { EmailVerificationService } from './email.service.ts';
 
 export interface AuthContext { actor: Actor; sessionId: string }
 export interface SessionResult { token: string; expiresAt: string }
@@ -20,7 +21,7 @@ export class AuthService {
   private registrations: RateLimiter;
   private dummyHash: Promise<string>;
 
-  constructor(@Inject(DB) private pool: Pool, @Inject(CONFIG) private cfg: ApiConfig) {
+  constructor(@Inject(DB) private pool: Pool, @Inject(CONFIG) private cfg: ApiConfig, @Inject(EmailVerificationService) private email: EmailVerificationService) {
     this.loginFailures = new RateLimiter(cfg.loginMaxFailures, cfg.loginWindowMs);
     this.loginIpFailures = new RateLimiter(cfg.loginIpMaxFailures, cfg.loginWindowMs);
     this.registrations = new RateLimiter(cfg.registerMaxPerIp, 60 * 60 * 1000);
@@ -51,6 +52,7 @@ export class AuthService {
       await c.query(`INSERT INTO user_profiles(user_id, username, display_name, country_code) VALUES ($1,$2,$3,$4)`, [userId, dto.username, dto.displayName, dto.countryCode ?? null]);
       await c.query(`INSERT INTO user_roles(user_id, role_code) VALUES ($1,'player')`, [userId]);
       const session = await this.createSession(c, userId, device);
+      await this.email.issue(c, userId, dto.email);
       await audit(c, { actorId: userId, action: 'user.register', entityType: 'user', entityId: userId, details: { minor, ipHash: sha256(ip) } });
       await c.query('COMMIT');
       return { userId, session };

@@ -39,7 +39,7 @@
         {
           "text": "Secure registration",
           "met": true,
-          "evidence": "POST /api/v1/auth/register: strict validation (unknown fields rejected), scrypt hashing, duplicate handling, minors flagged guardian_consent=pending, audited. Author-tested by 15 HTTP integration tests; NOT independently reviewed. Email verification not built."
+          "evidence": "POST /auth/register with strict validation, scrypt, duplicate handling, guardian-consent flag for minors, audit; email verification (single-use hashed tokens, expiry, supersede on resend, rate limit) queued through an outbox. 27 HTTP integration tests, author-tested; NOT independently reviewed. No mail provider is connected, so no real email is sent yet."
         },
         {
           "text": "Authentication",
@@ -54,7 +54,8 @@
       ],
       "notes": [
         "Minimum acceptance criteria are met by the author's own tests. Per the blueprint (36.4) the stage cannot be marked complete until someone other than the author reviews it.",
-        "Stage 1 scope (blueprint 37) still NOT built: MFA, email verification, organisation endpoints (tables exist), navigation/UI shell, idempotency keys, Redis-backed rate limiting, parental-consent workflow (flag only) and the Ugandan data-protection review."
+        "Built: auth, sessions, profiles, role grant/revoke, email verification (outbox only), organisations (create, public page, members add/remove/list with pagination, verify by admin, my organisations), membership-bound organisation roles enforced in the database.",
+        "Stage 1 scope (blueprint 37) still NOT built: MFA, navigation/UI shell, a mail delivery provider, idempotency keys, Redis-backed rate limiting, a real parental-consent workflow, Ugandan data-protection review."
       ],
       "independentReview": null
     },

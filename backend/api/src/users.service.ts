@@ -93,6 +93,12 @@ export class UsersService {
     if (t.status !== 'active') throw new ApiError(409, 'user_not_active', 'Roles can only be granted to active users.');
     if (['pending', 'denied'].includes(t.guardian_consent) && !ROLES_FOR_UNCONSENTED_MINORS.includes(dto.role))
       throw new ApiError(403, 'guardian_consent_required', 'This account needs guardian consent before it can hold that role.');
+    if (roleMatrix[dto.role].scope === 'organisation') {
+      const org = await this.pool.query('SELECT 1 FROM organisations WHERE id = $1', [dto.scopeId]);
+      if (!org.rowCount) throw new ApiError(400, 'validation_error', 'Request validation failed', { scopeId: 'organisation does not exist' });
+      const mem = await this.pool.query('SELECT 1 FROM organisation_members WHERE organisation_id = $1 AND user_id = $2 AND left_at IS NULL', [dto.scopeId, targetId]);
+      if (!mem.rowCount) throw new ApiError(409, 'not_a_member', 'Add the user to the organisation before granting an organisation role.');
+    }
     const c = await this.pool.connect();
     try {
       await c.query('BEGIN');

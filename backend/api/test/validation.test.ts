@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRegister, parseLogin, parsePatchMe, parseGrantRole, validDob, isMinor, ApiError } from '../src/validation.ts';
+import { parseRegister, parseLogin, parsePatchMe, parseGrantRole, parseCreateOrg, parseAddMember, parseVerifyEmail, parsePage, validDob, isMinor, ApiError } from '../src/validation.ts';
 import { RateLimiter } from '../src/ratelimit.ts';
 
 const good = { email: ' Ann@Example.COM ', password: 'a-long-password', username: 'ann_1', displayName: ' Ann ' };
@@ -46,4 +46,18 @@ test('rate limiter: blocks at the limit, reports retry time, expires, resets, sw
   t += 800; assert.equal(rl.check('k').allowed, true, 'oldest hit expired');
   rl.hit('k'); rl.hit('k'); rl.reset('k'); assert.equal(rl.check('k').allowed, true);
   rl.hit('a'); t += 5000; rl.sweep(); assert.equal(rl.size, 0);
+});
+
+test('organisation, member and token parsers; pagination bounds', () => {
+  assert.deepEqual(parseCreateOrg({ name: '  Kampala   Chess  Club ', kind: 'club', countryCode: 'ug' }), { name: 'Kampala Chess Club', kind: 'club', countryCode: 'UG' });
+  for (const bad of [{ name: 'x', kind: 'club' }, { name: 'Ok name', kind: 'nope' }, { name: 'Ok name', kind: 'club', owner: 'me' }, { kind: 'club' }, { name: '   ', kind: 'club' }])
+    assert.ok(fields(() => parseCreateOrg(bad)), JSON.stringify(bad));
+  assert.deepEqual(parseAddMember({ userId: '11111111-1111-1111-1111-111111111111' }), { userId: '11111111-1111-1111-1111-111111111111' });
+  assert.ok(fields(() => parseAddMember({ userId: 'x' }))!.userId);
+  assert.deepEqual(parseVerifyEmail({ token: 'A'.repeat(43) }), { token: 'A'.repeat(43) });
+  for (const t of ['short', 'has spaces in it but is long enough!!', 5, undefined]) assert.ok(fields(() => parseVerifyEmail({ token: t })), String(t));
+  assert.deepEqual(parsePage(undefined, undefined), { limit: 20, cursor: null });
+  assert.deepEqual(parsePage('100', '11111111-1111-1111-1111-111111111111'), { limit: 100, cursor: '11111111-1111-1111-1111-111111111111' });
+  for (const l of ['0', '101', '1.5', 'abc', '-1']) assert.ok(fields(() => parsePage(l, undefined))!.limit, l);
+  assert.ok(fields(() => parsePage(undefined, 'nope'))!.cursor);
 });

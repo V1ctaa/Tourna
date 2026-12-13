@@ -5,6 +5,9 @@ export interface ApiConfig {
   loginIpMaxFailures: number;    // failed logins per ip in the window
   loginWindowMs: number;
   registerMaxPerIp: number;      // registrations per ip per hour
+  emailTokenTtlHours: number;
+  resendMaxPerHour: number;
+  orgCreateMaxPerDay: number;
 }
 export const CONFIG = Symbol('CONFIG');
 export const DB = Symbol('DB');
@@ -17,5 +20,8 @@ export function configFromEnv(env = process.env): ApiConfig {
     loginIpMaxFailures: n('ARENA_LOGIN_IP_MAX_FAILURES', 30),
     loginWindowMs: n('ARENA_LOGIN_WINDOW_MS', 15 * 60 * 1000),
     registerMaxPerIp: n('ARENA_REGISTER_MAX_PER_IP', 10),
+    emailTokenTtlHours: n('ARENA_EMAIL_TOKEN_TTL_HOURS', 24),
+    resendMaxPerHour: n('ARENA_RESEND_MAX_PER_HOUR', 3),
+    orgCreateMaxPerDay: n('ARENA_ORG_CREATE_MAX_PER_DAY', 5),
   };
 }

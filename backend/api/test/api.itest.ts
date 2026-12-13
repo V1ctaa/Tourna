@@ -168,6 +168,9 @@ test('role management: authorisation, organisation isolation, no privilege escal
   const orgA = await makeOrg(); const orgB = await makeOrg();
   const alice = await signUp(); const bob = await signUp(); const carol = await signUp();
   const grant = (token: string | undefined, id: string, body: unknown) => api('POST', `/api/v1/users/${id}/roles`, { token, body });
+  // Organisation roles need active membership (blueprint rule 6): alice and bob belong to A, nobody has joined B.
+  await db.query('INSERT INTO organisation_members(organisation_id, user_id) SELECT $1, unnest($2::uuid[])', [orgA, [alice.id, bob.id]]);
+  assert.equal((await grant(admin.token, carol.id, { role: 'organiser', scopeId: orgA })).json.error.code, 'not_a_member', 'a non-member cannot be given an organisation role');
 
   assert.equal((await grant(undefined, alice.id, { role: 'organiser', scopeId: orgA })).status, 401);
   assert.equal((await grant(bob.token, alice.id, { role: 'organiser', scopeId: orgA })).status, 403, 'a plain player cannot grant');

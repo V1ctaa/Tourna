@@ -106,3 +106,40 @@ export function parseGrantRole(body: unknown): GrantRoleDto {
   finish(e);
   return { role: role!, scopeId };
 }
+
+export const ORG_KINDS = ['club', 'gaming_org', 'school', 'university', 'community', 'federation', 'national_association', 'organiser', 'academy', 'corporate'] as const;
+export interface CreateOrgDto { name: string; kind: (typeof ORG_KINDS)[number]; countryCode?: string }
+export function parseCreateOrg(body: unknown): CreateOrgDto {
+  const e: Record<string, string> = {};
+  const o = obj(body, ['name', 'kind', 'countryCode'], e);
+  const name = str(o, 'name', e, { required: true, min: 2, max: 100 });
+  const kind = str(o, 'kind', e, { required: true, max: 30 });
+  if (kind !== undefined && !(ORG_KINDS as readonly string[]).includes(kind)) e.kind = `must be one of: ${ORG_KINDS.join(', ')}`;
+  const cc = str(o, 'countryCode', e, { min: 2, max: 2, pattern: /^[A-Za-z]{2}$/, patternMsg: 'must be a 2-letter country code' });
+  if (name !== undefined && name.trim().length < 2) e.name = 'must be at least 2 characters';
+  finish(e);
+  return { name: name!.trim().replace(/\s+/g, ' '), kind: kind as CreateOrgDto['kind'], countryCode: cc?.toUpperCase() };
+}
+export function parseAddMember(body: unknown): { userId: string } {
+  const e: Record<string, string> = {};
+  const o = obj(body, ['userId'], e);
+  if (!isUuid(o.userId)) e.userId = 'must be a UUID';
+  finish(e);
+  return { userId: o.userId as string };
+}
+export function parseVerifyEmail(body: unknown): { token: string } {
+  const e: Record<string, string> = {};
+  const o = obj(body, ['token'], e);
+  const token = str(o, 'token', e, { required: true, min: 20, max: 200, pattern: /^[A-Za-z0-9_-]+$/, patternMsg: 'invalid token' });
+  finish(e);
+  return { token: token! };
+}
+export function parsePage(limit: unknown, cursor: unknown): { limit: number; cursor: string | null } {
+  const e: Record<string, string> = {};
+  let l = 20;
+  if (limit !== undefined) { const n = Number(limit); if (!Number.isInteger(n) || n < 1 || n > 100) e.limit = 'must be an integer from 1 to 100'; else l = n; }
+  let c: string | null = null;
+  if (cursor !== undefined) { if (isUuid(cursor)) c = cursor; else e.cursor = 'invalid cursor'; }
+  finish(e);
+  return { limit: l, cursor: c };
+}

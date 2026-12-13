@@ -8,8 +8,10 @@ import { createPool } from './db.ts';
 import type { Pool } from './db.ts';
 import { AuthService } from './auth.service.ts';
 import { UsersService } from './users.service.ts';
+import { OrganisationsService } from './orgs.service.ts';
+import { EmailVerificationService } from './email.service.ts';
 import { AuthGuard, OptionalAuthGuard } from './auth.guard.ts';
-import { AuthController, UsersController } from './controllers.ts';
+import { AuthController, OrganisationsController, UsersController } from './controllers.ts';
 import { ApiError } from './validation.ts';
 
 /** One error shape for everything: { error: { code, message, fields? } }. Internal details are never returned. */
@@ -40,8 +42,8 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
 export function buildModule(cfg: ApiConfig, pool: Pool) {
   @Module({
-    controllers: [AuthController, UsersController],
-    providers: [{ provide: CONFIG, useValue: cfg }, { provide: DB, useValue: pool }, AuthService, UsersService, AuthGuard, OptionalAuthGuard],
+    controllers: [AuthController, UsersController, OrganisationsController],
+    providers: [{ provide: CONFIG, useValue: cfg }, { provide: DB, useValue: pool }, EmailVerificationService, AuthService, UsersService, OrganisationsService, AuthGuard, OptionalAuthGuard],
   })
   class AppModule {}
   return AppModule;

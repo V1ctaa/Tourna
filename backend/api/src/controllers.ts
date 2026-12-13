@@ -1,16 +1,18 @@
-import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Patch, Post, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service.ts';
 import { UsersService } from './users.service.ts';
+import { OrganisationsService } from './orgs.service.ts';
+import { EmailVerificationService } from './email.service.ts';
 import { AuthGuard, OptionalAuthGuard } from './auth.guard.ts';
 import type { AuthedRequest } from './auth.guard.ts';
-import { ApiError, isUuid, parseGrantRole, parseLogin, parsePatchMe, parseRegister } from './validation.ts';
+import { ApiError, isUuid, parseAddMember, parseCreateOrg, parseGrantRole, parseLogin, parsePage, parsePatchMe, parseRegister, parseVerifyEmail } from './validation.ts';
 
 const need = (req: AuthedRequest) => req.auth!;
 const uuidParam = (v: string, name: string) => { if (!isUuid(v)) throw new ApiError(400, 'validation_error', 'Request validation failed', { [name]: 'must be a UUID' }); return v; };
 
 @Controller('api/v1/auth')
 export class AuthController {
-  constructor(@Inject(AuthService) private auth: AuthService, @Inject(UsersService) private users: UsersService) {}
+  constructor(@Inject(AuthService) private auth: AuthService, @Inject(UsersService) private users: UsersService, @Inject(EmailVerificationService) private email: EmailVerificationService) {}
 
   @Post('register')
   @HttpCode(201)
@@ -27,6 +29,15 @@ export class AuthController {
     const r = await this.auth.login(dto, req.ip ?? 'unknown');
     return { token: r.session.token, expiresAt: r.session.expiresAt, user: await this.users.me(r.userId) };
   }
+
+  @Post('verify-email')
+  @HttpCode(204)
+  async verifyEmail(@Body() body: unknown) { await this.email.verify(parseVerifyEmail(body).token); }
+
+  @Post('resend-verification')
+  @UseGuards(AuthGuard)
+  @HttpCode(204)
+  async resend(@Req() req: AuthedRequest) { await this.email.resend(need(req).actor.userId); }
 
   @Post('logout')
   @UseGuards(AuthGuard)
@@ -62,5 +73,46 @@ export class UsersController {
   @HttpCode(204)
   async revoke(@Param('id') id: string, @Param('assignmentId') assignmentId: string, @Req() req: AuthedRequest) {
     await this.users.revokeRole(need(req).actor, uuidParam(id, 'id'), uuidParam(assignmentId, 'assignmentId'));
+  }
+}
+
+@Controller('api/v1/organisations')
+export class OrganisationsController {
+  constructor(@Inject(OrganisationsService) private orgs: OrganisationsService) {}
+
+  @Post()
+  @UseGuards(AuthGuard)
+  @HttpCode(201)
+  create(@Body() body: unknown, @Req() req: AuthedRequest) { return this.orgs.create(need(req).actor, parseCreateOrg(body)); }
+
+  @Get('mine')
+  @UseGuards(AuthGuard)
+  mine(@Req() req: AuthedRequest) { return this.orgs.mine(need(req).actor.userId); }
+
+  @Get(':id')
+  get(@Param('id') id: string) { return this.orgs.get(uuidParam(id, 'id')); }
+
+  @Post(':id/verify')
+  @UseGuards(AuthGuard)
+  @HttpCode(200)
+  verify(@Param('id') id: string, @Req() req: AuthedRequest) { return this.orgs.verify(need(req).actor, uuidParam(id, 'id')); }
+
+  @Get(':id/members')
+  @UseGuards(AuthGuard)
+  members(@Param('id') id: string, @Query('limit') limit: string | undefined, @Query('cursor') cursor: string | undefined, @Req() req: AuthedRequest) {
+    const page = parsePage(limit, cursor);
+    return this.orgs.listMembers(need(req).actor, uuidParam(id, 'id'), page.limit, page.cursor);
+  }
+
+  @Post(':id/members')
+  @UseGuards(AuthGuard)
+  @HttpCode(201)
+  addMember(@Param('id') id: string, @Body() body: unknown, @Req() req: AuthedRequest) { return this.orgs.addMember(need(req).actor, uuidParam(id, 'id'), parseAddMember(body).userId); }
+
+  @Delete(':id/members/:userId')
+  @UseGuards(AuthGuard)
+  @HttpCode(204)
+  async removeMember(@Param('id') id: string, @Param('userId') userId: string, @Req() req: AuthedRequest) {
+    await this.orgs.removeMember(need(req).actor, uuidParam(id, 'id'), uuidParam(userId, 'userId'));
   }
 }
