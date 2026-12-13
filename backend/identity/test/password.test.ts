@@ -13,4 +13,7 @@ test('salts differ per hash', () => {
 test('short passwords rejected; malformed stored hash fails closed', () => {
   assert.throws(() => hashPassword('short'));
   assert.equal(verifyPassword('anything-long-enough', 'garbage'), false);
+  // Stored parameters scryptSync rejects (N not a power of two) must return false, not throw.
+  assert.equal(verifyPassword('anything-long-enough', 'scrypt$3$8$1$c2FsdA==$a2V5'), false);
+  assert.equal(verifyPassword('anything-long-enough', 'scrypt$131072$8$1$c2FsdA==$'), false);
 });
