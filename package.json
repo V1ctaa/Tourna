@@ -10,9 +10,10 @@
     "pg": "^8.13.0"
   },
   "scripts": {
-    "test": "node --test backend/identity/test/*.test.ts backend/competition-engine/test/*.test.ts backend/matches/test/*.test.ts backend/tournaments/test/*.test.ts scripts/test/validate-knowledge.test.js",
-    "db:seed:gen": "node scripts/migration/gen-rbac-seed.ts && node scripts/migration/gen-match-seed.ts && node scripts/migration/gen-games-seed.ts",
-    "test:db": "bash scripts/test/db-migration-test.sh && bash scripts/test/db-match-test.sh && bash scripts/test/db-tournament-test.sh",
-    "check": "node scripts/test/validate-catalogue.js && node scripts/test/validate-knowledge.js"
+    "test": "node --test backend/identity/test/*.test.ts backend/competition-engine/test/*.test.ts backend/matches/test/*.test.ts backend/tournaments/test/*.test.ts scripts/test/validate-knowledge.test.js scripts/test/validate-profiles.test.js",
+    "db:seed:gen": "node scripts/migration/gen-rbac-seed.ts && node scripts/migration/gen-match-seed.ts && node scripts/migration/gen-games-seed.ts && node scripts/migration/gen-rules-seed.ts",
+    "test:db": "bash scripts/test/db-migration-test.sh && bash scripts/test/db-match-test.sh && bash scripts/test/db-tournament-test.sh && bash scripts/test/db-rules-test.sh",
+    "check": "node scripts/test/validate-catalogue.js && node scripts/test/validate-knowledge.js && node scripts/test/validate-profiles.js",
+    "profiles:report": "node scripts/test/validate-profiles.js --report"
   }
 }

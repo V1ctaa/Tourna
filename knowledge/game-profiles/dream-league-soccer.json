@@ -1,0 +1,206 @@
+{
+  "gameId": 21,
+  "slug": "dream-league-soccer",
+  "name": "Dream League Soccer (DLS)",
+  "domain": "football-gaming",
+  "primaryAuthority": "First Touch Games",
+  "launchWave": 1,
+  "rulesetKeys": [
+    "dls-27-config"
+  ],
+  "sections": [
+    {
+      "n": 1,
+      "key": "introduction",
+      "title": "Game introduction",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 2,
+      "key": "history_governing_body",
+      "title": "History and governing body",
+      "status": "PROPOSED",
+      "content": "Primary research authority named in the blueprint: First Touch Games. History not yet researched.",
+      "sources": [],
+      "note": "From the blueprint's authority table, not yet checked against the authority's own site."
+    },
+    {
+      "n": 3,
+      "key": "objective",
+      "title": "Objective of the game",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 4,
+      "key": "equipment",
+      "title": "Equipment requirements",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 5,
+      "key": "playing_area",
+      "title": "Playing area requirements",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 6,
+      "key": "number_of_participants",
+      "title": "Number of participants",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 7,
+      "key": "configurations",
+      "title": "Individual and team configurations",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 8,
+      "key": "duration",
+      "title": "Game duration",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 9,
+      "key": "scoring_rules",
+      "title": "Scoring rules",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 10,
+      "key": "winning_conditions",
+      "title": "Winning conditions",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 11,
+      "key": "draw_conditions",
+      "title": "Draw conditions",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 12,
+      "key": "tie_break_procedures",
+      "title": "Tie-break procedures",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 13,
+      "key": "fouls_penalties",
+      "title": "Fouls and penalties",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 14,
+      "key": "substitutions",
+      "title": "Substitutions, where applicable",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 15,
+      "key": "disqualification_rules",
+      "title": "Disqualification rules",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 16,
+      "key": "referee_responsibilities",
+      "title": "Referee responsibilities",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 17,
+      "key": "tournament_regulations",
+      "title": "Tournament-specific regulations",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 18,
+      "key": "professional_standards",
+      "title": "Professional competition standards",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 19,
+      "key": "beginner_training",
+      "title": "Beginner training materials",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 20,
+      "key": "advanced_strategies",
+      "title": "Advanced strategies",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 21,
+      "key": "faq",
+      "title": "Frequently asked questions",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    },
+    {
+      "n": 22,
+      "key": "official_source_references",
+      "title": "Official source references",
+      "status": "CONFLICTING",
+      "content": "No first-party source retrieved. Third-party sources SRC-032, SRC-033, SRC-034 disagree on release status; SRC-031 is a cached store listing.",
+      "sources": []
+    },
+    {
+      "n": 23,
+      "key": "applicable_rules_edition",
+      "title": "Applicable rules edition",
+      "status": "CONFLICTING",
+      "content": "DLS 27 existence and build number not confirmed from a first-party source; the version is a free-text configurable field.",
+      "sources": []
+    },
+    {
+      "n": 24,
+      "key": "last_verification_date",
+      "title": "Last verification date",
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
+    }
+  ]
+}
