@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseRegister, parseLogin, parsePatchMe, parseGrantRole, validDob, isMinor, ApiError } from '../src/validation.ts';
+import { RateLimiter } from '../src/ratelimit.ts';
+
+const good = { email: ' Ann@Example.COM ', password: 'a-long-password', username: 'ann_1', displayName: ' Ann ' };
+const fields = (fn: () => unknown) => { try { fn(); } catch (e) { return (e as ApiError).fields; } return undefined; };
+
+test('register: normalises email/name/country; accepts optional fields', () => {
+  assert.deepEqual(parseRegister({ ...good, countryCode: 'ug', dateOfBirth: '2000-02-29' }),
+    { email: 'ann@example.com', password: 'a-long-password', username: 'ann_1', displayName: 'Ann', countryCode: 'UG', dateOfBirth: '2000-02-29' });
+});
+test('register: reports every problem at once, rejects unknown fields (no mass assignment)', () => {
+  const f = fields(() => parseRegister({ email: 'nope', password: 'short', username: 'x', displayName: '   ', role: 'platform_admin', status: 'active' }))!;
+  for (const k of ['email', 'password', 'username', 'displayName', 'role', 'status']) assert.ok(f[k], k);
+});
+test('register: body must be an object; wrong types rejected', () => {
+  for (const b of [null, [], 'x', 5]) assert.ok(fields(() => parseRegister(b))!._body);
+  assert.ok(fields(() => parseRegister({ ...good, email: 5 }))!.email);
+});
+test('dates: real, past, 1900+; leap days; minors computed by birthday', () => {
+  assert.equal(validDob('2000-02-29'), true); assert.equal(validDob('2001-02-29'), false); assert.equal(validDob('2099-01-01'), false);
+  assert.equal(validDob('1899-12-31'), false); assert.equal(validDob('2000-13-01'), false); assert.equal(validDob('01/02/2000'), false);
+  const today = new Date('2026-12-13T12:00:00Z');
+  assert.equal(isMinor('2008-12-13', today), false, '18th birthday today = adult');
+  assert.equal(isMinor('2008-12-14', today), true, 'turns 18 tomorrow = still minor');
+  assert.equal(isMinor(undefined, today), false);
+});
+test('login/patch/grant parsers', () => {
+  assert.deepEqual(parseLogin({ email: ' A@B.CO ', password: 'x' }), { email: 'a@b.co', password: 'x', device: undefined });
+  assert.ok(fields(() => parseLogin({ email: 'a@b.co' }))!.password);
+  assert.deepEqual(parsePatchMe({ visibility: 'public', countryCode: 'ke' }), { visibility: 'public', countryCode: 'KE' });
+  assert.ok(fields(() => parsePatchMe({}))!._body);
+  assert.ok(fields(() => parsePatchMe({ visibility: 'everyone' }))!.visibility);
+  assert.ok(fields(() => parsePatchMe({ status: 'active' }))!.status);
+  assert.deepEqual(parseGrantRole({ role: 'organiser', scopeId: '11111111-1111-1111-1111-111111111111' }), { role: 'organiser', scopeId: '11111111-1111-1111-1111-111111111111' });
+  assert.deepEqual(parseGrantRole({ role: 'player' }), { role: 'player', scopeId: null });
+  assert.ok(fields(() => parseGrantRole({ role: 'god' }))!.role);
+  assert.ok(fields(() => parseGrantRole({ role: 'organiser', scopeId: 'x' }))!.scopeId);
+});
+test('rate limiter: blocks at the limit, reports retry time, expires, resets, sweeps', () => {
+  let t = 0; const rl = new RateLimiter(3, 1000, () => t);
+  for (let i = 0; i < 3; i++) { assert.equal(rl.check('k').allowed, true); rl.hit('k'); t += 100; }
+  const blocked = rl.check('k'); assert.equal(blocked.allowed, false); assert.equal(blocked.retryAfterSec, 1);
+  assert.equal(rl.check('other').allowed, true, 'keys are independent');
+  t += 800; assert.equal(rl.check('k').allowed, true, 'oldest hit expired');
+  rl.hit('k'); rl.hit('k'); rl.reset('k'); assert.equal(rl.check('k').allowed, true);
+  rl.hit('a'); t += 5000; rl.sweep(); assert.equal(rl.size, 0);
+});

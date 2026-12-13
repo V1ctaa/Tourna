@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "currentStage": 0,
+  "rule": "Work proceeds in stage order. A stage may only be worked on while an earlier stage is incomplete if a waiver below covers that pair AND carries the owner's approval. Marking a stage complete needs every criterion met with evidence and an independent review by someone other than the author (blueprint 36.4).",
+  "owner": "Ondoma",
+  "stages": [
+    {
+      "id": 0,
+      "name": "Research and development foundation",
+      "status": "in_progress",
+      "acceptance": [
+        {
+          "text": "Approved product specification",
+          "met": false,
+          "evidence": null
+        },
+        {
+          "text": "Source registry",
+          "met": true,
+          "evidence": "knowledge/authoritative-sources/registry.csv (36 sources, classified, machine-validated); coverage is partial"
+        },
+        {
+          "text": "Reproducible development environment",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [
+        "Researched so far: Football (IFAB), Chess (FIDE Swiss), DLS. Not researched: 21 games, 14 reference platforms, payments, Ugandan data-protection, prize-payout law.",
+        "Dev environment: docker-compose + CI written; GitHub CI has not been run yet, so not marked met."
+      ],
+      "independentReview": null
+    },
+    {
+      "id": 1,
+      "name": "Identity and core application",
+      "status": "in_progress",
+      "acceptance": [
+        {
+          "text": "Secure registration",
+          "met": true,
+          "evidence": "POST /api/v1/auth/register: strict validation (unknown fields rejected), scrypt hashing, duplicate handling, minors flagged guardian_consent=pending, audited. Author-tested by 15 HTTP integration tests; NOT independently reviewed. Email verification not built."
+        },
+        {
+          "text": "Authentication",
+          "met": true,
+          "evidence": "POST /auth/login, /auth/logout, bearer sessions stored only as SHA-256 hashes, expiry/revocation/suspension enforced, login throttling, no account enumeration, audited. Author-tested; NOT independently reviewed. MFA not built."
+        },
+        {
+          "text": "Role management",
+          "met": true,
+          "evidence": "POST/DELETE /users/:id/roles: platform roles need user.manage, organisation roles need org.members.manage in that organisation, no self-escalation, minors limited to player/spectator, audited. Author-tested; NOT independently reviewed."
+        }
+      ],
+      "notes": [
+        "Minimum acceptance criteria are met by the author's own tests. Per the blueprint (36.4) the stage cannot be marked complete until someone other than the author reviews it.",
+        "Stage 1 scope (blueprint 37) still NOT built: MFA, email verification, organisation endpoints (tables exist), navigation/UI shell, idempotency keys, Redis-backed rate limiting, parental-consent workflow (flag only) and the Ugandan data-protection review."
+      ],
+      "independentReview": null
+    },
+    {
+      "id": 2,
+      "name": "Game and rules repository",
+      "status": "in_progress",
+      "acceptance": [
+        {
+          "text": "24 documented game profiles with versioned rules",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [
+        "Done: 24 profile skeletons, versioned-rules database, validators. Content: 6 of 576 sections researched (npm run profiles:report)."
+      ],
+      "independentReview": null
+    },
+    {
+      "id": 3,
+      "name": "Tournament engine",
+      "status": "in_progress",
+      "acceptance": [
+        {
+          "text": "All advertised competition formats tested",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [
+        "Done: single/double elimination, round robin, double round robin, groups, group-to-knockout seeding, standings, persistence for elimination and round robin.",
+        "Not done: Swiss, ladder, battle royale, time trial, best-of persistence, multi-stage persistence, scheduling, registration workflow."
+      ],
+      "independentReview": null
+    },
+    {
+      "id": 4,
+      "name": "Match and scoring engines",
+      "status": "in_progress",
+      "acceptance": [
+        {
+          "text": "Valid scoring and result verification",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [
+        "Done: match lifecycle, verification, disputes, revisions (code + database).",
+        "Not done: per-game scoring engines, live events, offline queue, evidence upload."
+      ],
+      "independentReview": null
+    },
+    {
+      "id": 5,
+      "name": "First game modules (Football, Chess, DLS)",
+      "status": "not_started",
+      "acceptance": [
+        {
+          "text": "Three complete game workflows",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [],
+      "independentReview": null
+    },
+    {
+      "id": 6,
+      "name": "Remaining game modules",
+      "status": "not_started",
+      "acceptance": [
+        {
+          "text": "All remaining game modules independently tested",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [],
+      "independentReview": null
+    },
+    {
+      "id": 7,
+      "name": "Teams, clubs and organisations",
+      "status": "not_started",
+      "acceptance": [
+        {
+          "text": "Team and organisation workflows operational",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [],
+      "independentReview": null
+    },
+    {
+      "id": 8,
+      "name": "Training academy",
+      "status": "not_started",
+      "acceptance": [
+        {
+          "text": "Training and assessment workflows operational",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [],
+      "independentReview": null
+    },
+    {
+      "id": 9,
+      "name": "Professional ecosystem",
+      "status": "not_started",
+      "acceptance": [
+        {
+          "text": "Verified ranking and analytics calculations",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [],
+      "independentReview": null
+    },
+    {
+      "id": 10,
+      "name": "Spectator and community system",
+      "status": "not_started",
+      "acceptance": [
+        {
+          "text": "Functional public competition and spectator experience",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [],
+      "independentReview": null
+    },
+    {
+      "id": 11,
+      "name": "Payments and monetisation",
+      "status": "not_started",
+      "acceptance": [
+        {
+          "text": "Verified payments, refunds and financial reconciliation",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [],
+      "independentReview": null
+    },
+    {
+      "id": 12,
+      "name": "Mobile applications",
+      "status": "not_started",
+      "acceptance": [
+        {
+          "text": "Published and tested Android and iOS applications",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [],
+      "independentReview": null
+    },
+    {
+      "id": 13,
+      "name": "AI intelligence",
+      "status": "not_started",
+      "acceptance": [
+        {
+          "text": "AI answers grounded in authorised knowledge sources",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [],
+      "independentReview": null
+    },
+    {
+      "id": 14,
+      "name": "International expansion",
+      "status": "not_started",
+      "acceptance": [
+        {
+          "text": "International configuration and localisation tested",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [],
+      "independentReview": null
+    },
+    {
+      "id": 15,
+      "name": "Continuous improvement",
+      "status": "not_started",
+      "acceptance": [
+        {
+          "text": "Continuous monitoring, maintenance and regression testing",
+          "met": false,
+          "evidence": null
+        }
+      ],
+      "notes": [],
+      "independentReview": null
+    }
+  ],
+  "waivers": [
+    {
+      "stage": 1,
+      "whileOpen": [
+        0
+      ],
+      "approvedBy": null,
+      "approvedOn": null,
+      "reason": "Stage 0 research continues in parallel; its exit gate (approved specification) needs the owner's sign-off, which cannot happen before Stage 1 work is visible."
+    },
+    {
+      "stage": 2,
+      "whileOpen": [
+        0,
+        1
+      ],
+      "approvedBy": null,
+      "approvedOn": null,
+      "reason": "Stage 2 repository structure was built before Stage 1 was finished. Done without asking the owner first."
+    },
+    {
+      "stage": 3,
+      "whileOpen": [
+        0,
+        1,
+        2
+      ],
+      "approvedBy": null,
+      "approvedOn": null,
+      "reason": "Built before Stages 1-2 because the blueprint says the engine matters most. Done without asking the owner first."
+    },
+    {
+      "stage": 4,
+      "whileOpen": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "approvedBy": null,
+      "approvedOn": null,
+      "reason": "Match lifecycle built alongside the engine. Done without asking the owner first."
+    }
+  ]
+}

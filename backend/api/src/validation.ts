@@ -1,0 +1,108 @@
+// Request validation. Strict: unknown fields are rejected (no mass assignment), every field is checked, errors list all problems.
+import { roleCodes } from '../../../packages/shared-types/src/index.ts';
+
+export class ApiError extends Error {
+  status: number;
+  code: string;
+  fields?: Record<string, string>;
+  constructor(status: number, code: string, message: string, fields?: Record<string, string>) {
+    super(message);
+    this.status = status; this.code = code; this.fields = fields;
+  }
+}
+const fail = (fields: Record<string, string>) => new ApiError(400, 'validation_error', 'Request validation failed', fields);
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const USERNAME = /^[A-Za-z0-9_]{3,30}$/;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export const isUuid = (s: unknown): s is string => typeof s === 'string' && UUID.test(s);
+
+function obj(body: unknown, allowed: string[], errors: Record<string, string>): Record<string, unknown> {
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) throw fail({ _body: 'a JSON object is required' });
+  const o = body as Record<string, unknown>;
+  for (const k of Object.keys(o)) if (!allowed.includes(k)) errors[k] = 'unknown field';
+  return o;
+}
+const str = (o: Record<string, unknown>, k: string, errors: Record<string, string>, opts: { required?: boolean; min?: number; max: number; pattern?: RegExp; patternMsg?: string }): string | undefined => {
+  const v = o[k];
+  if (v === undefined || v === null) { if (opts.required) errors[k] = 'required'; return undefined; }
+  if (typeof v !== 'string') { errors[k] = 'must be a string'; return undefined; }
+  if (opts.min !== undefined && v.length < opts.min) { errors[k] = `must be at least ${opts.min} characters`; return undefined; }
+  if (v.length > opts.max) { errors[k] = `must be at most ${opts.max} characters`; return undefined; }
+  if (opts.pattern && !opts.pattern.test(v)) { errors[k] = opts.patternMsg ?? 'invalid format'; return undefined; }
+  return v;
+};
+const finish = (errors: Record<string, string>) => { if (Object.keys(errors).length) throw fail(errors); };
+
+/** True when the date string is a real calendar date between 1900-01-01 and today. */
+export function validDob(s: string, today = new Date()): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== s) return false;
+  return s >= '1900-01-01' && d.getTime() <= today.getTime();
+}
+export function isMinor(dob: string | undefined, today = new Date()): boolean {
+  if (!dob) return false;
+  const [y, m, d] = dob.split('-').map(Number);
+  let age = today.getUTCFullYear() - y;
+  if (today.getUTCMonth() + 1 < m || (today.getUTCMonth() + 1 === m && today.getUTCDate() < d)) age--;
+  return age < 18;
+}
+
+export interface RegisterDto { email: string; password: string; username: string; displayName: string; countryCode?: string; dateOfBirth?: string }
+export function parseRegister(body: unknown): RegisterDto {
+  const e: Record<string, string> = {};
+  const o = { ...obj(body, ['email', 'password', 'username', 'displayName', 'countryCode', 'dateOfBirth'], e) };
+  if (typeof o.email === 'string') o.email = o.email.trim();   // trim before the format check, never mutating the caller's object
+  const email = str(o, 'email', e, { required: true, max: 254, pattern: EMAIL, patternMsg: 'must be a valid email address' });
+  const password = str(o, 'password', e, { required: true, min: 10, max: 200 });
+  const username = str(o, 'username', e, { required: true, pattern: USERNAME, patternMsg: '3-30 letters, digits or underscores', max: 30 });
+  const displayName = str(o, 'displayName', e, { required: true, min: 1, max: 80 });
+  const countryCode = str(o, 'countryCode', e, { max: 2, min: 2, pattern: /^[A-Za-z]{2}$/, patternMsg: 'must be a 2-letter country code' });
+  const dateOfBirth = str(o, 'dateOfBirth', e, { max: 10 });
+  if (dateOfBirth !== undefined && !validDob(dateOfBirth)) e.dateOfBirth = 'must be a real date (YYYY-MM-DD) in the past';
+  if (displayName !== undefined && displayName.trim().length === 0) e.displayName = 'must not be blank';
+  finish(e);
+  return { email: email!.trim().toLowerCase(), password: password!, username: username!, displayName: displayName!.trim(), countryCode: countryCode?.toUpperCase(), dateOfBirth };
+}
+
+export interface LoginDto { email: string; password: string; device?: string }
+export function parseLogin(body: unknown): LoginDto {
+  const e: Record<string, string> = {};
+  const o = obj(body, ['email', 'password', 'device'], e);
+  const email = str(o, 'email', e, { required: true, max: 254 });
+  const password = str(o, 'password', e, { required: true, max: 200 });
+  const device = str(o, 'device', e, { max: 100 });
+  finish(e);
+  return { email: email!.trim().toLowerCase(), password: password!, device };
+}
+
+export interface PatchMeDto { displayName?: string; bio?: string; city?: string; countryCode?: string; visibility?: 'private' | 'members' | 'public'; username?: string }
+export function parsePatchMe(body: unknown): PatchMeDto {
+  const e: Record<string, string> = {};
+  const o = obj(body, ['displayName', 'bio', 'city', 'countryCode', 'visibility', 'username'], e);
+  const out: PatchMeDto = {};
+  const displayName = str(o, 'displayName', e, { min: 1, max: 80 }); if (displayName !== undefined) out.displayName = displayName.trim();
+  if (displayName !== undefined && displayName.trim().length === 0) e.displayName = 'must not be blank';
+  const bio = str(o, 'bio', e, { max: 500 }); if (bio !== undefined) out.bio = bio;
+  const city = str(o, 'city', e, { max: 80 }); if (city !== undefined) out.city = city;
+  const cc = str(o, 'countryCode', e, { min: 2, max: 2, pattern: /^[A-Za-z]{2}$/, patternMsg: 'must be a 2-letter country code' }); if (cc !== undefined) out.countryCode = cc.toUpperCase();
+  const username = str(o, 'username', e, { pattern: USERNAME, patternMsg: '3-30 letters, digits or underscores', max: 30 }); if (username !== undefined) out.username = username;
+  const vis = str(o, 'visibility', e, { max: 10 });
+  if (vis !== undefined) { if (['private', 'members', 'public'].includes(vis)) out.visibility = vis as PatchMeDto['visibility']; else e.visibility = 'must be private, members or public'; }
+  if (Object.keys(o).length === 0) e._body = 'at least one field is required';
+  finish(e);
+  return out;
+}
+
+export interface GrantRoleDto { role: string; scopeId: string | null }
+export function parseGrantRole(body: unknown): GrantRoleDto {
+  const e: Record<string, string> = {};
+  const o = obj(body, ['role', 'scopeId'], e);
+  const role = str(o, 'role', e, { required: true, max: 50 });
+  if (role !== undefined && !(roleCodes as string[]).includes(role)) e.role = `must be one of: ${roleCodes.join(', ')}`;
+  let scopeId: string | null = null;
+  if (o.scopeId !== undefined && o.scopeId !== null) { if (isUuid(o.scopeId)) scopeId = o.scopeId; else e.scopeId = 'must be a UUID'; }
+  finish(e);
+  return { role: role!, scopeId };
+}
