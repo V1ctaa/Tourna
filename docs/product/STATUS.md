@@ -24,8 +24,8 @@ Not built: HTTP API, login/session endpoints, MFA, email verification, rate limi
 | Round robin (circle method, odd N), double round robin | implemented, tested N=2..40 |
 | League standings, configurable points and ordered tie-breakers (incl. head-to-head among tied teams) | implemented, tested against a hand-derived table |
 | Only verified results count; unresolved ties flagged | implemented, tested |
-| Swiss, ladder, battle royale, time trial | **not built** |
-| Scheduling (venues, rest, officials), participant withdrawal effects on fixtures | **not built** |
+| Double elimination, Swiss, groups, group+knockout, best-of, ladder, battle royale, time trial | **not built** |
+| Scheduling (venues, rest, officials), registration, match state machine | **not built** |
 
 Status vocabulary: everything above is *tested* by its author, not *verified* (§36.4 needs an independent reviewer). Swiss pairing in particular must be checked against FIDE-derived examples before it counts.
 
@@ -44,6 +44,7 @@ Status vocabulary: everything above is *tested* by its author, not *verified* (�
 | Live event stream, offline queue/sync, evidence file upload endpoints, game-specific scoring engines, DLS mutual-submission policy | **not built** |
 
 Bug found by tests during development: CANCELLED transitions were wrongly refused by the permission check; fixed and covered.
+Total automated tests in repo (this package set): 45 passing.
 
 ## Stage 3 persistence — tournaments (migrations 0005/0006)
 | Item | State |
@@ -69,4 +70,5 @@ Suite now: 58 unit tests + 8 knowledge-validator tests, 12 + 50 DB invariant che
 1. Build the Swiss (Dutch) pairing module from C.04.3 and make it reproduce the 57 reference tournaments round by round; read the Terms and Definitions and C.04.1/C.04.2 first; add a second oracle (JaVaFo) if obtainable.
 2. Ingest IFAB Law text for football.
 3. Persist multi-stage tournaments (groups -> knockout) and best-of series.
-4. Stage 1 slice 2: NestJS API for register/login/logout/me.
+3. Double elimination + best-of series; Swiss (needs FIDE-derived reference examples).
+3. Stage 1 slice 2: NestJS API for register/login/logout/me.
