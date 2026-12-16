@@ -1,9 +1,10 @@
-import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Patch, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Patch, Post, Query, Req, UseGuards, UseInterceptors } from '@nestjs/common';
 import { AuthService } from './auth.service.ts';
 import { UsersService } from './users.service.ts';
 import { OrganisationsService } from './orgs.service.ts';
 import { EmailVerificationService } from './email.service.ts';
 import { MfaService } from './mfa.service.ts';
+import { IdempotencyInterceptor } from './idempotency.ts';
 import { AuthGuard, OptionalAuthGuard } from './auth.guard.ts';
 import type { AuthedRequest } from './auth.guard.ts';
 import { ApiError, isUuid, parseAddMember, parseCreateOrg, parseGrantRole, parseLogin, parseMfaConfirm, parseMfaDisable, parseMfaVerify, parsePage, parsePatchMe, parseRegister, parseVerifyEmail } from './validation.ts';
@@ -96,6 +97,7 @@ export class UsersController {
 
   @Post(':id/roles')
   @UseGuards(AuthGuard)
+  @UseInterceptors(IdempotencyInterceptor)
   @HttpCode(201)
   grant(@Param('id') id: string, @Body() body: unknown, @Req() req: AuthedRequest) {
     return this.users.grantRole(need(req).actor, uuidParam(id, 'id'), parseGrantRole(body));
@@ -115,6 +117,7 @@ export class OrganisationsController {
 
   @Post()
   @UseGuards(AuthGuard)
+  @UseInterceptors(IdempotencyInterceptor)
   @HttpCode(201)
   create(@Body() body: unknown, @Req() req: AuthedRequest) { return this.orgs.create(need(req).actor, parseCreateOrg(body)); }
 
@@ -139,6 +142,7 @@ export class OrganisationsController {
 
   @Post(':id/members')
   @UseGuards(AuthGuard)
+  @UseInterceptors(IdempotencyInterceptor)
   @HttpCode(201)
   addMember(@Param('id') id: string, @Body() body: unknown, @Req() req: AuthedRequest) { return this.orgs.addMember(need(req).actor, uuidParam(id, 'id'), parseAddMember(body)); }
 

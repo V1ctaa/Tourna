@@ -57,7 +57,8 @@
         "Built: auth, sessions, profiles, role grant/revoke, email verification (outbox only), organisations with membership-bound roles, two-factor authentication, and the web application (sign-in, registration, two-factor, dashboard, profile editing, security, organisations, member and role management, navigation with unbuilt sections disabled).",
         "Local review tooling: npm run dev:setup / dev / dev:mail / dev:reset and docs/REVIEW-WEB.md. The owner has not reviewed the UI yet.",
         "UI limits: not visually verified (no browser available); tests cover HTML structure, cookies, redirects and security behaviour over HTTP only. Needs a real-browser accessibility and visual review.",
-        "Stage 1 scope (blueprint 37) still NOT built: a mail delivery provider, idempotency keys, Redis-backed rate limiting, a real parental-consent workflow, MFA policy for privileged roles (OPEN), MFA key rotation, Ugandan data-protection review, administrator screens."
+        "Mail delivery over SMTP (worker with retries, provider-neutral) and idempotency keys on create/grant endpoints are built and tested (a real SMTP test server captures the messages). No mail provider has been chosen or configured yet.",
+        "Stage 1 scope (blueprint 37) still NOT built: Redis-backed rate limiting, a real parental-consent workflow, MFA policy for privileged roles (OPEN), MFA key rotation, Ugandan data-protection review, administrator screens, mail provider choice and sender-domain setup (owner)."
       ],
       "independentReview": null
     },

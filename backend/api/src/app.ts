@@ -11,6 +11,7 @@ import { UsersService } from './users.service.ts';
 import { OrganisationsService } from './orgs.service.ts';
 import { EmailVerificationService } from './email.service.ts';
 import { MfaService } from './mfa.service.ts';
+import { IdempotencyInterceptor } from './idempotency.ts';
 import { AuthGuard, OptionalAuthGuard } from './auth.guard.ts';
 import { AuthController, OrganisationsController, UsersController } from './controllers.ts';
 import { ApiError } from './validation.ts';
@@ -44,7 +45,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
 export function buildModule(cfg: ApiConfig, pool: Pool) {
   @Module({
     controllers: [AuthController, UsersController, OrganisationsController],
-    providers: [{ provide: CONFIG, useValue: cfg }, { provide: DB, useValue: pool }, EmailVerificationService, { provide: MfaService, useFactory: () => new MfaService(pool, cfg) }, AuthService, UsersService, OrganisationsService, AuthGuard, OptionalAuthGuard],
+    providers: [{ provide: CONFIG, useValue: cfg }, { provide: DB, useValue: pool }, EmailVerificationService, { provide: MfaService, useFactory: () => new MfaService(pool, cfg) }, AuthService, UsersService, OrganisationsService, AuthGuard, OptionalAuthGuard, IdempotencyInterceptor],
   })
   class AppModule {}
   return AppModule;

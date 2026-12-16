@@ -1,10 +1,31 @@
 {
   "compilerOptions": {
-    "target": "ES2022", "module": "nodenext", "moduleResolution": "nodenext", "rootDir": ".", "outDir": "dist-api",
-    "strict": true, "esModuleInterop": true, "skipLibCheck": true, "resolveJsonModule": true,
-    "experimentalDecorators": true, "emitDecoratorMetadata": true, "useDefineForClassFields": false,
-    "allowImportingTsExtensions": true, "rewriteRelativeImportExtensions": true, "types": ["node"]
+    "target": "ES2022",
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "rootDir": ".",
+    "outDir": "dist-api",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "useDefineForClassFields": false,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "types": [
+      "node"
+    ]
   },
-  "include": ["backend/api/**/*.ts", "backend/identity/src/**/*.ts", "packages/shared-types/src/**/*.ts"],
-  "exclude": ["backend/api/test/*.test.ts", "backend/identity/test"]
+  "include": [
+    "backend/api/**/*.ts",
+    "backend/mail/**/*.ts",
+    "backend/identity/src/**/*.ts",
+    "packages/shared-types/src/**/*.ts"
+  ],
+  "exclude": [
+    "backend/api/test/*.test.ts",
+    "backend/identity/test"
+  ]
 }
