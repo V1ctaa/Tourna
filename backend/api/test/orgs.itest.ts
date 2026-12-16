@@ -210,3 +210,15 @@ test('audit trail covers the new actions and the chain is still intact', async (
   for (const want of ['user.email_verified', 'org.create', 'org.member_add', 'org.member_remove']) assert.ok(acts.includes(want), `missing ${want}: ${acts}`);
   assert.equal((await db.query('SELECT audit_events_verify() AS v')).rows[0].v, null);
 });
+
+test('adding a member by username: works for managers (any letter case), refuses unknown names, needs exactly one identifier', async () => {
+  const owner = await verified(); const org = await mkOrg(owner); const m = await signUp(); const stranger = await signUp();
+  const post = (token: string, body: unknown) => api('POST', `/api/v1/organisations/${org}/members`, { token, body });
+  assert.equal((await post(owner.token, { username: String(m.body.username).toUpperCase() })).status, 201, 'case-insensitive');
+  assert.equal((await post(owner.token, { username: m.body.username })).json.error.code, 'already_member');
+  assert.equal((await post(owner.token, { username: `nobody_${uniq()}` })).json.error.code, 'not_found');
+  assert.equal((await post(owner.token, { username: m.body.username, userId: m.id })).status, 400);
+  assert.equal((await post(owner.token, {})).status, 400);
+  assert.equal((await post(stranger.token, { username: stranger.body.username })).status, 403, 'non-managers cannot look anyone up');
+  assert.equal((await db.query('SELECT 1 FROM organisation_members WHERE organisation_id = $1 AND user_id = $2 AND left_at IS NULL', [org, m.id])).rowCount, 1);
+});

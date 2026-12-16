@@ -10,6 +10,7 @@ import { ApiError, isMinor } from './validation.ts';
 import type { LoginDto, RegisterDto } from './validation.ts';
 import { RateLimiter } from './ratelimit.ts';
 import { EmailVerificationService } from './email.service.ts';
+import { MfaService } from './mfa.service.ts';
 
 export interface AuthContext { actor: Actor; sessionId: string }
 export interface SessionResult { token: string; expiresAt: string }
@@ -21,7 +22,7 @@ export class AuthService {
   private registrations: RateLimiter;
   private dummyHash: Promise<string>;
 
-  constructor(@Inject(DB) private pool: Pool, @Inject(CONFIG) private cfg: ApiConfig, @Inject(EmailVerificationService) private email: EmailVerificationService) {
+  constructor(@Inject(DB) private pool: Pool, @Inject(CONFIG) private cfg: ApiConfig, @Inject(EmailVerificationService) private email: EmailVerificationService, @Inject(MfaService) private mfa: MfaService) {
     this.loginFailures = new RateLimiter(cfg.loginMaxFailures, cfg.loginWindowMs);
     this.loginIpFailures = new RateLimiter(cfg.loginIpMaxFailures, cfg.loginWindowMs);
     this.registrations = new RateLimiter(cfg.registerMaxPerIp, 60 * 60 * 1000);
@@ -72,7 +73,7 @@ export class AuthService {
       const r = rl.check(key);
       if (!r.allowed) { await audit(this.pool, { actorId: null, action: 'auth.login_blocked', entityType: 'user', details: { emailHash: sha256(dto.email), ipHash: sha256(ip) } }); this.tooMany(r.retryAfterSec); }
     }
-    const { rows } = await this.pool.query(`SELECT id, password_hash, status FROM users WHERE lower(email) = $1`, [dto.email]);
+    const { rows } = await this.pool.query(`SELECT id, password_hash, status, mfa_enabled FROM users WHERE lower(email) = $1`, [dto.email]);
     const user = rows[0];
     const ok = await verifyPasswordAsync(dto.password, user ? user.password_hash : await this.dummyHash);
     if (!user || !ok) {
@@ -85,13 +86,29 @@ export class AuthService {
       throw new ApiError(403, 'account_unavailable', 'This account cannot sign in.');
     }
     this.loginFailures.reset(emailKey);
+    // Correct password but two-factor is on: no session yet, only a short-lived single-purpose challenge.
+    if (user.mfa_enabled) return { mfaRequired: true as const, userId: user.id as string, challenge: await this.mfa.createChallenge(user.id) };
     const c = await this.pool.connect();
     try {
       await c.query('BEGIN');
       const session = await this.createSession(c, user.id, dto.device);
       await audit(c, { actorId: user.id, action: 'auth.login', entityType: 'user', entityId: user.id, details: { ipHash: sha256(ip) } });
       await c.query('COMMIT');
-      return { userId: user.id as string, session };
+      return { mfaRequired: false as const, userId: user.id as string, session };
+    } catch (e) { await c.query('ROLLBACK').catch(() => {}); throw e; } finally { c.release(); }
+  }
+
+  async completeMfaLogin(mfaToken: string, sf: { code?: string; recoveryCode?: string }) {
+    const { userId, via } = await this.mfa.completeChallenge(mfaToken, sf);
+    const st = (await this.pool.query('SELECT status FROM users WHERE id = $1', [userId])).rows[0]?.status;
+    if (st !== 'active') throw new ApiError(403, 'account_unavailable', 'This account cannot sign in.');
+    const c = await this.pool.connect();
+    try {
+      await c.query('BEGIN');
+      const session = await this.createSession(c, userId);
+      await audit(c, { actorId: userId, action: 'auth.login', entityType: 'user', entityId: userId, details: { mfa: via } });
+      await c.query('COMMIT');
+      return { userId, session };
     } catch (e) { await c.query('ROLLBACK').catch(() => {}); throw e; } finally { c.release(); }
   }
 

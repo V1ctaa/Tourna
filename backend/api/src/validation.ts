@@ -120,12 +120,15 @@ export function parseCreateOrg(body: unknown): CreateOrgDto {
   finish(e);
   return { name: name!.trim().replace(/\s+/g, ' '), kind: kind as CreateOrgDto['kind'], countryCode: cc?.toUpperCase() };
 }
-export function parseAddMember(body: unknown): { userId: string } {
+export function parseAddMember(body: unknown): { userId?: string; username?: string } {
   const e: Record<string, string> = {};
-  const o = obj(body, ['userId'], e);
-  if (!isUuid(o.userId)) e.userId = 'must be a UUID';
+  const o = obj(body, ['userId', 'username'], e);
+  const hasId = o.userId !== undefined, hasName = o.username !== undefined;
+  if (hasId === hasName) e.userId = 'send exactly one of userId or username';
+  else if (hasId && !isUuid(o.userId)) e.userId = 'must be a UUID';
+  else if (hasName && !(typeof o.username === 'string' && USERNAME.test(o.username))) e.username = '3-30 letters, digits or underscores';
   finish(e);
-  return { userId: o.userId as string };
+  return hasId ? { userId: o.userId as string } : { username: o.username as string };
 }
 export function parseVerifyEmail(body: unknown): { token: string } {
   const e: Record<string, string> = {};
@@ -142,4 +145,29 @@ export function parsePage(limit: unknown, cursor: unknown): { limit: number; cur
   if (cursor !== undefined) { if (isUuid(cursor)) c = cursor; else e.cursor = 'invalid cursor'; }
   finish(e);
   return { limit: l, cursor: c };
+}
+
+const CODE = /^\d{6}$/;
+export interface SecondFactor { code?: string; recoveryCode?: string }
+function secondFactor(o: Record<string, unknown>, e: Record<string, string>): SecondFactor {
+  const code = str(o, 'code', e, { max: 6, min: 6, pattern: CODE, patternMsg: 'must be 6 digits' });
+  const recoveryCode = str(o, 'recoveryCode', e, { max: 32, min: 8, pattern: /^[A-Za-z0-9 -]+$/, patternMsg: 'invalid recovery code' });
+  if (code === undefined && recoveryCode === undefined && !e.code && !e.recoveryCode) e.code = 'a code or a recovery code is required';
+  if (code !== undefined && recoveryCode !== undefined) e.recoveryCode = 'send either code or recoveryCode, not both';
+  return { code, recoveryCode };
+}
+export function parseMfaConfirm(body: unknown): { code: string } {
+  const e: Record<string, string> = {}; const o = obj(body, ['code'], e);
+  const code = str(o, 'code', e, { required: true, min: 6, max: 6, pattern: CODE, patternMsg: 'must be 6 digits' });
+  finish(e); return { code: code! };
+}
+export function parseMfaVerify(body: unknown): SecondFactor & { mfaToken: string } {
+  const e: Record<string, string> = {}; const o = obj(body, ['mfaToken', 'code', 'recoveryCode'], e);
+  const mfaToken = str(o, 'mfaToken', e, { required: true, min: 20, max: 200, pattern: /^[A-Za-z0-9_-]+$/, patternMsg: 'invalid token' });
+  const sf = secondFactor(o, e); finish(e); return { mfaToken: mfaToken!, ...sf };
+}
+export function parseMfaDisable(body: unknown): SecondFactor & { password: string } {
+  const e: Record<string, string> = {}; const o = obj(body, ['password', 'code', 'recoveryCode'], e);
+  const password = str(o, 'password', e, { required: true, max: 200 });
+  const sf = secondFactor(o, e); finish(e); return { password: password!, ...sf };
 }

@@ -1,0 +1,11 @@
+# ADR-005 Two-factor authentication (Stage 1)
+Status: ACCEPTED (author decision, awaiting owner review).
+
+- **Method:** TOTP per RFC 6238 (HMAC-SHA1, 6 digits, 30 s steps) for compatibility with common authenticator apps. The code module is verified against all 18 values published in RFC 6238 Appendix B, the RFC 4226 HOTP values and the RFC 4648 base32 vectors (see `backend/identity/test/totp.test.ts`). Secrets are 160 bits.
+- **Validation:** one step either side is accepted for clock drift (RFC 6238 recommends at most one). A time step can be accepted only once per account (replay protection, advanced atomically in the database).
+- **Brute-force limits:** a sign-in challenge (issued only after the correct password) lives 5 minutes and allows 5 attempts in total; wrong codes are also limited to 10 per 15 minutes per account across challenges. The per-account limiter is in-memory, like the login limiter: **move both to Redis before running more than one server instance.**
+- **Secrets at rest:** TOTP seeds are encrypted with AES-256-GCM using `ARENA_MFA_KEY` (32 random bytes, base64; generate with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`), bound to the user id so ciphertext cannot be moved between accounts. Without the key, setup is refused (503). **Losing the key makes every stored secret unreadable;** users can still sign in with recovery codes. Key rotation tooling is NOT built (the `v1:` prefix leaves room for it). Back the key up separately from the database.
+- **Recovery codes:** 10 codes of 50 bits each, shown once, stored as SHA-256 hashes, single use, regenerated only with a current code. They do not depend on the encryption key.
+- **Disabling** needs the password and a second factor, deletes the secret and codes, and signs out every other session.
+- **Consistency in the database:** `users.mfa_enabled` is set only by a trigger from a confirmed secret; nothing else can change it.
+- **OPEN policy questions for the owner:** require two-factor for platform administrators and organisers? (recommended, not enforced); a lost-device identity-recovery process (currently an administrator would have to intervene directly in the database); WebAuthn/passkeys later.

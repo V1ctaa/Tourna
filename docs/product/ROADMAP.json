@@ -44,7 +44,7 @@
         {
           "text": "Authentication",
           "met": true,
-          "evidence": "POST /auth/login, /auth/logout, bearer sessions stored only as SHA-256 hashes, expiry/revocation/suspension enforced, login throttling, no account enumeration, audited. Author-tested; NOT independently reviewed. MFA not built."
+          "evidence": "POST /auth/login, /auth/logout, bearer sessions stored only as SHA-256 hashes, expiry/revocation/suspension enforced, login throttling, no account enumeration, audited; two-factor (TOTP verified against the RFC 6238 vectors, recovery codes, challenge limits, replay protection, encrypted secrets). 51 HTTP integration tests + 22 identity unit tests; author-tested, NOT independently reviewed."
         },
         {
           "text": "Role management",
@@ -54,8 +54,10 @@
       ],
       "notes": [
         "Minimum acceptance criteria are met by the author's own tests. Per the blueprint (36.4) the stage cannot be marked complete until someone other than the author reviews it.",
-        "Built: auth, sessions, profiles, role grant/revoke, email verification (outbox only), organisations (create, public page, members add/remove/list with pagination, verify by admin, my organisations), membership-bound organisation roles enforced in the database.",
-        "Stage 1 scope (blueprint 37) still NOT built: MFA, navigation/UI shell, a mail delivery provider, idempotency keys, Redis-backed rate limiting, a real parental-consent workflow, Ugandan data-protection review."
+        "Built: auth, sessions, profiles, role grant/revoke, email verification (outbox only), organisations with membership-bound roles, two-factor authentication, and the web application (sign-in, registration, two-factor, dashboard, profile editing, security, organisations, member and role management, navigation with unbuilt sections disabled).",
+        "Local review tooling: npm run dev:setup / dev / dev:mail / dev:reset and docs/REVIEW-WEB.md. The owner has not reviewed the UI yet.",
+        "UI limits: not visually verified (no browser available); tests cover HTML structure, cookies, redirects and security behaviour over HTTP only. Needs a real-browser accessibility and visual review.",
+        "Stage 1 scope (blueprint 37) still NOT built: a mail delivery provider, idempotency keys, Redis-backed rate limiting, a real parental-consent workflow, MFA policy for privileged roles (OPEN), MFA key rotation, Ugandan data-protection review, administrator screens."
       ],
       "independentReview": null
     },

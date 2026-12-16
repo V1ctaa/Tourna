@@ -17,13 +17,22 @@
   "scripts": {
     "test": "node --test backend/identity/test/*.test.ts backend/competition-engine/test/*.test.ts backend/matches/test/*.test.ts backend/tournaments/test/*.test.ts scripts/test/validate-knowledge.test.js scripts/test/validate-profiles.test.js backend/api/test/*.test.ts scripts/test/validate-roadmap.test.js",
     "db:seed:gen": "node scripts/migration/gen-rbac-seed.ts && node scripts/migration/gen-match-seed.ts && node scripts/migration/gen-games-seed.ts && node scripts/migration/gen-rules-seed.ts",
-    "test:db": "bash scripts/test/db-migration-test.sh && bash scripts/test/db-match-test.sh && bash scripts/test/db-tournament-test.sh && bash scripts/test/db-rules-test.sh && bash scripts/test/db-api-test.sh",
+    "test:db": "bash scripts/test/db-migration-test.sh && bash scripts/test/db-match-test.sh && bash scripts/test/db-tournament-test.sh && bash scripts/test/db-rules-test.sh && bash scripts/test/db-api-test.sh && bash scripts/test/db-dev-test.sh",
     "check": "node scripts/test/validate-catalogue.js && node scripts/test/validate-knowledge.js && node scripts/test/validate-profiles.js && node scripts/test/validate-roadmap.js",
     "profiles:report": "node scripts/test/validate-profiles.js --report",
     "build:api": "tsc -p tsconfig.api.json",
     "start:api": "npm run build:api && node dist-api/backend/api/src/main.js",
     "roadmap": "node scripts/test/validate-roadmap.js --table",
-    "admin:create": "node scripts/admin/create-admin.ts"
+    "admin:create": "node scripts/admin/create-admin.ts",
+    "web:install": "npm install --prefix apps/web",
+    "web:build": "npm run build --prefix apps/web",
+    "web:typecheck": "npm run typecheck --prefix apps/web",
+    "test:web": "bash scripts/test/web-test.sh",
+    "dev:setup": "node scripts/dev/migrate.ts && node scripts/dev/seed-demo.ts",
+    "dev:reset": "node scripts/dev/migrate.ts --reset && node scripts/dev/seed-demo.ts",
+    "dev:seed": "node scripts/dev/seed-demo.ts",
+    "dev:mail": "node scripts/dev/show-mail.ts",
+    "dev": "node scripts/dev/dev.ts"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

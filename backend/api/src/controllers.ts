@@ -3,16 +3,17 @@ import { AuthService } from './auth.service.ts';
 import { UsersService } from './users.service.ts';
 import { OrganisationsService } from './orgs.service.ts';
 import { EmailVerificationService } from './email.service.ts';
+import { MfaService } from './mfa.service.ts';
 import { AuthGuard, OptionalAuthGuard } from './auth.guard.ts';
 import type { AuthedRequest } from './auth.guard.ts';
-import { ApiError, isUuid, parseAddMember, parseCreateOrg, parseGrantRole, parseLogin, parsePage, parsePatchMe, parseRegister, parseVerifyEmail } from './validation.ts';
+import { ApiError, isUuid, parseAddMember, parseCreateOrg, parseGrantRole, parseLogin, parseMfaConfirm, parseMfaDisable, parseMfaVerify, parsePage, parsePatchMe, parseRegister, parseVerifyEmail } from './validation.ts';
 
 const need = (req: AuthedRequest) => req.auth!;
 const uuidParam = (v: string, name: string) => { if (!isUuid(v)) throw new ApiError(400, 'validation_error', 'Request validation failed', { [name]: 'must be a UUID' }); return v; };
 
 @Controller('api/v1/auth')
 export class AuthController {
-  constructor(@Inject(AuthService) private auth: AuthService, @Inject(UsersService) private users: UsersService, @Inject(EmailVerificationService) private email: EmailVerificationService) {}
+  constructor(@Inject(AuthService) private auth: AuthService, @Inject(UsersService) private users: UsersService, @Inject(EmailVerificationService) private email: EmailVerificationService, @Inject(MfaService) private mfa: MfaService) {}
 
   @Post('register')
   @HttpCode(201)
@@ -27,7 +28,39 @@ export class AuthController {
   async login(@Body() body: unknown, @Req() req: AuthedRequest) {
     const dto = parseLogin(body);
     const r = await this.auth.login(dto, req.ip ?? 'unknown');
+    if (r.mfaRequired) return { mfaRequired: true, mfaToken: r.challenge.mfaToken, expiresAt: r.challenge.expiresAt };
     return { token: r.session.token, expiresAt: r.session.expiresAt, user: await this.users.me(r.userId) };
+  }
+
+  @Post('mfa/verify')
+  @HttpCode(200)
+  async mfaVerify(@Body() body: unknown) {
+    const dto = parseMfaVerify(body);
+    const r = await this.auth.completeMfaLogin(dto.mfaToken, { code: dto.code, recoveryCode: dto.recoveryCode });
+    return { token: r.session.token, expiresAt: r.session.expiresAt, user: await this.users.me(r.userId) };
+  }
+
+  @Post('mfa/setup')
+  @UseGuards(AuthGuard)
+  @HttpCode(200)
+  mfaSetup(@Req() req: AuthedRequest) { return this.mfa.setup(need(req).actor.userId); }
+
+  @Post('mfa/confirm')
+  @UseGuards(AuthGuard)
+  @HttpCode(200)
+  mfaConfirm(@Body() body: unknown, @Req() req: AuthedRequest) { return this.mfa.confirm(need(req).actor.userId, parseMfaConfirm(body).code); }
+
+  @Post('mfa/recovery-codes')
+  @UseGuards(AuthGuard)
+  @HttpCode(200)
+  mfaRecovery(@Body() body: unknown, @Req() req: AuthedRequest) { return this.mfa.regenerateRecoveryCodes(need(req).actor.userId, parseMfaConfirm(body).code); }
+
+  @Post('mfa/disable')
+  @UseGuards(AuthGuard)
+  @HttpCode(204)
+  async mfaDisable(@Body() body: unknown, @Req() req: AuthedRequest) {
+    const dto = parseMfaDisable(body);
+    await this.mfa.disable(need(req).actor.userId, dto.password, { code: dto.code, recoveryCode: dto.recoveryCode }, need(req).sessionId);
   }
 
   @Post('verify-email')
@@ -107,7 +140,7 @@ export class OrganisationsController {
   @Post(':id/members')
   @UseGuards(AuthGuard)
   @HttpCode(201)
-  addMember(@Param('id') id: string, @Body() body: unknown, @Req() req: AuthedRequest) { return this.orgs.addMember(need(req).actor, uuidParam(id, 'id'), parseAddMember(body).userId); }
+  addMember(@Param('id') id: string, @Body() body: unknown, @Req() req: AuthedRequest) { return this.orgs.addMember(need(req).actor, uuidParam(id, 'id'), parseAddMember(body)); }
 
   @Delete(':id/members/:userId')
   @UseGuards(AuthGuard)

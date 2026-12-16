@@ -83,9 +83,16 @@ export class OrganisationsService {
     };
   }
 
-  async addMember(actor: Actor, id: string, userId: string) {
+  async addMember(actor: Actor, id: string, who: { userId?: string; username?: string }) {
     await this.orgOr404(id);
     if (!this.manages(actor, id)) throw new ApiError(403, 'forbidden', 'You may not add members to this organisation.');
+    // Only people who may manage this organisation can look users up by name (so usernames cannot be probed by everyone).
+    let userId = who.userId;
+    if (!userId) {
+      const f = await this.pool.query('SELECT user_id FROM user_profiles WHERE lower(username) = lower($1)', [who.username]);
+      if (!f.rowCount) throw new ApiError(404, 'not_found', 'User not found.');
+      userId = f.rows[0].user_id as string;
+    }
     const t = (await this.pool.query('SELECT status FROM users WHERE id = $1', [userId])).rows[0];
     if (!t || t.status === 'deleted') throw new ApiError(404, 'not_found', 'User not found.');
     if (t.status !== 'active') throw new ApiError(409, 'user_not_active', 'Only active users can be added.');

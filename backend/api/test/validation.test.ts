@@ -53,7 +53,11 @@ test('organisation, member and token parsers; pagination bounds', () => {
   for (const bad of [{ name: 'x', kind: 'club' }, { name: 'Ok name', kind: 'nope' }, { name: 'Ok name', kind: 'club', owner: 'me' }, { kind: 'club' }, { name: '   ', kind: 'club' }])
     assert.ok(fields(() => parseCreateOrg(bad)), JSON.stringify(bad));
   assert.deepEqual(parseAddMember({ userId: '11111111-1111-1111-1111-111111111111' }), { userId: '11111111-1111-1111-1111-111111111111' });
+  assert.deepEqual(parseAddMember({ username: 'ann_1' }), { username: 'ann_1' });
   assert.ok(fields(() => parseAddMember({ userId: 'x' }))!.userId);
+  assert.ok(fields(() => parseAddMember({ username: 'no spaces' }))!.username);
+  assert.ok(fields(() => parseAddMember({}))!.userId, 'one of the two is required');
+  assert.ok(fields(() => parseAddMember({ userId: '11111111-1111-1111-1111-111111111111', username: 'ann_1' }))!.userId, 'not both');
   assert.deepEqual(parseVerifyEmail({ token: 'A'.repeat(43) }), { token: 'A'.repeat(43) });
   for (const t of ['short', 'has spaces in it but is long enough!!', 5, undefined]) assert.ok(fields(() => parseVerifyEmail({ token: t })), String(t));
   assert.deepEqual(parsePage(undefined, undefined), { limit: 20, cursor: null });
