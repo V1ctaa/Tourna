@@ -28,6 +28,10 @@
     {
       "date": "2026-12-20",
       "change": "Added Law 10 and Law 14 full-text claims; corrected my earlier statement about goalkeeper-and-kicker offences, which came from deleted wording in the changes document."
+    },
+    {
+      "date": "2026-12-20",
+      "change": "Added Laws 13, 15, 16, 17 full-text claim."
     }
   ],
   "claims": [
@@ -95,6 +99,17 @@
         "SRC-041"
       ],
       "note": "National-association copies, not the IFAB pages. Author-read, not independently reviewed."
+    },
+    {
+      "statement": "Laws 13 (free kicks), 15 (throw-in), 16 (goal kick) and 17 (corner kick) were read in full from The FA's copies of the IFAB text; with Laws 10, 12 and 14 this covers every restart and sanction Law.",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-042",
+        "SRC-043",
+        "SRC-044",
+        "SRC-045"
+      ],
+      "note": "National-association copies, not the IFAB pages. Not yet read: the notes-and-modifications protocols (time-limited substitution, off-field treatment, countdown), Circular 34 body, Laws 1-9 and 11 in full. Author-read, not independently reviewed."
     }
   ]
 }
