@@ -6,6 +6,11 @@
 
 Out-of-order work already done (Stages 2, 3, 4) is recorded as **waivers awaiting the owner's approval** in ROADMAP.json. Approve them by filling in `approvedBy` and `approvedOn`, or tell me to stop and I will.
 
+## Stage 26 (on top of stage 25)
+- Football and chess profiles: added introduction and tournament-regulation sections (and the chess substitutions note) from sources already read. Football and chess are now 19/24 sections each; overall 45/576 (7.8%).
+- Deliberately left empty (no sourced material yet, nothing invented): professional standards, beginner training, advanced strategies and FAQ for football and chess. DLS stays at 7/24.
+- Wave-1 profiles are as far as the sources allow. Next, in order: independent review of Stage 2 wave-1 content, then wave-2 game profiles (basketball and the rest) once review feedback is in.
+
 ## Stage 25 (on top of stage 24)
 - Read Laws 13, 15, 16, 17 in full (SRC-042 to SRC-045). Every restart and sanction Law (10, 12-17) is now author-read in full; the football profile has the free kick, throw-in, goal kick and corner kick rules.
 - Still not read for football: Laws 1-9 and 11 in full, the notes-and-modifications protocols (time-limited substitution, off-field treatment, countdown), Circular 34 body.

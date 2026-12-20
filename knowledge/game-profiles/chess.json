@@ -13,9 +13,13 @@
       "n": 1,
       "key": "introduction",
       "title": "Game introduction",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Chess is a game for two players who move pieces alternately on an 8x8 board; White moves first and the aim is to checkmate the opponent's king. The Laws of Chess are issued by FIDE; the edition the FIDE Handbook index lists as latest applied from 1 January 2023. Tournament pairing, rating and tie-break rules are separate FIDE regulations.",
+      "sources": [
+        "SRC-035",
+        "SRC-037"
+      ],
+      "note": "Author-read, not independently reviewed. History and origin of chess not researched."
     },
     {
       "n": 2,
@@ -151,9 +155,12 @@
       "n": 14,
       "key": "substitutions",
       "title": "Substitutions, where applicable",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "The Laws of Chess (Articles 1-12) contain no substitution rule for individual games: a game is played by the same two players. Team events set their own rules for board order and replacements in event regulations.",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author's reading of Articles 1-12 in SRC-037; the second sentence about team events is the author's note and no team-event regulation was read. Not independently reviewed."
     },
     {
       "n": 15,
@@ -181,9 +188,15 @@
       "n": 17,
       "key": "tournament_regulations",
       "title": "Tournament-specific regulations",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Swiss events: two players may not meet more than once; no player gets the same colour three times in a row unless the pairing system allows an exception; the number of rounds is declared beforehand (C.04.1). FIDE-rated Swiss events should use a published FIDE Swiss system and the arbiter reports which system and acceleration method were used (C.04.2). Pairings must be objective and reproducible, so different arbiters or approved programs reach identical pairings. The FIDE (Dutch) system (C.04.3, applied from 1 Feb 2026) orders players by score then pairing number, pairs score groups from the top down, forbids rematches and a second pairing-allocated bye, and applies colour and float quality criteria in priority order. FIDE-rated events are registered and reported through the organising federation, not by a third-party platform.",
+      "sources": [
+        "SRC-027",
+        "SRC-028",
+        "SRC-029",
+        "SRC-030"
+      ],
+      "note": "Condensed from the verified-with-limitations Swiss ruleset claims; C.04.3 summarised only, not reproduced. Play-off and tie-break regulations (effective 1 Mar 2026) were not read. Not independently reviewed."
     },
     {
       "n": 18,
@@ -247,7 +260,7 @@
       "key": "last_verification_date",
       "title": "Last verification date",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "2026-12-20 (chess sections 3-16 author-read from the 2023 Laws text; not independently reviewed; no newer edition found).",
+      "content": "2026-12-20 (chess sections 1-17 author-read from the 2023 Laws text and the Swiss handbook chapters; not independently reviewed; sections 18-21 not researched).",
       "sources": [
         "SRC-035",
         "SRC-037"
