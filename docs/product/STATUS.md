@@ -2,14 +2,25 @@
 
 **The single source of truth for stage position is `docs/product/ROADMAP.json`** (`npm run roadmap` prints it; CI validates it). This file only adds narrative.
 
-## Current position: Stage 1 is built and awaiting your review. Next: Stage 2 (rules and game profiles), then Stage 0 research gaps, then Stage 3/4 gaps
+## Stage 27 — Tournament management (in progress)
+- Added the first tournament management API: create draft, public list/detail, organiser lifecycle transitions and individual self-registration/withdrawal.
+- Added migration `0014_tournament_management.sql` for category, country, venue, delivery mode, season, registration window and update metadata.
+- Added initial web discovery, creation and detail pages, plus organiser publish/open/close/start/cancel controls. Tournament navigation is now enabled.
+- Security: organisation-scoped tournament permissions, active-account and guardian-consent checks for registration, audit events, visibility checks and strict DTO validation.
+- Not complete: independent review, DB migration/integration tests, TypeScript compilation, browser/e2e review, fixture generation, team registration, scheduling, payments, game-specific settings and live scoring. `npm run check` passed; 34 targeted unit/validator tests passed; shell syntax checks passed. Dependency installation timed out, so the API TypeScript build, DB suites and Next.js typecheck/build are NOT claimed as passing.
+- Task record: `agents/orchestrator/tasks/T-0027-tournament-management.md`.
 
-Out-of-order work already done (Stages 2, 3, 4) is recorded as **waivers awaiting the owner's approval** in ROADMAP.json. Approve them by filling in `approvedBy` and `approvedOn`, or tell me to stop and I will.
+## Current position
+Stage 0 remains the lowest incomplete stage. Stage 1 is built and awaiting owner review; Stage 2 is in progress with 45/576 profile sections researched. Stage 3 and Stage 4 have partial engine work under the owner-approved waivers recorded in `ROADMAP.json`. Stage 27 is an incremental Stage 3 implementation and is not complete or independently verified.
+
+## Stage 26 (on top of stage 25)
+- Football and chess profiles now include additional introduction and tournament-regulations content; both are at 19/24 sections. The overall profile count is 45/576. Professional standards, beginner training, advanced strategies and FAQ remain intentionally unfilled pending sourced material.
+- Author-checked with limitations; no independent reviewer.
 
 ## Stage 25 (on top of stage 24)
 - Read Laws 13, 15, 16, 17 in full (SRC-042 to SRC-045). Every restart and sanction Law (10, 12-17) is now author-read in full; the football profile has the free kick, throw-in, goal kick and corner kick rules.
 - Still not read for football: Laws 1-9 and 11 in full, the notes-and-modifications protocols (time-limited substitution, off-field treatment, countdown), Circular 34 body.
-- 40/576 sections overall; author-read, not independently reviewed.
+- 40/576 sections overall at the end of Stage 25; author-read, not independently reviewed.
 
 ## Stage 24 (on top of stage 23)
 - **Correction of my stage 22 text:** I wrote that when goalkeeper and kicker offend together at a penalty, the kicker is cautioned and the defenders get an indirect free kick. That came from deleted wording in IFAB's changes document (the text extraction hides strike-through). The final Law 14 and Law 10 say the kick is retaken unless a more serious offence occurs, and no automatic caution. Fixed in the profile and ruleset; lesson recorded in the SRC-038 note.
@@ -47,8 +58,8 @@ Decisions made (see ADR-009): administrators need two-factor; under-18s need a g
 - Tests: 108+ unit, 76 API/mail/Redis/limits, 31 web end-to-end, 11 tooling checks. Author-tested, not independently verified.
 - **Stage 1 status: awaiting review.** Follow `docs/REVIEW-WEB.md` (new checklist items for guardian, privacy and admin) and `docs/TESTING.md`. Tell me it is good (or what is wrong) and I mark it complete.
 
-## Next, in order
-1. You review Stage 1 (docs/REVIEW-WEB.md, docs/TESTING.md) and choose an email provider.
-2. Stage 2: fill the 24 game profiles and rules (football, chess, DLS first).
-3. Return to Stage 2 content (football and chess profiles), then Stage 0 research gaps.
-4. Only then resume Stage 3/4 gaps (Swiss etc.), as agreed in the roadmap.
+## Next work
+1. Complete the Stage 27 database/API/web verification and obtain an independent review; do not mark it verified based on author tests.
+2. Owner reviews Stage 1 using `docs/REVIEW-WEB.md` and `docs/TESTING.md`, including its open legal and email-provider decisions.
+3. Continue Stage 2 sourced game-profile research and independent review.
+4. Continue Stage 0 research gaps and remaining Stage 3/4 engine work under the recorded waivers.
