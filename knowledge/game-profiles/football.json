@@ -13,14 +13,9 @@
       "n": 1,
       "key": "introduction",
       "title": "Game introduction",
-      "status": "VERIFIED WITH LIMITATIONS",
-      "content": "Association football: two teams of up to eleven players try to score in the opponents' goal; the team with more goals wins. The rules ('Laws of the Game') are kept by The IFAB (Zurich) and republished each year, with the 2026/27 edition effective from 1 July 2026. Competitions and national associations apply them with limited local options.",
-      "sources": [
-        "SRC-022",
-        "SRC-023",
-        "SRC-026"
-      ],
-      "note": "Author-read, not independently reviewed. Governance wording from the booklet cover and IFAB circulars; history of the game not researched."
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
     },
     {
       "n": 2,
@@ -105,12 +100,11 @@
       "key": "scoring_rules",
       "title": "Scoring rules",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "A goal counts when the whole ball passes over the goal line, between the posts and under the crossbar, provided the scoring team has not committed an offence (Law 10.1). A goalkeeper who throws the ball directly into the opponents' goal gives a goal kick. If the referee signals a goal before the ball has wholly crossed the line, play restarts with a dropped ball.",
+      "content": "A goal counts when the whole ball passes over the goal line between the posts and under the crossbar, provided the scoring team has not committed an offence (Law 10.1). A goalkeeper who throws the ball directly into the opponents' goal gives a goal kick; a ball that enters a team's own goal from a kick-off gives the opponents a corner. A goal cannot be scored directly from a dropped ball unless two players touch it.",
       "sources": [
-        "SRC-023",
-        "SRC-041"
+        "SRC-023"
       ],
-      "note": "Law 10.1 read in full from SRC-041. Author-read, not independently reviewed."
+      "note": "Law 10.1 and Law 8. Author-read (SRC-023), not independently reviewed."
     },
     {
       "n": 10,
@@ -139,31 +133,24 @@
       "key": "tie_break_procedures",
       "title": "Tie-break procedures",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "Only away goals, extra time (two equal periods of at most 15 minutes) and penalties, alone or combined, may decide a drawn match or tie (Law 10.2). Penalties (Law 10.3): a coin toss picks the goal, and a second toss decides who kicks first. Only players on the field or temporarily off it at the end of the match are eligible; a player sent off during the match cannot take part; cautions from the match do not carry over. If one side has more players it must reduce to the same number. Each side takes five kicks alternately, each by a different player; kicking stops early once one side cannot be caught. If level after five, kicks continue until one side leads after equal kicks, and all eligible players must have kicked before anyone kicks twice (a side may change its order in later rounds). A kicker who accidentally double-touches the ball gets a retake if the ball went in and a missed kick if not. A kicker penalised for an offence after the referee's signal has that kick recorded as missed and is cautioned. A goalkeeper whose offence forces a retake is warned, then cautioned for later offences. A goalkeeper who cannot continue may be replaced; a sent-off goalkeeper must be replaced by an eligible player; other players who cannot continue are not replaced; the match is not abandoned if a team drops below seven.",
+      "content": "Only away goals, extra time (two equal periods, 15 minutes each at most) and penalties are permitted (Law 10.2). Penalties: coin tosses decide the goal and who kicks first. Each side takes five kicks alternately, stopping early if one side can no longer catch up. If level after five, kicks continue until one side leads after equal kicks. Every eligible player kicks once before anyone kicks twice. Sent-off players cannot take part. Cautions do not carry into the shoot-out. The two substitution and goalkeeper-replacement rules in Law 10.3 apply. In 2026/27 text: if the kicker accidentally touches the ball twice, the kick is retaken if it went in and recorded as missed if not; if goalkeeper and kicker offend together, the kick is recorded as missed and the kicker is cautioned (Law 10.3).",
       "sources": [
         "SRC-023",
-        "SRC-038",
-        "SRC-041"
+        "SRC-038"
       ],
-      "note": "Author-read from Laws 10, 12 and 14 in full (SRC-039, SRC-040, SRC-041) plus SRC-023 and SRC-038; not independently reviewed. Laws 13, 15-17 main text not read."
+      "note": "Law 10.2-10.3 from SRC-023 plus SRC-038 changes. Author-read, not independently reviewed."
     },
     {
       "n": 13,
       "key": "fouls_penalties",
       "title": "Fouls and penalties",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "Direct free kick (penalty kick inside the offender's own penalty area): a careless, reckless or excessive-force charge, jump, kick, push, strike, tackle or trip against an opponent (careless: no card; reckless: yellow card; excessive force: red card); also holding, impeding with contact, biting or spitting, throwing an object at the ball, an opponent or an official, and handball offences (Law 12.1). Handball: deliberately touching the ball with the hand/arm, touching it when the arm has made the body unnaturally bigger, or scoring directly from the hand/arm even by accident. Indirect free kick: dangerous play, impeding without contact, dissent or abusive language, stopping the goalkeeper releasing the ball, a deliberate trick pass to the goalkeeper, and goalkeeper handling offences inside the penalty area (Law 12.2). Corner kick: a goalkeeper controlling the ball with the hands for more than eight seconds (Law 12.3). Advantage: a caution or sending-off is given at the next stoppage; after a denial of an obvious goal-scoring chance the player is cautioned, but not if the attacking team then scores. Verbal offences always give an indirect free kick (Law 12.5). 2026/27 delay countdowns: five seconds at throw-ins (throw-in to the opponents) and goal kicks (corner to the opponents). Penalty kick (Law 14): the ball is still on the mark, the kicker is clearly identified and must kick forward, the goalkeeper stays on the goal line (at least one foot touching or in line with it) until the kick, and everyone else stands at least 9.15 m away, behind the mark and outside the area. The kicker may not touch the ball again until another player has. Kicker offences give an indirect free kick if the ball does not go in (retake if it does), except backward kicks, a wrong kicker and illegal feinting, which always give an indirect free kick (the wrong kicker or feinter is cautioned). A goalkeeper offence gives a goal if the ball goes in, and a retake only if the goalkeeper stopped it or clearly affected the kicker (first time a warning, then a caution). If a player of both teams offends, the kick is retaken unless a more serious offence occurs. An accidental double touch by the kicker gives a retake if the ball goes in and an indirect free kick if not. Restarts (Laws 13, 15-17): all free kicks are taken where the offence happened (indirect kicks for an offence in the opponents' goal area from the nearest point on the goal-area line; defenders may take theirs anywhere in their goal area). The ball must be still, and the kicker may not touch it again until another player has; opponents must be 9.15 m away. A direct free kick into the opponents' goal is a goal; an indirect one gives a goal kick; any kick into the taker's own goal gives a corner. If attackers are within 1 m of a wall of three or more, an indirect free kick is awarded. Throw-in: facing the field, part of each foot on or behind the line, both hands from behind and over the head, opponents 2 m away; a throw-in cannot score directly; a throw-in that touches the ground before entering is retaken by the same team. Goal kick: ball still, kicked from inside the goal area, opponents outside the penalty area. Corner kick: ball in the nearest corner area, kicked by an attacker, opponents 9.15 m from the arc, flagpost not moved; a goal may be scored directly, but only against the opponents.",
+      "content": "A direct free kick (or penalty kick inside the penalty area) is given for careless, reckless or excessive-force charging, jumping at, kicking, pushing, striking, tackling or tripping an opponent, for holding, impeding with contact, biting or spitting, and for handball offences (Law 12.1). Careless: no card. Reckless: yellow card. Excessive force: red card. An indirect free kick is given for dangerous play, impeding without contact, dissent or abusive language, and certain goalkeeper offences (Law 12.2). A goalkeeper who holds the ball for more than eight seconds concedes a corner (Law 12.3). Cautionable offences include delaying the restart, dissent, unsporting behaviour and persistent offences (Law 12.4). 2026/27 changes: if advantage is played after a denial of an obvious goal-scoring opportunity and the attackers score, there is no caution; a handball in an unsuccessful attempt to stop a goal still draws a caution unless advantage is played. Delay at a throw-in is penalised by a visual five-second countdown, after which the throw-in goes to the opponents; the same countdown at a goal kick gives the opponents a corner (Laws 15-17). At a penalty kick, an accidental double touch by the kicker means a retake if the ball goes in and an indirect free kick if not; if goalkeeper and kicker offend together the kicker is cautioned and the defending team gets an indirect free kick (Law 14).",
       "sources": [
         "SRC-023",
-        "SRC-038",
-        "SRC-039",
-        "SRC-040",
-        "SRC-042",
-        "SRC-043",
-        "SRC-044",
-        "SRC-045"
+        "SRC-038"
       ],
-      "note": "Author-read from Laws 10, 12, 13, 14, 15, 16 and 17 in full (SRC-039 to SRC-045, The FA's copies of the IFAB text) plus SRC-023 and SRC-038; not independently reviewed. Law 12 sending-off list now read; Laws 1-9 and 11 only partly read."
+      "note": "Author-read from SRC-023 (Laws 1-12) and SRC-038 (2026/27 changes incl. the 28 Apr 2026 additions), not independently reviewed. SRC-038 gives only changed text; Laws 13-17 main text not read."
     },
     {
       "n": 14,
@@ -182,14 +169,12 @@
       "key": "disqualification_rules",
       "title": "Disqualification rules",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "A player, substitute or substituted player is sent off for: denying a goal or obvious goal-scoring opportunity by a deliberate handball, by a non-deliberate handball outside their own penalty area, or by a free-kick offence against an opponent moving towards their goal (except where a penalty is awarded for a genuine attempt to play the ball, which is a caution); serious foul play; biting or spitting; violent conduct; offensive, insulting or abusive language or action; a second caution in the same match; or entering the video operation room (Law 12.4). Competition options added on 28 Apr 2026: leaving the field in protest at a referee decision, instructing or encouraging others to do so, and covering the mouth to hide abusive comments toward an opponent. Cautions cover delaying a restart, dissent, entering, re-entering or leaving the field without permission, not respecting the required distance, persistent offences, unsporting behaviour, and entering the referee review area. Team officials get a warning, a caution or a sending-off by the same ladder (e.g. aggressive behaviour or entering the field to confront an official is a sending-off). A player sent off after kick-off cannot be replaced (Law 3.6); where temporary dismissals (sin bins) are used, a second caution gives a second temporary dismissal.",
+      "content": "A player sent off after the kick-off cannot be replaced (Law 3.6). A player sent off before the team list is submitted cannot be named in any role. A player sent off before kick-off may be replaced by a named substitute. Two cautions in one match mean a sending-off, except where the competition uses temporary dismissals under System A (a second caution gives a second temporary dismissal, then no further part). Two competition options added on 28 Apr 2026: leaving the field in protest at a referee decision (including after a video review), or telling or encouraging other players to do so, is a sending-off offence for players and substitutes; encouraging a walk-off is also a team-official sending-off offence. Covering the mouth to hide abusive comments toward an opponent, in a provocative or inflammatory way, is a further optional sending-off offence.",
       "sources": [
         "SRC-023",
-        "SRC-024",
-        "SRC-038",
-        "SRC-039"
+        "SRC-038"
       ],
-      "note": "Author-read from Law 12 in full (SRC-039) plus SRC-023 and SRC-038; not independently reviewed. Laws 13-17 main text not read."
+      "note": "Author-read from SRC-023 (Laws 1-12) and SRC-038 (2026/27 changes incl. the 28 Apr 2026 additions), not independently reviewed. SRC-038 gives only changed text; Law 12.5 list of sending-off offences otherwise not read; Laws 13-17 main text not read."
     },
     {
       "n": 16,
@@ -207,15 +192,9 @@
       "n": 17,
       "key": "tournament_regulations",
       "title": "Tournament-specific regulations",
-      "status": "VERIFIED WITH LIMITATIONS",
-      "content": "The Laws leave several tournament matters to competition rules: how many substitutes may be named (three to fifteen), the half-time interval (up to 15 minutes), whether a drawn match or two-leg tie is decided by away goals, extra time or penalties, whether an abandoned match is replayed, and options such as temporary dismissals, return substitutes and the optional 2026/27 sending-off offences for walking off or covering the mouth. National FAs, confederations and FIFA may modify certain organisational Laws; the Laws are otherwise not to be changed without IFAB permission. A platform organiser must therefore record these choices per tournament and label them organiser-specific, not official.",
-      "sources": [
-        "SRC-023",
-        "SRC-024",
-        "SRC-026",
-        "SRC-038"
-      ],
-      "note": "Author-read, not independently reviewed. The exact list of modifications the IFAB permits (SRC-026) has not been retrieved, so organiser-level rule editing must not be built from this text. The last sentence is the author's design note."
+      "status": "UNVERIFIED",
+      "content": null,
+      "sources": []
     },
     {
       "n": 18,
@@ -279,18 +258,11 @@
       "key": "last_verification_date",
       "title": "Last verification date",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "2026-12-20 (football sections 1-16 author-read; not independently reviewed; sections 18-21 not researched; protocols in notes-and-modifications and Circular 34 body not read).",
+      "content": "2026-12-20 (football sections 3-16 author-read from IFAB booklet Laws 1-12 and the July 2026 Law changes document; not independently reviewed; Laws 13-17 main text not read).",
       "sources": [
         "SRC-022",
         "SRC-023",
-        "SRC-038",
-        "SRC-039",
-        "SRC-040",
-        "SRC-041",
-        "SRC-042",
-        "SRC-043",
-        "SRC-044",
-        "SRC-045"
+        "SRC-038"
       ]
     }
   ]
