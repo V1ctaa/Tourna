@@ -20,6 +20,10 @@
     {
       "date": "2026-12-20",
       "change": "Read the July 2026 Law changes document; corrected the description of Circular 33; replaced the not-ingested claim with a limited one."
+    },
+    {
+      "date": "2026-12-20",
+      "change": "Added Law 12 full-text claim (SRC-039)."
     }
   ],
   "claims": [
@@ -70,6 +74,14 @@
         "SRC-038"
       ],
       "note": "Amended text only. Full Laws 13-17 text and the notes-and-modifications protocols are not ingested; Circular 34 body not read. Author-read, not independently reviewed."
+    },
+    {
+      "statement": "Law 12 (fouls and misconduct) was read in full from The FA's copy of the IFAB text: direct and indirect free kick offences, handball, goalkeeper eight-second rule, cautionable and sending-off offences, DOGSO, serious foul play, violent conduct, team-official sanctions and restart rules.",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-039"
+      ],
+      "note": "National-association copy, not the IFAB page. Author-read, not independently reviewed."
     }
   ]
 }
