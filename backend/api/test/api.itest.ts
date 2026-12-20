@@ -30,7 +30,8 @@ async function signUp(over: Record<string, unknown> = {}) {
   const r = await api('POST', '/api/v1/auth/register', { body });
   return { ...r, body, token: r.json?.token as string, id: r.json?.user?.id as string };
 }
-async function makeAdmin(userId: string) { await db.query(`INSERT INTO user_roles(user_id, role_code) VALUES ($1,'platform_admin')`, [userId]); }
+// Administrators must have two-factor enabled for their powers to work, so the helper gives the test admin a confirmed (dummy) second factor.
+async function makeAdmin(userId: string) { await db.query(`INSERT INTO user_roles(user_id, role_code) VALUES ($1,'platform_admin')`, [userId]); await db.query(`INSERT INTO user_mfa(user_id, secret_enc, confirmed_at) VALUES ($1,'v1:test', now())`, [userId]); }
 async function makeOrg() { return (await db.query(`INSERT INTO organisations(name, kind) VALUES ($1,'club') RETURNING id`, [`Org ${uniq()}`])).rows[0].id as string; }
 
 before(async () => {
@@ -80,7 +81,7 @@ test('passwords are stored as salted scrypt hashes; session tokens are stored on
 });
 
 test('minors: registered with guardian consent pending and cannot hold organiser roles', async () => {
-  const kid = await signUp({ dateOfBirth: '2012-05-01' });
+  const kid = await signUp({ dateOfBirth: '2012-05-01', guardianEmail: 'parent@example.com' });
   assert.equal(kid.status, 201); assert.equal(kid.json.user.guardianConsent, 'pending');
   const admin = await signUp(); await makeAdmin(admin.id);
   const org = await makeOrg();

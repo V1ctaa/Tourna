@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { base32Decode, base32Encode, generateRecoveryCodes, generateSecret, hotp, normaliseRecoveryCode, otpauthUrl, totp, verifyTotp } from '../src/totp.ts';
-import { decryptSecret, encryptSecret, parseKey } from '../src/secretbox.ts';
+import { decryptSecret, decryptWithKeyring, encryptSecret, encryptWithKeyring, keyIdOf, parseKey, parseKeyring } from '../src/secretbox.ts';
 
 // ---- Independent references: values published in the RFCs, not produced by this code ----
 // RFC 6238 Appendix B, Table 1 (fetched from rfc-editor.org/rfc/rfc6238 on 2026-12-13). Secrets differ per hash (verified erratum 2866):
@@ -89,4 +89,15 @@ test('secretbox: round trip; fresh IV each time; wrong key, wrong user context a
   assert.throws(() => decryptSecret(flipped, key, 'user-1'), 'tampering');
   assert.throws(() => decryptSecret('garbage', key, 'user-1')); assert.throws(() => decryptSecret('v1:AAAA', key, 'user-1'));
   assert.throws(() => parseKey('c2hvcnQ='), /32 bytes/);
+});
+
+test('key rotation: the keyring encrypts with the first key, still reads older keys, refuses unknown ones, and validates its configuration', () => {
+  const k1 = Buffer.alloc(32, 1).toString('base64'), k2 = Buffer.alloc(32, 2).toString('base64');
+  const oldRing = parseKeyring(undefined, k1)!, newRing = parseKeyring(`v2:${k2},v1:${k1}`, undefined)!, onlyNew = parseKeyring(`v2:${k2}`, undefined)!;
+  assert.equal(oldRing.current.id, 'v1'); assert.equal(newRing.current.id, 'v2'); assert.equal(parseKeyring(undefined, undefined), null);
+  const plain = generateSecret(); const oldBox = encryptWithKeyring(plain, oldRing, 'u1'), newBox = encryptWithKeyring(plain, newRing, 'u1');
+  assert.equal(keyIdOf(oldBox), 'v1'); assert.equal(keyIdOf(newBox), 'v2');
+  assert.deepEqual(decryptWithKeyring(oldBox, newRing, 'u1'), plain, 'old secrets stay readable after rotation'); assert.deepEqual(decryptWithKeyring(newBox, newRing, 'u1'), plain);
+  assert.throws(() => decryptWithKeyring(oldBox, onlyNew, 'u1'), /no key available for id "v1"/, 'dropping the old key makes old secrets unreadable');
+  assert.throws(() => parseKeyring('nocolon', undefined)); assert.throws(() => parseKeyring(`v1:${k1},v1:${k2}`, undefined), /duplicate/); assert.throws(() => parseKeyring('bad id:AAAA', undefined));
 });

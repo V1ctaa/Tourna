@@ -9,6 +9,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   const f = await formFields(req);
   const body: Record<string, string> = { email: f.email ?? '', password: f.password ?? '', username: f.username ?? '', displayName: f.displayName ?? '' };
   if (f.dateOfBirth) body.dateOfBirth = f.dateOfBirth;
+  if (f.guardianEmail?.trim()) body.guardianEmail = f.guardianEmail.trim();
   try {
     const r = await api<{ token: string; expiresAt: string }>('/api/v1/auth/register', { method: 'POST', body, ip: clientIp(req) });
     const res = redirectTo(req, '/dashboard?m=registered');

@@ -49,21 +49,27 @@ export function isMinor(dob: string | undefined, today = new Date()): boolean {
   return age < 18;
 }
 
-export interface RegisterDto { email: string; password: string; username: string; displayName: string; countryCode?: string; dateOfBirth?: string }
+export interface RegisterDto { email: string; password: string; username: string; displayName: string; countryCode?: string; dateOfBirth?: string; guardianEmail?: string }
 export function parseRegister(body: unknown): RegisterDto {
   const e: Record<string, string> = {};
-  const o = { ...obj(body, ['email', 'password', 'username', 'displayName', 'countryCode', 'dateOfBirth'], e) };
-  if (typeof o.email === 'string') o.email = o.email.trim();   // trim before the format check, never mutating the caller's object
+  const o = { ...obj(body, ['email', 'password', 'username', 'displayName', 'countryCode', 'dateOfBirth', 'guardianEmail'], e) };
+  if (typeof o.email === 'string') o.email = o.email.trim();
+  if (typeof o.guardianEmail === 'string') o.guardianEmail = o.guardianEmail.trim();   // trim before the format check, never mutating the caller's object
   const email = str(o, 'email', e, { required: true, max: 254, pattern: EMAIL, patternMsg: 'must be a valid email address' });
   const password = str(o, 'password', e, { required: true, min: 10, max: 200 });
   const username = str(o, 'username', e, { required: true, pattern: USERNAME, patternMsg: '3-30 letters, digits or underscores', max: 30 });
   const displayName = str(o, 'displayName', e, { required: true, min: 1, max: 80 });
   const countryCode = str(o, 'countryCode', e, { max: 2, min: 2, pattern: /^[A-Za-z]{2}$/, patternMsg: 'must be a 2-letter country code' });
   const dateOfBirth = str(o, 'dateOfBirth', e, { max: 10 });
+  let guardianEmail = str(o, 'guardianEmail', e, { max: 254, pattern: EMAIL, patternMsg: 'must be a valid email address' });
   if (dateOfBirth !== undefined && !validDob(dateOfBirth)) e.dateOfBirth = 'must be a real date (YYYY-MM-DD) in the past';
   if (displayName !== undefined && displayName.trim().length === 0) e.displayName = 'must not be blank';
+  if (dateOfBirth !== undefined && !e.dateOfBirth && isMinor(dateOfBirth)) {
+    if (!guardianEmail) e.guardianEmail = 'a parent or guardian email is required for people under 18';
+    else if (email && guardianEmail.toLowerCase() === email.trim().toLowerCase()) e.guardianEmail = 'must be different from your own email';
+  } else guardianEmail = undefined;   // adults: ignored, never stored
   finish(e);
-  return { email: email!.trim().toLowerCase(), password: password!, username: username!, displayName: displayName!.trim(), countryCode: countryCode?.toUpperCase(), dateOfBirth };
+  return { email: email!.trim().toLowerCase(), password: password!, username: username!, displayName: displayName!.trim(), countryCode: countryCode?.toUpperCase(), dateOfBirth, guardianEmail: guardianEmail?.toLowerCase() };
 }
 
 export interface LoginDto { email: string; password: string; device?: string }
@@ -170,4 +176,50 @@ export function parseMfaDisable(body: unknown): SecondFactor & { password: strin
   const e: Record<string, string> = {}; const o = obj(body, ['password', 'code', 'recoveryCode'], e);
   const password = str(o, 'password', e, { required: true, max: 200 });
   const sf = secondFactor(o, e); finish(e); return { password: password!, ...sf };
+}
+
+export function parseGuardianToken(body: unknown): { token: string } {
+  const e: Record<string, string> = {}; const o = obj(body, ['token'], e);
+  const token = str(o, 'token', e, { required: true, min: 20, max: 200, pattern: /^[A-Za-z0-9_-]+$/, patternMsg: 'invalid token' }); finish(e); return { token: token! };
+}
+export function parseGuardianDecision(body: unknown): { token: string; decision: 'approve' | 'decline' } {
+  const e: Record<string, string> = {}; const o = obj(body, ['token', 'decision'], e);
+  const token = str(o, 'token', e, { required: true, min: 20, max: 200, pattern: /^[A-Za-z0-9_-]+$/, patternMsg: 'invalid token' });
+  const decision = str(o, 'decision', e, { required: true, max: 10 });
+  if (decision !== undefined && decision !== 'approve' && decision !== 'decline') e.decision = 'must be approve or decline';
+  finish(e); return { token: token!, decision: decision as 'approve' | 'decline' };
+}
+export function parseDeleteAccount(body: unknown): SecondFactor & { password: string } {
+  const e: Record<string, string> = {}; const o = obj(body, ['password', 'code', 'recoveryCode'], e);
+  const password = str(o, 'password', e, { required: true, max: 200 });
+  const code = str(o, 'code', e, { max: 6, min: 6, pattern: CODE, patternMsg: 'must be 6 digits' });
+  const recoveryCode = str(o, 'recoveryCode', e, { max: 32, min: 8, pattern: /^[A-Za-z0-9 -]+$/, patternMsg: 'invalid recovery code' });
+  if (code !== undefined && recoveryCode !== undefined) e.recoveryCode = 'send either code or recoveryCode, not both';
+  finish(e); return { password: password!, code, recoveryCode };
+}
+export function parseSuspend(body: unknown): { reason: string } {
+  const e: Record<string, string> = {}; const o = obj(body, ['reason'], e);
+  const reason = str(o, 'reason', e, { required: true, min: 3, max: 200 });
+  if (reason !== undefined && reason.trim().length < 3) e.reason = 'must be at least 3 characters'; finish(e); return { reason: reason!.trim() };
+}
+export function parseAdminUserQuery(q: Record<string, unknown>): { q: string | null; status: string | null; limit: number; cursor: string | null } {
+  const e: Record<string, string> = {}; const page = (() => { try { return parsePage(q.limit, q.cursor); } catch (x) { Object.assign(e, (x as ApiError).fields); return { limit: 20, cursor: null }; } })();
+  let text: string | null = null; if (q.q !== undefined) { if (typeof q.q === 'string' && q.q.length <= 100) text = q.q.trim() || null; else e.q = 'must be at most 100 characters'; }
+  let status: string | null = null; if (q.status !== undefined && q.status !== '') { if (typeof q.status === 'string' && ['active', 'suspended', 'deleted'].includes(q.status)) status = q.status; else e.status = 'must be active, suspended or deleted'; }
+  finish(e); return { q: text, status, limit: page.limit, cursor: page.cursor };
+}
+export function parseAuditQuery(q: Record<string, unknown>): { limit: number; before: number | null; action: string | null } {
+  const e: Record<string, string> = {}; let limit = 50, before: number | null = null, action: string | null = null;
+  if (q.limit !== undefined) { const n = Number(q.limit); if (!Number.isInteger(n) || n < 1 || n > 200) e.limit = 'must be an integer from 1 to 200'; else limit = n; }
+  if (q.before !== undefined) { const n = Number(q.before); if (!Number.isInteger(n) || n < 1) e.before = 'invalid cursor'; else before = n; }
+  if (q.action !== undefined && q.action !== '') { if (typeof q.action === 'string' && /^[a-z_.]{1,50}$/.test(q.action)) action = q.action; else e.action = 'invalid action'; }
+  finish(e); return { limit, before, action };
+}
+
+export function parseAdminOrgQuery(q: Record<string, unknown>): { q: string | null; verified: boolean | null; limit: number; cursor: string | null } {
+  const e: Record<string, string> = {};
+  const page = (() => { try { return parsePage(q.limit, q.cursor); } catch (x) { Object.assign(e, (x as ApiError).fields); return { limit: 20, cursor: null }; } })();
+  let text: string | null = null; if (q.q !== undefined) { if (typeof q.q === 'string' && q.q.length <= 100) text = q.q.trim() || null; else e.q = 'must be at most 100 characters'; }
+  let verified: boolean | null = null; if (q.verified !== undefined && q.verified !== '') { if (q.verified === 'true') verified = true; else if (q.verified === 'false') verified = false; else e.verified = 'must be true or false'; }
+  finish(e); return { q: text, verified, limit: page.limit, cursor: page.cursor };
 }

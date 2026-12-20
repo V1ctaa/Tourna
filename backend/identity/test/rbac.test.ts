@@ -24,13 +24,13 @@ test('team role applies only to its own team', () => {
 });
 
 test('platform role applies everywhere', () => {
-  const a = actor([{ role: 'platform_admin', scopeId: null }]);
+  const a = { ...actor([{ role: 'platform_admin', scopeId: null }]), mfa: true };   // administrators need two-factor for their powers to apply
   assert.equal(can(a, 'audit.read', { organisationId: 'anything' }), true);
 });
 
 test('suspended and deleted actors are denied even with roles', () => {
   for (const s of ['suspended', 'deleted'] as const)
-    assert.equal(can(actor([{ role: 'platform_admin', scopeId: null }], s), 'audit.read'), false);
+    assert.equal(can({ ...actor([{ role: 'platform_admin', scopeId: null }], s), mfa: true }, 'audit.read'), false);
 });
 
 test('malformed org assignment without scopeId never grants access', () => {
@@ -55,4 +55,11 @@ test('assignment validation', () => {
 
 test('matrix integrity: every role permission is a defined permission', () => {
   for (const r of roleCodes) for (const p of roleMatrix[r].permissions) assert.ok(permissionCodes.includes(p as never), `${r}:${p}`);
+});
+
+test('platform administrators need two-factor: without it their powers are inert, with it they work; other roles are unaffected', () => {
+  const admin = (mfa?: boolean): Actor => ({ userId: 'a', status: 'active', roles: [{ role: 'platform_admin', scopeId: null }], ...(mfa === undefined ? {} : { mfa }) });
+  assert.equal(can(admin(), 'user.manage'), false); assert.equal(can(admin(false), 'user.manage'), false); assert.equal(can(admin(true), 'user.manage'), true);
+  const org: Actor = { userId: 'o', status: 'active', roles: [{ role: 'organiser', scopeId: 'orgA' }] };
+  assert.equal(can(org, 'tournament.manage', { organisationId: 'orgA' }), true, 'organisers do not need it (yet)');
 });

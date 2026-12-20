@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRegister, parseLogin, parsePatchMe, parseGrantRole, parseCreateOrg, parseAddMember, parseVerifyEmail, parsePage, validDob, isMinor, ApiError } from '../src/validation.ts';
+import { parseRegister, parseLogin, parsePatchMe, parseGrantRole, parseCreateOrg, parseAddMember, parseVerifyEmail, parsePage, parseDeleteAccount, parseSuspend, parseGuardianDecision, parseAdminUserQuery, parseAuditQuery, validDob, isMinor, ApiError } from '../src/validation.ts';
 import { RateLimiter } from '../src/ratelimit.ts';
 
 const good = { email: ' Ann@Example.COM ', password: 'a-long-password', username: 'ann_1', displayName: ' Ann ' };
@@ -8,7 +8,7 @@ const fields = (fn: () => unknown) => { try { fn(); } catch (e) { return (e as A
 
 test('register: normalises email/name/country; accepts optional fields', () => {
   assert.deepEqual(parseRegister({ ...good, countryCode: 'ug', dateOfBirth: '2000-02-29' }),
-    { email: 'ann@example.com', password: 'a-long-password', username: 'ann_1', displayName: 'Ann', countryCode: 'UG', dateOfBirth: '2000-02-29' });
+    { email: 'ann@example.com', password: 'a-long-password', username: 'ann_1', displayName: 'Ann', countryCode: 'UG', dateOfBirth: '2000-02-29', guardianEmail: undefined });
 });
 test('register: reports every problem at once, rejects unknown fields (no mass assignment)', () => {
   const f = fields(() => parseRegister({ email: 'nope', password: 'short', username: 'x', displayName: '   ', role: 'platform_admin', status: 'active' }))!;
@@ -64,4 +64,26 @@ test('organisation, member and token parsers; pagination bounds', () => {
   assert.deepEqual(parsePage('100', '11111111-1111-1111-1111-111111111111'), { limit: 100, cursor: '11111111-1111-1111-1111-111111111111' });
   for (const l of ['0', '101', '1.5', 'abc', '-1']) assert.ok(fields(() => parsePage(l, undefined))!.limit, l);
   assert.ok(fields(() => parsePage(undefined, 'nope'))!.cursor);
+});
+
+test('under-18 registration needs a different, valid guardian email; adults\' guardian email is ignored', () => {
+  const kid = { ...good, dateOfBirth: '2012-05-01' };
+  assert.ok(fields(() => parseRegister(kid))!.guardianEmail, 'required for minors');
+  assert.ok(fields(() => parseRegister({ ...kid, guardianEmail: ' ANN@example.com ' }))!.guardianEmail, 'must differ from the account email (case and spaces ignored)');
+  assert.ok(fields(() => parseRegister({ ...kid, guardianEmail: 'nope' }))!.guardianEmail);
+  assert.equal(parseRegister({ ...kid, guardianEmail: ' Parent@Example.com ' }).guardianEmail, 'parent@example.com');
+  assert.equal(parseRegister({ ...good, dateOfBirth: '1990-01-01', guardianEmail: 'x@example.com' }).guardianEmail, undefined);
+  assert.equal(parseRegister(good).guardianEmail, undefined);
+});
+test('account, admin and consent parsers', () => {
+  const f = (fn: () => unknown) => fields(fn);
+  assert.deepEqual(parseDeleteAccount({ password: 'x' }), { password: 'x', code: undefined, recoveryCode: undefined });
+  assert.ok(f(() => parseDeleteAccount({ password: 'x', code: '123456', recoveryCode: 'ABCDE-FGHIJ' }))!.recoveryCode);
+  assert.deepEqual(parseSuspend({ reason: '  spam  ' }), { reason: 'spam' }); assert.ok(f(() => parseSuspend({ reason: 'x' }))!.reason);
+  assert.deepEqual(parseGuardianDecision({ token: 'A'.repeat(43), decision: 'approve' }), { token: 'A'.repeat(43), decision: 'approve' });
+  assert.ok(f(() => parseGuardianDecision({ token: 'A'.repeat(43), decision: 'maybe' }))!.decision);
+  assert.deepEqual(parseAdminUserQuery({ q: ' ann ', status: 'active', limit: '5' }), { q: 'ann', status: 'active', limit: 5, cursor: null });
+  assert.ok(f(() => parseAdminUserQuery({ status: 'weird' }))!.status); assert.ok(f(() => parseAdminUserQuery({ limit: '0' }))!.limit);
+  assert.deepEqual(parseAuditQuery({}), { limit: 50, before: null, action: null }); assert.deepEqual(parseAuditQuery({ limit: '10', before: '99', action: 'user.register' }), { limit: 10, before: 99, action: 'user.register' });
+  assert.ok(f(() => parseAuditQuery({ action: 'DROP TABLE' }))!.action); assert.ok(f(() => parseAuditQuery({ limit: '1000' }))!.limit);
 });

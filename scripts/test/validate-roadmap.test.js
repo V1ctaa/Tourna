@@ -19,10 +19,10 @@ const run = (mutate, args = []) => {
 test('real roadmap is consistent (and reports unapproved out-of-order work)', () => {
   const r = run(() => {}); assert.equal(r.status, 0, r.stderr); assert.match(r.stdout, /NOT approved|roadmap OK/);
 });
-test('--strict fails while out-of-order work lacks the owner approval', () => {
-  const r = run((j) => { j.stages[5].status = 'not_started'; }, ['--strict']);
-  // real file has stages 3/4 out of order without approval
-  assert.notEqual(r.status, 0);
+test('--strict fails while out-of-order work lacks the owner approval, and passes once approved', () => {
+  const unapproved = run((j) => { for (const w of j.waivers) { w.approvedBy = null; w.approvedOn = null; } }, ['--strict']);
+  assert.notEqual(unapproved.status, 0); assert.match(unapproved.stdout, /NOT approved/);
+  assert.equal(run(() => {}, ['--strict']).status, 0, 'the real roadmap has the owner\'s approval recorded');
 });
 test('approving the waivers clears the notes', () => {
   const r = run((j) => { for (const w of j.waivers) { w.approvedBy = 'Ondoma'; w.approvedOn = '2026-12-13'; } j.currentStage = 0; }, ['--strict']);

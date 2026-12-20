@@ -12,8 +12,12 @@ import { OrganisationsService } from './orgs.service.ts';
 import { EmailVerificationService } from './email.service.ts';
 import { MfaService } from './mfa.service.ts';
 import { IdempotencyInterceptor } from './idempotency.ts';
+import { GuardianService } from './guardian.service.ts';
+import { AccountService } from './account.service.ts';
+import { AdminService } from './admin.service.ts';
+import { LIMITERS, LimiterFactory } from './limiters.ts';
 import { AuthGuard, OptionalAuthGuard } from './auth.guard.ts';
-import { AuthController, OrganisationsController, UsersController } from './controllers.ts';
+import { AdminController, AuthController, GuardianController, OrganisationsController, UsersController } from './controllers.ts';
 import { ApiError } from './validation.ts';
 
 /** One error shape for everything: { error: { code, message, fields? } }. Internal details are never returned. */
@@ -44,8 +48,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
 export function buildModule(cfg: ApiConfig, pool: Pool) {
   @Module({
-    controllers: [AuthController, UsersController, OrganisationsController],
-    providers: [{ provide: CONFIG, useValue: cfg }, { provide: DB, useValue: pool }, EmailVerificationService, { provide: MfaService, useFactory: () => new MfaService(pool, cfg) }, AuthService, UsersService, OrganisationsService, AuthGuard, OptionalAuthGuard, IdempotencyInterceptor],
+    controllers: [AuthController, UsersController, OrganisationsController, GuardianController, AdminController],
+    providers: [{ provide: CONFIG, useValue: cfg }, { provide: DB, useValue: pool }, EmailVerificationService, { provide: LIMITERS, useFactory: () => new LimiterFactory(cfg.redisUrl) },
+      { provide: MfaService, useFactory: (l: LimiterFactory) => new MfaService(pool, cfg, l), inject: [LIMITERS] }, GuardianService, AccountService, AdminService, AuthService, UsersService, OrganisationsService, AuthGuard, OptionalAuthGuard, IdempotencyInterceptor],
   })
   class AppModule {}
   return AppModule;

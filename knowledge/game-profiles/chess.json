@@ -30,89 +30,122 @@
       "n": 3,
       "key": "objective",
       "title": "Objective of the game",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Two players move pieces alternately on a chessboard, White first. Each tries to checkmate the opponent's king: attack it so that the opponent has no legal move (Art. 1.4).",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read from the FIDE Laws of Chess text applied from 2023-01-01 (SRC-037), not independently reviewed; hosted copy not yet compared with the Handbook page."
     },
     {
       "n": 4,
       "key": "equipment",
       "title": "Equipment requirements",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "An 8x8 board of 64 alternately light and dark squares, with the near right-hand corner square white (Art. 2.1). Each side has 16 pieces: a king, queen, two rooks, two bishops, two knights and eight pawns (Art. 2.2). Over-the-board games use a two-display chess clock and a scoresheet (paper or approved electronic) (Arts. 6, 8). Electronic devices are not allowed in the playing venue unless the arbiter approves.",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read from the FIDE Laws of Chess text applied from 2023-01-01 (SRC-037), not independently reviewed; hosted copy not yet compared with the Handbook page."
     },
     {
       "n": 5,
       "key": "playing_area",
       "title": "Playing area requirements",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "The chessboard (Art. 2) inside a 'playing area' set by the organiser; players need the arbiter's permission to leave the playing venue (Art. 11.2). Screens or demonstration boards may show the position, but a player may not base a claim only on them (Art. 6.12).",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read from the FIDE Laws of Chess text applied from 2023-01-01 (SRC-037), not independently reviewed; hosted copy not yet compared with the Handbook page."
     },
     {
       "n": 6,
       "key": "number_of_participants",
       "title": "Number of participants",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Two opponents per game (Art. 1.1). Tournaments may have many players; the Laws do not set a tournament size.",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read from the FIDE Laws of Chess text applied from 2023-01-01 (SRC-037), not independently reviewed; hosted copy not yet compared with the Handbook page."
     },
     {
       "n": 7,
       "key": "configurations",
       "title": "Individual and team configurations",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "The Laws cover over-the-board play. Standard chess has at least 60 minutes per player; Rapid more than 10 and under 60 (Appendix A); Blitz 10 minutes or less (Appendix B). Times count the main time plus 60 times any increment. Chess960 and games for blind or visually disabled players have their own guidelines (Appendix D, Guidelines II). Individual play only in these Laws; team events are set by event regulations.",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read (SRC-037), not independently reviewed. The last sentence is the author's summary, not a quote of the Laws."
     },
     {
       "n": 8,
       "key": "duration",
       "title": "Game duration",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "No fixed game length. Each player has an allotted time, with a minimum number of moves or all moves in a period, plus optional increment, set in advance (Art. 6.3). A player whose flag falls loses, unless the opponent cannot possibly checkmate, which makes it a draw (Art. 6.9). A player who arrives after the default time loses, unless the arbiter decides otherwise (Art. 6.7).",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read from the FIDE Laws of Chess text applied from 2023-01-01 (SRC-037), not independently reviewed; hosted copy not yet compared with the Handbook page."
     },
     {
       "n": 9,
       "key": "scoring_rules",
       "title": "Scoring rules",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Unless the event regulations say otherwise: win or win by forfeit 1 point, draw half a point, loss or forfeit 0 (Art. 10.1). Scores such as 3/4 - 1/4 are not allowed (Art. 10.2). Events may use another scale such as 3-1-0.",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read from the FIDE Laws of Chess text applied from 2023-01-01 (SRC-037), not independently reviewed; hosted copy not yet compared with the Handbook page."
     },
     {
       "n": 10,
       "key": "winning_conditions",
       "title": "Winning conditions",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Checkmate (Art. 5.1.1); the opponent resigns (5.1.2); the opponent's flag falls while the winner could still checkmate (6.9); the opponent forfeits, e.g. by arriving after the default time (6.7), a second completed illegal move (7.5.5) or an arbiter's penalty (12.9.6).",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read from the FIDE Laws of Chess text applied from 2023-01-01 (SRC-037), not independently reviewed; hosted copy not yet compared with the Handbook page."
     },
     {
       "n": 11,
       "key": "draw_conditions",
       "title": "Draw conditions",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Stalemate (5.2.1); dead position where neither side can checkmate (5.2.2); agreement after both players have made at least one move (5.2.3); a correct claim of the same position a third time (9.2) or of 50 moves by each player without a pawn move or capture (9.3); automatic draw after five repetitions (9.6.1) or 75 moves without a pawn move or capture, unless the last move is checkmate (9.6.2). Event regulations may bar draw offers without the arbiter's consent (9.1.1).",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read from the FIDE Laws of Chess text applied from 2023-01-01 (SRC-037), not independently reviewed; hosted copy not yet compared with the Handbook page."
     },
     {
       "n": 12,
       "key": "tie_break_procedures",
       "title": "Tie-break procedures",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "The Laws of Chess do not define tie-break methods; the regulations of the event do. Swiss pairing and tie-break rules are in the FIDE Handbook (see SRC-027 to SRC-029), not here.",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read (SRC-037); statement that the Laws define no tie-breaks is the author's reading of Articles 1-12 and not independently reviewed."
     },
     {
       "n": 13,
       "key": "fouls_penalties",
       "title": "Fouls and penalties",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Illegal moves: the position is restored; the opponent gets two extra minutes for the first completed illegal move and the offender loses on the second (7.5.5); rapid play uses one minute. Touch-move: a touched piece must be moved or captured (4.3). Arbiter penalties, in this list: warning; more time for the opponent; less time for the offender; more points for the opponent; fewer for the offender; game loss; a pre-announced fine; exclusion from rounds; expulsion (12.9).",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read from the FIDE Laws of Chess text applied from 2023-01-01 (SRC-037), not independently reviewed; hosted copy not yet compared with the Handbook page."
     },
     {
       "n": 14,
@@ -126,17 +159,23 @@
       "n": 15,
       "key": "disqualification_rules",
       "title": "Disqualification rules",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Persistent refusal to follow the Laws loses the game (11.7); if both players do so, both lose (11.8). A player with an unapproved electronic device in the playing venue loses the game, unless event regulations set a lighter penalty (11.3.2.2). The arbiter may exclude a player from rounds or expel them from the competition (12.9.8-12.9.9).",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read from the FIDE Laws of Chess text applied from 2023-01-01 (SRC-037), not independently reviewed; hosted copy not yet compared with the Handbook page."
     },
     {
       "n": 16,
       "key": "referee_responsibilities",
       "title": "Referee responsibilities",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "The arbiter makes sure the Laws are observed, ensures fair play, keeps the environment calm, supervises the competition and acts for disabled or medically affected players (Art. 12). The arbiter does not intervene in a game except where the Laws say so and may award extra time after outside disturbance (12.5, 12.6). Players may ask for an explanation of the Laws and may appeal an arbiter's decision unless the event regulations say otherwise (11.9, 11.10).",
+      "sources": [
+        "SRC-037"
+      ],
+      "note": "Author-read from the FIDE Laws of Chess text applied from 2023-01-01 (SRC-037), not independently reviewed; hosted copy not yet compared with the Handbook page."
     },
     {
       "n": 17,
@@ -197,10 +236,10 @@
       "key": "applicable_rules_edition",
       "title": "Applicable rules edition",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "Swiss pairing: FIDE Swiss Rules applied from 2026-02-01. Laws of Chess: the handbook index lists the 2023 edition as the latest; its content has not been read.",
+      "content": "FIDE Laws of Chess approved 2022-08-07, applied from 2023-01-01 (the latest edition the FIDE Handbook index listed on 2026-12-12). Swiss pairing: FIDE Dutch system effective 2026-02-01.",
       "sources": [
-        "SRC-027",
-        "SRC-035"
+        "SRC-035",
+        "SRC-037"
       ]
     },
     {
@@ -208,9 +247,10 @@
       "key": "last_verification_date",
       "title": "Last verification date",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "2026-12-13 (author-checked, not independently reviewed; Swiss pairing text read, Laws of Chess not read).",
+      "content": "2026-12-20 (chess sections 3-16 author-read from the 2023 Laws text; not independently reviewed; no newer edition found).",
       "sources": [
-        "SRC-027"
+        "SRC-035",
+        "SRC-037"
       ]
     }
   ]

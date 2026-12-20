@@ -43,6 +43,7 @@ export async function MainNav() {
         {signedIn ? (<>
           <li><Link href="/settings/profile">Profile</Link></li>
           <li><Link href="/settings/security">Security</Link></li>
+          <li><Link href="/settings/privacy">Privacy</Link></li>
           <li><form method="post" action="/api/session/logout"><button type="submit" className="linklike">Sign out</button></form></li>
         </>) : (<>
           <li><Link href="/login">Sign in</Link></li>
@@ -58,5 +59,15 @@ export function Unavailable() {
   return (<>
     <h1>Temporarily unavailable</h1>
     <p role="alert" className="alert">This page cannot load right now because the service is temporarily unavailable. Please try again in a moment.</p>
+  </>);
+}
+
+/** Shown on administrator pages when the API refuses: explains why in plain words and, for the two-factor case, where to fix it. */
+export function AdminDenied({ code }: { code: string }) {
+  return (<>
+    <h1>Administrator tools</h1>
+    {code === 'mfa_required'
+      ? <p className="alert" role="alert">{errorText('mfa_required')} <Link href="/settings/security">Open security settings</Link></p>
+      : <p className="alert" role="alert">You need to be a platform administrator to use this page.</p>}
   </>);
 }

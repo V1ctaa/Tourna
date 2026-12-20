@@ -1,6 +1,10 @@
 {
   "version": 1,
-  "scopes": ["platform", "organisation", "team"],
+  "scopes": [
+    "platform",
+    "organisation",
+    "team"
+  ],
   "permissions": {
     "user.manage": "Suspend, verify and administer user accounts",
     "audit.read": "Read the audit trail",
@@ -20,13 +24,70 @@
     "training.programme.create": "Create training programmes"
   },
   "roles": {
-    "platform_admin": { "scope": "platform", "permissions": ["user.manage", "audit.read", "tournament.view_private", "match.revise", "match.dispute.resolve"] },
-    "organiser": { "scope": "organisation", "permissions": ["org.manage", "org.members.manage", "tournament.create", "tournament.manage", "tournament.publish", "tournament.view_private", "audit.read"] },
-    "tournament_supervisor": { "scope": "organisation", "permissions": ["tournament.manage", "tournament.view_private", "match.verify", "match.revise", "match.dispute.resolve"] },
-    "official": { "scope": "organisation", "permissions": ["match.score", "match.verify"] },
-    "team_manager": { "scope": "team", "permissions": ["team.manage", "match.dispute.submit"] },
-    "player": { "scope": "platform", "permissions": ["team.create", "match.dispute.submit"] },
-    "coach": { "scope": "platform", "permissions": ["team.create", "training.programme.create"] },
-    "spectator": { "scope": "platform", "permissions": [] }
+    "platform_admin": {
+      "scope": "platform",
+      "permissions": [
+        "user.manage",
+        "audit.read",
+        "tournament.view_private",
+        "match.revise",
+        "match.dispute.resolve"
+      ],
+      "requiresMfa": true
+    },
+    "organiser": {
+      "scope": "organisation",
+      "permissions": [
+        "org.manage",
+        "org.members.manage",
+        "tournament.create",
+        "tournament.manage",
+        "tournament.publish",
+        "tournament.view_private",
+        "audit.read"
+      ]
+    },
+    "tournament_supervisor": {
+      "scope": "organisation",
+      "permissions": [
+        "tournament.manage",
+        "tournament.view_private",
+        "match.verify",
+        "match.revise",
+        "match.dispute.resolve"
+      ]
+    },
+    "official": {
+      "scope": "organisation",
+      "permissions": [
+        "match.score",
+        "match.verify"
+      ]
+    },
+    "team_manager": {
+      "scope": "team",
+      "permissions": [
+        "team.manage",
+        "match.dispute.submit"
+      ]
+    },
+    "player": {
+      "scope": "platform",
+      "permissions": [
+        "team.create",
+        "match.dispute.submit"
+      ]
+    },
+    "coach": {
+      "scope": "platform",
+      "permissions": [
+        "team.create",
+        "training.programme.create"
+      ]
+    },
+    "spectator": {
+      "scope": "platform",
+      "permissions": []
+    }
   }
 }

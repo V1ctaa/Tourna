@@ -38,6 +38,10 @@ export class UsersService {
   }
 
   async patchMe(userId: string, dto: PatchMeDto) {
+    if (dto.visibility && dto.visibility !== 'private') {
+      const g = (await this.pool.query('SELECT guardian_consent FROM users WHERE id = $1', [userId])).rows[0]?.guardian_consent;
+      if (g === 'pending' || g === 'denied') throw new ApiError(403, 'guardian_consent_required', 'Your profile stays private until a parent or guardian approves your account.');
+    }
     const c = await this.pool.connect();
     try {
       await c.query('BEGIN');

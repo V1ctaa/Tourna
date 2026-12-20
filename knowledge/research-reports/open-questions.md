@@ -1,5 +1,5 @@
 # Open research items (blueprint §46) — all OPEN
-- DLS27 actual availability, multiplayer modes, integration possibilities  — PARTLY RESEARCHED 2026-12-13: release status CONFLICTING (third-party only), no official API found; see stage0-football-chess-dls.md
+- DLS27 availability — RESOLVED for iOS 2026-12-20: the US App Store listing shows Dream League Soccer 2027, version 27.000 on 2026-12-01 (SRC-031). Android not checked. Still open: multiplayer rules and any integration or result API (none found, limited search).
 - Which mobile publishers permit result/account integrations
 - Anti-cheat / match-verification integrations for esports
 - Requirements for FIDE-rated event submissions  — PARTLY RESEARCHED 2026-12-13: Swiss edition verified; current Laws of Chess and Rating Regulations editions NOT established

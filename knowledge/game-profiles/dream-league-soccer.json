@@ -13,18 +13,23 @@
       "n": 1,
       "key": "introduction",
       "title": "Game introduction",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Dream League Soccer is a free-to-play mobile football game from First Touch Games Ltd in which the player builds a club from FIFPRO-licensed players and works up through divisions and cups. The listing describes 8 divisions, more than 10 cup competitions, clans, daily scenarios and an online mode called Dream League Live with global leaderboards and events.",
+      "sources": [
+        "SRC-031"
+      ],
+      "note": "Author-read from the publisher's US App Store listing (SRC-031), not independently reviewed. No First Touch Games rulebook or tournament rules were found."
     },
     {
       "n": 2,
       "key": "history_governing_body",
       "title": "History and governing body",
-      "status": "PROPOSED",
-      "content": "Primary research authority named in the blueprint: First Touch Games. History not yet researched.",
-      "sources": [],
-      "note": "From the blueprint's authority table, not yet checked against the authority's own site."
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Publisher and rule-setter: First Touch Games Ltd (UK). There is no independent governing body; match settings, divisions and events are defined by the publisher and may change with game updates. The 2027 edition is listed from version 27.000 on 1 Dec 2026.",
+      "sources": [
+        "SRC-031"
+      ],
+      "note": "Publisher from SRC-031. History before 2020 not researched. Author-read from the publisher's US App Store listing (SRC-031), not independently reviewed. No First Touch Games rulebook or tournament rules were found."
     },
     {
       "n": 3,
@@ -38,9 +43,12 @@
       "n": 4,
       "key": "equipment",
       "title": "Equipment requirements",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "A phone or tablet running iOS 15.0 or later (or the Android version), with an internet connection required. Controllers (PlayStation, Xbox or MFi) are supported on iOS. In-app purchases and third-party advertising are present.",
+      "sources": [
+        "SRC-031"
+      ],
+      "note": "Android requirements not checked. Author-read from the publisher's US App Store listing (SRC-031), not independently reviewed. No First Touch Games rulebook or tournament rules were found."
     },
     {
       "n": 5,
@@ -62,9 +70,12 @@
       "n": 7,
       "key": "configurations",
       "title": "Individual and team configurations",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Career-style play against computer clubs through 8 divisions and more than 10 cups; Dream League Live (online play against other players' clubs, global leaderboards and events); daily scenarios and Dream Draft; clans for team goals. Which modes are one-v-one, and match length and settings, are not stated in the listing.",
+      "sources": [
+        "SRC-031"
+      ],
+      "note": "Mode names from SRC-031. A reviewer's comment about live 1v1 matches in the listing is a user review, not the publisher, and was not used. Author-read from the publisher's US App Store listing (SRC-031), not independently reviewed. No First Touch Games rulebook or tournament rules were found."
     },
     {
       "n": 8,
@@ -182,25 +193,33 @@
       "n": 22,
       "key": "official_source_references",
       "title": "Official source references",
-      "status": "CONFLICTING",
-      "content": "No first-party source retrieved. Third-party sources SRC-032, SRC-033, SRC-034 disagree on release status; SRC-031 is a cached store listing.",
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "First-party store listing: SRC-031 (US App Store). No First Touch Games tournament rules, result-reporting API or account-verification integration found. Fan sites SRC-032, SRC-033, SRC-034 are Tier 4 and superseded by the store listing for release facts.",
+      "sources": [
+        "SRC-031"
+      ],
+      "note": "Absence of an official ruleset comes from a limited search, not proof."
     },
     {
       "n": 23,
       "key": "applicable_rules_edition",
       "title": "Applicable rules edition",
-      "status": "CONFLICTING",
-      "content": "DLS 27 existence and build number not confirmed from a first-party source; the version is a free-text configurable field.",
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Dream League Soccer 2027, builds 27.000 (2026-12-01) to 27.030 per the US App Store listing. Organisers should record the exact build used by each tournament in the free-text game-version field.",
+      "sources": [
+        "SRC-031"
+      ],
+      "note": "iOS listing only; Android not checked."
     },
     {
       "n": 24,
       "key": "last_verification_date",
       "title": "Last verification date",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "2026-12-20 (author-read, not independently reviewed; store listing copy dated 2026-12-18).",
+      "sources": [
+        "SRC-031"
+      ]
     }
   ]
 }

@@ -6,9 +6,10 @@ import type { Pool } from './db.ts';
 import { audit, sha256 } from './audit.ts';
 import { ApiError } from './validation.ts';
 import type { SecondFactor } from './validation.ts';
-import { RateLimiter } from './ratelimit.ts';
+import type { AsyncLimiter, LimiterFactory } from './limiters.ts';
 import { base32Encode, generateRecoveryCodes, generateSecret, normaliseRecoveryCode, otpauthUrl, verifyTotp } from '../../identity/src/totp.ts';
-import { decryptSecret, encryptSecret } from '../../identity/src/secretbox.ts';
+import { decryptWithKeyring, encryptWithKeyring } from '../../identity/src/secretbox.ts';
+import type { Keyring } from '../../identity/src/secretbox.ts';
 import { verifyPasswordAsync } from '../../identity/src/password.ts';
 
 const CHALLENGE_TTL_MS = 5 * 60 * 1000;
@@ -17,39 +18,40 @@ const invalid = () => new ApiError(401, 'invalid_code', 'That code is not valid.
 
 @Injectable()
 export class MfaService {
-  private failures = new RateLimiter(10, 15 * 60 * 1000);   // wrong second factors per user, across all routes
-  constructor(@Inject(DB) private pool: Pool, @Inject(CONFIG) private cfg: ApiConfig) {}
+  private failures: AsyncLimiter;   // wrong second factors per user, across all routes
+  constructor(@Inject(DB) private pool: Pool, @Inject(CONFIG) private cfg: ApiConfig, limiters: LimiterFactory) { this.failures = limiters.make('mfa_failures', 10, 15 * 60 * 1000); }
   private now(): number { return (this.cfg.clock ?? Date.now)(); }
 
   /** Decrypts a stored secret. If it cannot be read (wrong key, or a ciphertext copied from another account) the attempt fails cleanly and is audited. */
   private async secretFor(userId: string, enc: string): Promise<Buffer> {
-    try { return decryptSecret(enc, this.key(), userId); }
+    try { return decryptWithKeyring(enc, this.ring(), userId); }
     catch (e) {
       if (e instanceof ApiError) throw e;
-      this.failures.hit(userId);
+      await this.failures.hit(userId);
       await audit(this.pool, { actorId: userId, action: 'mfa.secret_unreadable', entityType: 'user', entityId: userId });
       throw invalid();
     }
   }
 
-  private key(): Buffer {
-    if (!this.cfg.mfaKey) throw new ApiError(503, 'mfa_unavailable', 'Two-factor authentication is not configured on this server.');
-    return this.cfg.mfaKey;
+  private ring(): Keyring {
+    const r = this.cfg.mfaKeyring ?? (this.cfg.mfaKey ? { current: { id: 'v1', key: this.cfg.mfaKey }, byId: new Map([['v1', this.cfg.mfaKey]]) } : null);
+    if (!r) throw new ApiError(503, 'mfa_unavailable', 'Two-factor authentication is not configured on this server.');
+    return r;
   }
-  private blocked(userId: string) {
-    const r = this.failures.check(userId);
+  private async blocked(userId: string) {
+    const r = await this.failures.check(userId);
     if (!r.allowed) { const e = new ApiError(429, 'too_many_attempts', 'Too many incorrect codes. Try again later.'); (e as ApiError & { retryAfterSec?: number }).retryAfterSec = r.retryAfterSec; throw e; }
   }
 
   async setup(userId: string) {
-    const key = this.key();
+    const ring = this.ring();
     const u = (await this.pool.query('SELECT email, email_verified_at FROM users WHERE id = $1', [userId])).rows[0];
     if (!u.email_verified_at) throw new ApiError(403, 'email_not_verified', 'Verify your email address before enabling two-factor authentication.');
     const secret = generateSecret();
     const r = await this.pool.query(
       `INSERT INTO user_mfa(user_id, secret_enc) VALUES ($1,$2)
        ON CONFLICT (user_id) DO UPDATE SET secret_enc = EXCLUDED.secret_enc, last_counter = NULL, created_at = now() WHERE user_mfa.confirmed_at IS NULL`,
-      [userId, encryptSecret(secret, key, userId)]);
+      [userId, encryptWithKeyring(secret, ring, userId)]);
     if (!r.rowCount) throw new ApiError(409, 'mfa_already_enabled', 'Two-factor authentication is already enabled.');
     await audit(this.pool, { actorId: userId, action: 'mfa.setup_started', entityType: 'user', entityId: userId });
     return { secret: base32Encode(secret), otpauthUrl: otpauthUrl({ issuer: this.cfg.mfaIssuer, account: u.email, secret }) };
@@ -57,22 +59,22 @@ export class MfaService {
 
   /** Checks one second factor for a user, consuming it. Throws 401 invalid_code on any failure. */
   async checkSecondFactor(userId: string, sf: SecondFactor, requireConfirmed = true): Promise<'totp' | 'recovery'> {
-    this.blocked(userId);
+    await this.blocked(userId);
     // Recovery codes are hashes and need no encryption key, so they keep working even if the key is lost; the TOTP path below fails closed (503) without one.
     if (sf.recoveryCode !== undefined) {
       const r = await this.pool.query(
         `UPDATE mfa_recovery_codes SET used_at = now() WHERE user_id = $1 AND code_hash = $2 AND used_at IS NULL RETURNING id`,
         [userId, sha256(normaliseRecoveryCode(sf.recoveryCode))]);
-      if (!r.rowCount) { this.failures.hit(userId); throw invalid(); }
+      if (!r.rowCount) { await this.failures.hit(userId); throw invalid(); }
       return 'recovery';
     }
     const row = (await this.pool.query(`SELECT secret_enc, last_counter, confirmed_at FROM user_mfa WHERE user_id = $1`, [userId])).rows[0];
-    if (!row || (requireConfirmed && !row.confirmed_at)) { this.failures.hit(userId); throw invalid(); }
+    if (!row || (requireConfirmed && !row.confirmed_at)) { await this.failures.hit(userId); throw invalid(); }
     const counter = verifyTotp(await this.secretFor(userId, row.secret_enc), sf.code ?? '', this.now(), { afterCounter: row.last_counter === null ? null : Number(row.last_counter) });
-    if (counter === null) { this.failures.hit(userId); throw invalid(); }
+    if (counter === null) { await this.failures.hit(userId); throw invalid(); }
     // Atomic replay guard: only one request can advance last_counter to this value.
     const adv = await this.pool.query(`UPDATE user_mfa SET last_counter = $2 WHERE user_id = $1 AND (last_counter IS NULL OR last_counter < $2) RETURNING user_id`, [userId, counter]);
-    if (!adv.rowCount) { this.failures.hit(userId); throw invalid(); }
+    if (!adv.rowCount) { await this.failures.hit(userId); throw invalid(); }
     return 'totp';
   }
 
@@ -84,12 +86,12 @@ export class MfaService {
   }
 
   async confirm(userId: string, code: string) {
-    this.blocked(userId);
+    await this.blocked(userId);
     const row = (await this.pool.query(`SELECT secret_enc, confirmed_at FROM user_mfa WHERE user_id = $1`, [userId])).rows[0];
     if (!row) throw new ApiError(409, 'mfa_not_started', 'Start two-factor setup first.');
     if (row.confirmed_at) throw new ApiError(409, 'mfa_already_enabled', 'Two-factor authentication is already enabled.');
     const counter = verifyTotp(await this.secretFor(userId, row.secret_enc), code, this.now());
-    if (counter === null) { this.failures.hit(userId); throw new ApiError(400, 'invalid_code', 'That code is not valid. Check the time on your device and try again.'); }
+    if (counter === null) { await this.failures.hit(userId); throw new ApiError(400, 'invalid_code', 'That code is not valid. Check the time on your device and try again.'); }
     const c = await this.pool.connect();
     try {
       await c.query('BEGIN');
@@ -114,9 +116,9 @@ export class MfaService {
   }
 
   async disable(userId: string, password: string, sf: SecondFactor, keepSessionId: string) {
-    this.blocked(userId);
+    await this.blocked(userId);
     const u = (await this.pool.query('SELECT password_hash FROM users WHERE id = $1', [userId])).rows[0];
-    if (!(await verifyPasswordAsync(password, u.password_hash))) { this.failures.hit(userId); throw new ApiError(401, 'invalid_credentials', 'Password is incorrect.'); }
+    if (!(await verifyPasswordAsync(password, u.password_hash))) { await this.failures.hit(userId); throw new ApiError(401, 'invalid_credentials', 'Password is incorrect.'); }
     const used = await this.checkSecondFactor(userId, sf);
     const c = await this.pool.connect();
     try {

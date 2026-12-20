@@ -54,6 +54,18 @@ open a **second terminal** in the same folder and run `npm run dev:mail`. It pri
 - [ ] Try to remove yourself as the only organiser. Is the explanation clear?
 - [ ] Sign in as player@example.com and try to open the members page of the Demo Chess Club. You should be told you cannot.
 
+**Under-18 and guardian approval** (new)
+- [ ] Register with a date of birth under 18 and a different guardian email. The dashboard shows "Waiting for your parent or guardian".
+- [ ] `npm run dev:mail` now also lists the guardian's email. Open the link, check you see the young person's name, press Approve (or Decline in a second test account). Does the child's dashboard change?
+
+**Privacy** (new)
+- [ ] Privacy page: download your data (open the JSON file: is it understandable? any secrets?). Delete a test account: does sign-in stop working?
+
+**Administrator tools** (new): sign in as `admin@example.com`; the first `npm run dev:setup` prints the admin's authenticator key and recovery codes once (use a recovery code at the code step, or add the key to your authenticator).
+- [ ] Dashboard shows "Open administrator tools". Users: search, suspend a test user with a reason, see them blocked, reactivate.
+- [ ] Organisations: verify one. Audit log: filter by `admin.suspend`.
+- [ ] Sign in as `demo@example.com` and open /admin: you should be told you need to be an administrator.
+
 **Menu**
 - [ ] Are the 13 menu sections visible? The unbuilt ones should look greyed out and not be clickable. Is that obvious, or confusing?
 

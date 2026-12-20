@@ -18,13 +18,13 @@ const hash = await hashPasswordAsync(password);
 const c = new pg.Client(); await c.connect();
 try {
   await c.query('BEGIN');
-  const u = await c.query(`INSERT INTO users(email, password_hash) VALUES ($1,$2) RETURNING id`, [email, hash]);
+  const u = await c.query(`INSERT INTO users(email, password_hash, email_verified_at) VALUES ($1,$2, now()) RETURNING id`   /* the operator running this script vouches for the address; two-factor can then be set up at first sign-in */, [email, hash]);
   const id: string = u.rows[0].id;
   await c.query(`INSERT INTO user_profiles(user_id, username, display_name) VALUES ($1,$2,$3)`, [id, username, displayName]);
   await c.query(`INSERT INTO user_roles(user_id, role_code) VALUES ($1,'player'), ($1,'platform_admin')`, [id]);
   await audit(c, { actorId: id, action: 'admin.bootstrap', entityType: 'user', entityId: id, details: { via: 'scripts/admin/create-admin.ts' } });
   await c.query('COMMIT');
-  console.log(`Created platform administrator ${username} (${id}).`);
+  console.log(`Created platform administrator ${username} (${id}).\nAdministrator tools stay locked until you turn on two-factor authentication (sign in, then Security).`);
 } catch (e: any) {
   await c.query('ROLLBACK').catch(() => {});
   if (e?.code === '23505') { console.error('That email or username already exists; nothing was changed.'); process.exit(1); }

@@ -20,10 +20,11 @@ eq()  { [ "$(val "$1")" = "$2" ] && echo "ok: $3" || { echo "FAIL: $3 (got '$(va
 eq "SELECT count(*) FROM game_categories" 6 "six game categories"
 eq "SELECT count(*) FROM games g JOIN game_categories c ON c.slug=g.domain" 24 "all 24 games belong to a category"
 eq "SELECT count(*) FROM game_rulesets" 3 "three seeded rulesets (football, chess, DLS)"
-eq "SELECT count(*) FROM rule_sources" 36 "36 registry sources mirrored"
+NSRC=$(( $(grep -c . knowledge/authoritative-sources/registry.csv) - 1 ))
+eq "SELECT count(*) FROM rule_sources" "$NSRC" "$NSRC registry sources mirrored"
 eq "SELECT count(*) FROM rule_claims WHERE classification IN ('VERIFIED','VERIFIED WITH LIMITATIONS') AND NOT EXISTS (SELECT 1 FROM rule_claim_sources s WHERE s.claim_id=rule_claims.id)" 0 "no verified claim without a source (seeded data)"
 eq "SELECT count(*) FROM game_rulesets WHERE verification_status='VERIFIED'" 0 "nothing is VERIFIED yet (no independent review)"
-eq "SELECT verification_status FROM game_rulesets WHERE ruleset_key='dls-27-config'" "CONFLICTING" "DLS status is CONFLICTING"
+eq "SELECT verification_status FROM game_rulesets WHERE ruleset_key='dls-27-config'" "VERIFIED WITH LIMITATIONS" "DLS ruleset is VERIFIED WITH LIMITATIONS (store listing only, no official tournament rules)"
 
 G=1; U=11111111-1111-1111-1111-111111111111; ORG=aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa; ORG2=bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb
 $P -c "INSERT INTO users(id,email,password_hash) VALUES ('$U','u@x.com','h'); INSERT INTO organisations(id,name,kind) VALUES ('$ORG','Org','club'),('$ORG2','Org2','club')"

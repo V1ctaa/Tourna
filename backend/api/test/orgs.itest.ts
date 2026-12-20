@@ -94,7 +94,7 @@ test('creating an organisation: needs a verified email and guardian consent; cre
   const r0 = await api('POST', '/api/v1/organisations', { token: unverified.token, body: { name: 'Nope FC', kind: 'club' } });
   assert.equal(r0.status, 403); assert.equal(r0.json.error.code, 'email_not_verified');
   assert.equal((await api('POST', '/api/v1/organisations', { body: { name: 'Nope FC', kind: 'club' } })).status, 401);
-  const kid = await verified({ dateOfBirth: '2012-05-01' });
+  const kid = await verified({ dateOfBirth: '2012-05-01', guardianEmail: 'parent@example.com' });
   assert.equal((await api('POST', '/api/v1/organisations', { token: kid.token, body: { name: 'Kid FC', kind: 'club' } })).json.error.code, 'guardian_consent_required');
   const owner = await verified();
   const name = `Kampala Chess ${uniq()}`;
@@ -177,7 +177,7 @@ test('member list: paginated with a stable cursor, validated, and visible only t
   for (const q of ['limit=0', 'limit=101', 'limit=abc', 'cursor=nope']) assert.equal((await api('GET', `/api/v1/organisations/${org}/members?${q}`, { token: owner.token })).status, 400, q);
   assert.equal((await api('GET', `/api/v1/organisations/${org}/members`, { token: others[0].token })).status, 403, 'a plain member cannot list everyone');
   assert.equal((await api('GET', `/api/v1/organisations/${org}/members`)).status, 401);
-  const admin = await signUp(); await db.query(`INSERT INTO user_roles(user_id, role_code) VALUES ($1,'platform_admin')`, [admin.id]);
+  const admin = await signUp(); await db.query(`INSERT INTO user_roles(user_id, role_code) VALUES ($1,'platform_admin')`, [admin.id]); await db.query(`INSERT INTO user_mfa(user_id, secret_enc, confirmed_at) VALUES ($1,'v1:test', now())`, [admin.id]);
   assert.equal((await api('GET', `/api/v1/organisations/${org}/members?limit=100`, { token: admin.token })).json.items.length, 7);
 });
 
@@ -196,7 +196,7 @@ test('only platform administrators can verify an organisation', async () => {
   const owner = await verified(); const org = await mkOrg(owner);
   assert.equal((await api('POST', `/api/v1/organisations/${org}/verify`, { token: owner.token })).status, 403, 'not even its own organiser');
   assert.equal((await api('POST', `/api/v1/organisations/${org}/verify`)).status, 401);
-  const admin = await signUp(); await db.query(`INSERT INTO user_roles(user_id, role_code) VALUES ($1,'platform_admin')`, [admin.id]);
+  const admin = await signUp(); await db.query(`INSERT INTO user_roles(user_id, role_code) VALUES ($1,'platform_admin')`, [admin.id]); await db.query(`INSERT INTO user_mfa(user_id, secret_enc, confirmed_at) VALUES ($1,'v1:test', now())`, [admin.id]);
   const r = await api('POST', `/api/v1/organisations/${org}/verify`, { token: admin.token });
   assert.equal(r.status, 200); assert.equal(r.json.verified, true);
   assert.equal((await api('POST', `/api/v1/organisations/${randomUUID()}/verify`, { token: admin.token })).status, 404);

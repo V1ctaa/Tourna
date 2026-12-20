@@ -16,6 +16,19 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     <>
       <h1>Welcome, {me.profile.displayName}</h1>
       <Flash e={q.e} m={q.m} />
+      {me.guardianConsent === 'pending' ? (
+        <section className="card" aria-labelledby="guard-h">
+          <h2 id="guard-h">Waiting for your parent or guardian</h2>
+          <p>Because you are under 18, your parent or guardian must approve your account. Until they do, your profile stays private and some features are limited.</p>
+          <form method="post" action="/api/account/guardian-resend"><button className="primary" type="submit">Send the approval request again</button></form>
+        </section>
+      ) : null}
+      {me.roles.some((r) => r.role === 'platform_admin' && !r.scopeId) ? (
+        <section className="card" aria-labelledby="adm-h">
+          <h2 id="adm-h">Administrator tools</h2>
+          {me.mfaEnabled ? <p><Link href="/admin">Open administrator tools</Link></p> : <p className="alert" role="alert">Locked until you turn on two-factor authentication. <Link href="/settings/security">Open security settings</Link></p>}
+        </section>
+      ) : null}
       {!me.emailVerified ? (
         <section className="card" aria-labelledby="verify-h">
           <h2 id="verify-h">Verify your email</h2>

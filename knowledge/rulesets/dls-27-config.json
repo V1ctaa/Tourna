@@ -2,13 +2,13 @@
   "rulesetId": "dls-27-config",
   "gameId": 21,
   "governingOrganisation": "First Touch Games Ltd",
-  "edition": "Dream League Soccer 2027 (DLS 27) - existence and build not confirmed first-party",
-  "effectiveDate": null,
+  "edition": "Dream League Soccer 2027 (DLS 27), build 27.030 per the US App Store listing (retrieved copy of 2026-12-18)",
+  "effectiveDate": "2026-12-01",
   "supersededDate": null,
   "jurisdiction": "worldwide (mobile)",
   "competitionLevel": "community tournaments (no official tournament ruleset found)",
   "sourceUrl": "https://apps.apple.com/us/app/-/id1462911602",
-  "verificationStatus": "CONFLICTING",
+  "verificationStatus": "VERIFIED WITH LIMITATIONS",
   "reviewStatus": "AUTHOR_CHECKED",
   "reviewer": null,
   "author": "Claude",
@@ -16,21 +16,23 @@
     {
       "date": "2026-12-13",
       "change": "Initial record: release status conflicting; no official tournament or API documentation found"
+    },
+    {
+      "date": "2026-12-20",
+      "change": "App Store listing now shows DLS 2027 (27.000 on 2026-12-01 through 27.030); conflict on release status resolved for iOS. Still no official tournament ruleset or API found."
     }
   ],
   "claims": [
     {
-      "statement": "Third-party sites disagree on whether DLS 27 has shipped: one says it was not released as of 10 Nov 2026; others say it launched in early December 2026, giving different build numbers (27.010 vs 27.020).",
-      "classification": "CONFLICTING",
+      "statement": "The US App Store lists the game as 'Dream League Soccer 2027' by First Touch Games Ltd, with version 27.000 released on 1 Dec 2026 and 27.030 as the latest in the retrieved copy.",
+      "classification": "VERIFIED WITH LIMITATIONS",
       "sources": [
-        "SRC-032",
-        "SRC-033",
-        "SRC-034"
+        "SRC-031"
       ],
-      "note": "All three are unofficial; no first-party announcement was retrieved."
+      "note": "Fan sites SRC-032/033/034 gave conflicting dates and builds and are Tier 4; Apple's listing supersedes them. Android release and exact build per platform were not checked."
     },
     {
-      "statement": "The cached App Store listing seen is titled 'Dream League Soccer 2026' and states the game requires an internet connection; its snapshot date is unknown.",
+      "statement": "The listing says the game requires an internet connection, has random-item purchases, third-party advertising, 8 divisions, more than 10 cup competitions, clans and an online mode called Dream League Live.",
       "classification": "VERIFIED WITH LIMITATIONS",
       "sources": [
         "SRC-031"

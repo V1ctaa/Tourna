@@ -8,7 +8,7 @@ API_PORT=${API_PORT:-3191}; WEB_PORT=${WEB_PORT:-3192}; DEAD_PORT=${DEAD_PORT:-3
 PGDATABASE=$ADMIN dropdb --if-exists "$PGDATABASE" 2>/dev/null || true; PGDATABASE=$ADMIN createdb "$PGDATABASE"
 node scripts/migration/gen-rbac-seed.ts >/dev/null; node scripts/migration/gen-match-seed.ts >/dev/null
 node scripts/migration/gen-games-seed.ts >/dev/null; node scripts/migration/gen-rules-seed.ts >/dev/null
-for f in 0001_identity 0002_seed_rbac 0003_matches 0004_seed_match_transitions 0005_tournaments 0006_seed_games 0007_double_elimination 0008_rules_repository 0009_seed_rules 0010_orgs_email 0011_mfa; do
+for f in 0001_identity 0002_seed_rbac 0003_matches 0004_seed_match_transitions 0005_tournaments 0006_seed_games 0007_double_elimination 0008_rules_repository 0009_seed_rules 0010_orgs_email 0011_mfa 0012_mail_idempotency 0013_stage1_completion; do
   psql -v ON_ERROR_STOP=1 -q -X -f scripts/migration/$f.sql
 done
 rm -rf dist-api && npx tsc -p tsconfig.api.json

@@ -13,7 +13,8 @@
     "@nestjs/platform-express": "^10.4.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.1",
-    "nodemailer": "^6.9.16"
+    "nodemailer": "^6.9.16",
+    "ioredis": "^5.4.1"
   },
   "scripts": {
     "test": "node --test backend/identity/test/*.test.ts backend/competition-engine/test/*.test.ts backend/matches/test/*.test.ts backend/tournaments/test/*.test.ts scripts/test/validate-knowledge.test.js scripts/test/validate-profiles.test.js backend/api/test/*.test.ts scripts/test/validate-roadmap.test.js",
@@ -34,7 +35,9 @@
     "dev:seed": "node scripts/dev/seed-demo.ts",
     "dev:mail": "node scripts/dev/show-mail.ts",
     "dev": "node scripts/dev/dev.ts",
-    "mail:worker": "node scripts/mail/worker.ts"
+    "mail:worker": "node scripts/mail/worker.ts",
+    "maintenance:cleanup": "node scripts/maintenance/cleanup.ts",
+    "admin:rotate-mfa-key": "node scripts/admin/rotate-mfa-key.ts"
   },
   "devDependencies": {
     "typescript": "^5.7.0",

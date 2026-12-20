@@ -2,18 +2,32 @@
 
 **The single source of truth for stage position is `docs/product/ROADMAP.json`** (`npm run roadmap` prints it; CI validates it). This file only adds narrative.
 
-## Current stage: 0 (lowest incomplete). Working on: Stage 1 (web app built; waiting for your review, then the remaining Stage 1 items)
+## Current position: Stage 1 is built and awaiting your review. Next: Stage 2 (rules and game profiles), then Stage 0 research gaps, then Stage 3/4 gaps
 
 Out-of-order work already done (Stages 2, 3, 4) is recorded as **waivers awaiting the owner's approval** in ROADMAP.json. Approve them by filling in `approvedBy` and `approvedOn`, or tell me to stop and I will.
 
-## This package: Stage 1 slice 7 (email delivery and idempotency keys)
-- **Email delivery:** `npm run mail:worker` sends the queued emails over any SMTP provider (settings in ADR-007). Retries with growing delays, gives up after 5 attempts, erases the token once sent, safe with several workers. Tested against a real SMTP server, including the full loop register -> email -> token -> verified.
-- **Idempotency keys** (`Idempotency-Key` header) on create organisation, add member, grant role: a retried request cannot create duplicates.
-- Tests: API suite now 54 (7 idempotency + 7 mail new), plus all earlier suites. Author-tested, not independently verified.
-- **You must choose an email provider** (and set up its sender-domain records) before real emails go out. Until then `npm run dev:mail` shows the links.
+## Stage 21 (on top of stage 20)
+- **DLS:** App Store listing (SRC-031, retrieved 2026-12-18) shows Dream League Soccer 2027, version 27.000 released 2026-12-01 (latest 27.030). This resolves the earlier conflict over whether DLS 27 shipped (iOS only; Android not checked). DLS profile now 7/24 sections; ruleset dls-27-config is VERIFIED WITH LIMITATIONS. Still no official tournament rules or result API found, so DLS stays manual-with-evidence.
+- Overall profiles: 40/576 sections (6.9%).
+- Next, in order: football Laws 13-17 and IFAB circular 33, then the independent review of Stage 2 content.
+
+## Stage 20 (on top of stage 19)
+- **Stage 2 content:** football 17/24 and chess 16/24 profile sections now researched (author-read from the IFAB 2026/27 booklet Laws 1-12 and the FIDE Laws of Chess applied 2023-01-01; new source SRC-037). All of them are VERIFIED WITH LIMITATIONS: no independent reviewer yet. Football: Laws 13-17 and IFAB circular 33's changes to Laws 3 and 7 are not applied. Overall 33/576 sections (5.7%).
+- Rules DB test now counts registry rows instead of a hard-coded 36.
+- Next, in order: DLS profile, then Laws 13-17 and circular 33 for football, then independent review.
+
+## Previous package (stage 19 = stage 17 + 18 combined, on top of the pushed stage 16):
+- Adds the missing Redis rate-limit module (`limiters.ts`) that stage 18 imported but was never delivered, with tests. Full suite re-run: 123 unit (110 pass, 13 DB-skipped), 67 API/mail, 14 tournament, 31 web, dev-tooling checks, all green.
+
+## Previous package: Stage 1 finished (awaiting your review)
+Decisions made (see ADR-009): administrators need two-factor; under-18s need a guardian's emailed approval (decline closes the account); deletion anonymises and keeps the audit trail; MFA keys can be rotated.
+- **New:** guardian consent (API + pages), privacy page (download your data, delete your account), administrator screens (users: search/suspend/reactivate; organisations: verify; audit log), admin powers locked until two-factor, MFA key rotation (`npm run admin:rotate-mfa-key`), retention cleanup (`npm run maintenance:cleanup`), `docs/PRIVACY.md`.
+- Demo admin (`admin@example.com`) now has two-factor; `npm run dev:setup` prints its key and recovery codes once.
+- Tests: 108+ unit, 76 API/mail/Redis/limits, 31 web end-to-end, 11 tooling checks. Author-tested, not independently verified.
+- **Stage 1 status: awaiting review.** Follow `docs/REVIEW-WEB.md` (new checklist items for guardian, privacy and admin) and `docs/TESTING.md`. Tell me it is good (or what is wrong) and I mark it complete.
 
 ## Next, in order
-1. You review the web app in a real browser using docs/REVIEW-WEB.md and send me what you find.
-2. Remaining Stage 1 items: Redis rate limiting, consent workflow (needs your policy decision), MFA policy for admins (your decision), administrator screens, mail provider choice (yours). Then independent review of Stage 1.
+1. You review Stage 1 (docs/REVIEW-WEB.md, docs/TESTING.md) and choose an email provider.
+2. Stage 2: fill the 24 game profiles and rules (football, chess, DLS first).
 3. Return to Stage 2 content (football and chess profiles), then Stage 0 research gaps.
 4. Only then resume Stage 3/4 gaps (Swiss etc.), as agreed in the roadmap.

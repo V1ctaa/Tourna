@@ -5,9 +5,12 @@ import { OrganisationsService } from './orgs.service.ts';
 import { EmailVerificationService } from './email.service.ts';
 import { MfaService } from './mfa.service.ts';
 import { IdempotencyInterceptor } from './idempotency.ts';
+import { GuardianService } from './guardian.service.ts';
+import { AccountService } from './account.service.ts';
+import { AdminService } from './admin.service.ts';
 import { AuthGuard, OptionalAuthGuard } from './auth.guard.ts';
 import type { AuthedRequest } from './auth.guard.ts';
-import { ApiError, isUuid, parseAddMember, parseCreateOrg, parseGrantRole, parseLogin, parseMfaConfirm, parseMfaDisable, parseMfaVerify, parsePage, parsePatchMe, parseRegister, parseVerifyEmail } from './validation.ts';
+import { ApiError, isUuid, parseAddMember, parseAdminOrgQuery, parseAdminUserQuery, parseAuditQuery, parseCreateOrg, parseDeleteAccount, parseGrantRole, parseGuardianDecision, parseGuardianToken, parseSuspend, parseLogin, parseMfaConfirm, parseMfaDisable, parseMfaVerify, parsePage, parsePatchMe, parseRegister, parseVerifyEmail } from './validation.ts';
 
 const need = (req: AuthedRequest) => req.auth!;
 const uuidParam = (v: string, name: string) => { if (!isUuid(v)) throw new ApiError(400, 'validation_error', 'Request validation failed', { [name]: 'must be a UUID' }); return v; };
@@ -81,7 +84,7 @@ export class AuthController {
 
 @Controller('api/v1/users')
 export class UsersController {
-  constructor(@Inject(UsersService) private users: UsersService) {}
+  constructor(@Inject(UsersService) private users: UsersService, @Inject(AccountService) private account: AccountService, @Inject(GuardianService) private guardian: GuardianService) {}
 
   @Get('me')
   @UseGuards(AuthGuard)
@@ -90,6 +93,23 @@ export class UsersController {
   @Patch('me')
   @UseGuards(AuthGuard)
   patchMe(@Body() body: unknown, @Req() req: AuthedRequest) { return this.users.patchMe(need(req).actor.userId, parsePatchMe(body)); }
+
+  @Get('me/export')
+  @UseGuards(AuthGuard)
+  exportMe(@Req() req: AuthedRequest) { return this.account.export(need(req).actor.userId); }
+
+  @Delete('me')
+  @UseGuards(AuthGuard)
+  @HttpCode(204)
+  async deleteMe(@Body() body: unknown, @Req() req: AuthedRequest) {
+    const dto = parseDeleteAccount(body);
+    await this.account.delete(need(req).actor.userId, dto.password, { code: dto.code, recoveryCode: dto.recoveryCode }, need(req).sessionId);
+  }
+
+  @Post('me/guardian-consent/resend')
+  @UseGuards(AuthGuard)
+  @HttpCode(204)
+  async resendGuardian(@Req() req: AuthedRequest) { await this.guardian.resend(need(req).actor.userId); }
 
   @Get(':id')
   @UseGuards(OptionalAuthGuard)
@@ -152,4 +172,40 @@ export class OrganisationsController {
   async removeMember(@Param('id') id: string, @Param('userId') userId: string, @Req() req: AuthedRequest) {
     await this.orgs.removeMember(need(req).actor, uuidParam(id, 'id'), uuidParam(userId, 'userId'));
   }
+}
+
+@Controller('api/v1/guardian-consent')
+export class GuardianController {
+  constructor(@Inject(GuardianService) private guardian: GuardianService) {}
+
+  @Post('lookup')
+  @HttpCode(200)
+  lookup(@Body() body: unknown) { return this.guardian.lookup(parseGuardianToken(body).token); }
+
+  @Post('decision')
+  @HttpCode(204)
+  async decide(@Body() body: unknown) { const d = parseGuardianDecision(body); await this.guardian.decide(d.token, d.decision); }
+}
+
+@Controller('api/v1/admin')
+@UseGuards(AuthGuard)
+export class AdminController {
+  constructor(@Inject(AdminService) private admin: AdminService) {}
+
+  @Get('users')
+  users(@Query() q: Record<string, unknown>, @Req() req: AuthedRequest) { return this.admin.listUsers(need(req).actor, parseAdminUserQuery(q)); }
+
+  @Post('users/:id/suspend')
+  @HttpCode(204)
+  async suspend(@Param('id') id: string, @Body() body: unknown, @Req() req: AuthedRequest) { await this.admin.suspend(need(req).actor, uuidParam(id, 'id'), parseSuspend(body).reason); }
+
+  @Post('users/:id/reactivate')
+  @HttpCode(204)
+  async reactivate(@Param('id') id: string, @Req() req: AuthedRequest) { await this.admin.reactivate(need(req).actor, uuidParam(id, 'id')); }
+
+  @Get('audit')
+  audit(@Query() q: Record<string, unknown>, @Req() req: AuthedRequest) { return this.admin.auditLog(need(req).actor, parseAuditQuery(q)); }
+
+  @Get('organisations')
+  orgs(@Query() q: Record<string, unknown>, @Req() req: AuthedRequest) { return this.admin.listOrganisations(need(req).actor, parseAdminOrgQuery(q)); }
 }

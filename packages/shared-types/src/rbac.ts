@@ -15,6 +15,8 @@ export interface Actor {
   userId: string;
   status: 'active' | 'suspended' | 'deleted';
   roles: RoleAssignment[];
+  /** True when the signed-in user has confirmed two-factor authentication. Roles marked requiresMfa are inert without it. */
+  mfa?: boolean;
 }
 
 /** The thing being acted on. Organisation isolation (blueprint rule 6) is enforced from this. */
@@ -23,7 +25,7 @@ export interface Resource {
   teamId?: string | null;
 }
 
-export const roleMatrix = matrix.roles as Record<string, { scope: Scope; permissions: string[] }>;
+export const roleMatrix = matrix.roles as Record<string, { scope: Scope; permissions: string[]; requiresMfa?: boolean }>;
 export const permissionCodes = Object.keys(matrix.permissions) as PermissionCode[];
 export const roleCodes = Object.keys(matrix.roles) as RoleCode[];
 
@@ -39,6 +41,7 @@ export function can(actor: Actor, permission: PermissionCode, resource: Resource
   for (const a of actor.roles) {
     const def = roleMatrix[a.role];
     if (!def || !def.permissions.includes(permission)) continue;
+    if (def.requiresMfa && actor.mfa !== true) continue;   // e.g. platform administrators must use two-factor authentication
     if (def.scope === 'platform') return true;
     if (a.scopeId == null) continue; // malformed assignment never grants access
     if (def.scope === 'organisation' && resource.organisationId === a.scopeId) return true;

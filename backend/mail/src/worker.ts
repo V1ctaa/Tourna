@@ -33,6 +33,16 @@ export function render(template: string, payload: Record<string, unknown>, cfg: 
       html: `<p>Welcome to Global Arena.</p><p>Confirm your email address by opening <a href="${esc(link)}">this link</a> and pressing the button.</p><p>If you did not create an account, you can ignore this message.</p>`,
     };
   }
+  if (template === 'guardian_consent') {
+    const token = String(payload.token ?? ''); const child = String(payload.childName ?? 'a young person').slice(0, 80);
+    if (!/^[A-Za-z0-9_-]{20,200}$/.test(token)) throw new Error('missing or malformed token');
+    const link = `${cfg.publicUrl}/guardian-consent?token=${token}`;
+    return {
+      subject: 'Your approval is needed: a young person registered on Global Arena',
+      text: `${child} has registered on Global Arena and gave this address as their parent or guardian.\n\nBecause they are under 18, their account stays limited until you approve it. Please review and choose to approve or decline:\n${link}\n\nThe link works for 7 days. If you do not know this person, decline or ignore this message.\n`,
+      html: `<p>${esc(child)} has registered on Global Arena and gave this address as their parent or guardian.</p><p>Because they are under 18, their account stays limited until you approve it. <a href="${esc(link)}">Review and choose to approve or decline</a>.</p><p>The link works for 7 days. If you do not know this person, decline or ignore this message.</p>`,
+    };
+  }
   throw new Error(`unknown template ${template}`);
 }
 
