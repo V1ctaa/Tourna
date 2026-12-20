@@ -24,6 +24,10 @@
     {
       "date": "2026-12-20",
       "change": "Added Law 12 full-text claim (SRC-039)."
+    },
+    {
+      "date": "2026-12-20",
+      "change": "Added Law 10 and Law 14 full-text claims; corrected my earlier statement about goalkeeper-and-kicker offences, which came from deleted wording in the changes document."
     }
   ],
   "claims": [
@@ -68,12 +72,12 @@
       "note": "The permitted-modification list must be retrieved before organiser-level rule editing is built."
     },
     {
-      "statement": "The 2026/27 changes document (updated July 2026) was read in full: 10-second substitution exit with a one-minute wait for the substitute if late; eight substitutes in senior 'A' friendlies; 5-second countdown protocol for throw-ins and goal kicks; penalty double-touch and simultaneous-offence rules; VAR additions; one-minute off-field after injury treatment.",
+      "statement": "The 2026/27 changes document (updated July 2026) was read in full: 10-second substitution exit with a one-minute wait for the substitute if late; eight substitutes in senior 'A' friendlies; 5-second countdown for throw-ins and goal kicks; accidental double-touch rule at penalties; VAR additions; one-minute off-field after injury treatment.",
       "classification": "VERIFIED WITH LIMITATIONS",
       "sources": [
         "SRC-038"
       ],
-      "note": "Amended text only. Full Laws 13-17 text and the notes-and-modifications protocols are not ingested; Circular 34 body not read. Author-read, not independently reviewed."
+      "note": "Amended text only, and the extraction hides strike-through, so a deleted-wording error was found and corrected (goalkeeper-and-kicker offences). Author-read, not independently reviewed."
     },
     {
       "statement": "Law 12 (fouls and misconduct) was read in full from The FA's copy of the IFAB text: direct and indirect free kick offences, handball, goalkeeper eight-second rule, cautionable and sending-off offences, DOGSO, serious foul play, violent conduct, team-official sanctions and restart rules.",
@@ -82,6 +86,15 @@
         "SRC-039"
       ],
       "note": "National-association copy, not the IFAB page. Author-read, not independently reviewed."
+    },
+    {
+      "statement": "Laws 10 and 14 were read in full from The FA's copies of the IFAB text. Final text: no automatic caution for the kicker when goalkeeper and kicker both offend at a penalty kick (the kick is retaken unless a more serious offence occurs); in a shoot-out a kicker who offends after the referee's signal has the kick recorded as missed and is cautioned.",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-040",
+        "SRC-041"
+      ],
+      "note": "National-association copies, not the IFAB pages. Author-read, not independently reviewed."
     }
   ]
 }

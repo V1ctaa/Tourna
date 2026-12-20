@@ -6,6 +6,11 @@
 
 Out-of-order work already done (Stages 2, 3, 4) is recorded as **waivers awaiting the owner's approval** in ROADMAP.json. Approve them by filling in `approvedBy` and `approvedOn`, or tell me to stop and I will.
 
+## Stage 24 (on top of stage 23)
+- **Correction of my stage 22 text:** I wrote that when goalkeeper and kicker offend together at a penalty, the kicker is cautioned and the defenders get an indirect free kick. That came from deleted wording in IFAB's changes document (the text extraction hides strike-through). The final Law 14 and Law 10 say the kick is retaken unless a more serious offence occurs, and no automatic caution. Fixed in the profile and ruleset; lesson recorded in the SRC-038 note.
+- Read Laws 10 and 14 in full (SRC-040, SRC-041): full shoot-out procedure and penalty-kick procedure and sanctions now in the football profile. Still not read: Laws 13, 15, 16, 17 main text.
+- 40/576 sections overall; all author-read, not independently reviewed.
+
 ## Stage 23 (on top of stage 22)
 - **Football Law 12** read in full (SRC-039, The FA's copy of the IFAB text). The fouls-and-penalties and disqualification sections now list the real direct/indirect free kick offences, handball, the eight-second goalkeeper rule, cautions, sending-off offences, DOGSO and team-official sanctions, plus the 28 Apr 2026 optional offences.
 - Still not read: main text of Laws 13-17, Circular 34 body. Football 17/24 sections; overall 40/576. Everything is author-read, not independently reviewed.
