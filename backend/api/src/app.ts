@@ -19,6 +19,8 @@ import { LIMITERS, LimiterFactory } from './limiters.ts';
 import { AuthGuard, OptionalAuthGuard } from './auth.guard.ts';
 import { AdminController, AuthController, GuardianController, OrganisationsController, UsersController } from './controllers.ts';
 import { ApiError } from './validation.ts';
+import { TournamentsService } from './tournaments.service.ts';
+import { TournamentsController } from './controllers.ts';
 
 /** One error shape for everything: { error: { code, message, fields? } }. Internal details are never returned. */
 @Catch()
@@ -48,9 +50,9 @@ export class AllExceptionsFilter implements ExceptionFilter {
 
 export function buildModule(cfg: ApiConfig, pool: Pool) {
   @Module({
-    controllers: [AuthController, UsersController, OrganisationsController, GuardianController, AdminController],
+    controllers: [AuthController, UsersController, OrganisationsController, GuardianController, AdminController, TournamentsController],
     providers: [{ provide: CONFIG, useValue: cfg }, { provide: DB, useValue: pool }, EmailVerificationService, { provide: LIMITERS, useFactory: () => new LimiterFactory(cfg.redisUrl) },
-      { provide: MfaService, useFactory: (l: LimiterFactory) => new MfaService(pool, cfg, l), inject: [LIMITERS] }, GuardianService, AccountService, AdminService, AuthService, UsersService, OrganisationsService, AuthGuard, OptionalAuthGuard, IdempotencyInterceptor],
+      { provide: MfaService, useFactory: (l: LimiterFactory) => new MfaService(pool, cfg, l), inject: [LIMITERS] }, GuardianService, AccountService, AdminService, TournamentsService, AuthService, UsersService, OrganisationsService, AuthGuard, OptionalAuthGuard, IdempotencyInterceptor],
   })
   class AppModule {}
   return AppModule;

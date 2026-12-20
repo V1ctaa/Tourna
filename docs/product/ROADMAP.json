@@ -88,7 +88,8 @@
       ],
       "notes": [
         "Done: single/double elimination, round robin, double round robin, groups, group-to-knockout seeding, standings, persistence for elimination and round robin.",
-        "Not done: Swiss, ladder, battle royale, time trial, best-of persistence, multi-stage persistence, scheduling, registration workflow."
+        "Not done: Swiss, ladder, battle royale, time trial, best-of persistence, multi-stage persistence, scheduling, registration workflow.",
+        "Stage 27 implementation in progress: tournament API service/controller, metadata migration, organiser RBAC, lifecycle transitions, public listing/detail, individual self-registration and initial Next.js pages. Author checks incomplete; no independent review, DB suite, web build or GitHub CI evidence yet. See agents/orchestrator/tasks/T-0027-tournament-management.md."
       ],
       "independentReview": null
     },

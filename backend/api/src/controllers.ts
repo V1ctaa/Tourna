@@ -8,9 +8,10 @@ import { IdempotencyInterceptor } from './idempotency.ts';
 import { GuardianService } from './guardian.service.ts';
 import { AccountService } from './account.service.ts';
 import { AdminService } from './admin.service.ts';
+import { TournamentsService } from './tournaments.service.ts';
 import { AuthGuard, OptionalAuthGuard } from './auth.guard.ts';
 import type { AuthedRequest } from './auth.guard.ts';
-import { ApiError, isUuid, parseAddMember, parseAdminOrgQuery, parseAdminUserQuery, parseAuditQuery, parseCreateOrg, parseDeleteAccount, parseGrantRole, parseGuardianDecision, parseGuardianToken, parseSuspend, parseLogin, parseMfaConfirm, parseMfaDisable, parseMfaVerify, parsePage, parsePatchMe, parseRegister, parseVerifyEmail } from './validation.ts';
+import { ApiError, isUuid, parseAddMember, parseAdminOrgQuery, parseAdminUserQuery, parseAuditQuery, parseCreateOrg, parseDeleteAccount, parseGrantRole, parseGuardianDecision, parseGuardianToken, parseSuspend, parseLogin, parseMfaConfirm, parseMfaDisable, parseMfaVerify, parsePage, parsePatchMe, parseRegister, parseVerifyEmail, parseTournament } from './validation.ts';
 
 const need = (req: AuthedRequest) => req.auth!;
 const uuidParam = (v: string, name: string) => { if (!isUuid(v)) throw new ApiError(400, 'validation_error', 'Request validation failed', { [name]: 'must be a UUID' }); return v; };
@@ -208,4 +209,51 @@ export class AdminController {
 
   @Get('organisations')
   orgs(@Query() q: Record<string, unknown>, @Req() req: AuthedRequest) { return this.admin.listOrganisations(need(req).actor, parseAdminOrgQuery(q)); }
+}
+
+
+@Controller('api/v1/tournaments')
+export class TournamentsController {
+  constructor(@Inject(TournamentsService) private tournaments:TournamentsService) {}
+  @Get()
+  @UseGuards(OptionalAuthGuard)
+  list(@Query('search') search:string|undefined,@Query('limit') limit:string|undefined) {
+    const n=limit===undefined?50:Number(limit); if(!Number.isInteger(n)||n<1||n>100) throw new ApiError(400,'validation_error','limit must be between 1 and 100');
+    if(search!==undefined&&search.length>100) throw new ApiError(400,'validation_error','search must be at most 100 characters');
+    return this.tournaments.list(null,{search,limit:n});
+  }
+  @Get('mine')
+  @UseGuards(AuthGuard)
+  mine(@Req() req:AuthedRequest,@Query('limit') limit:string|undefined) {
+    const n=limit===undefined?50:Number(limit); if(!Number.isInteger(n)||n<1||n>100) throw new ApiError(400,'validation_error','limit must be between 1 and 100');
+    return this.tournaments.listMine(need(req).actor,n);
+  }
+  @Get(':id')
+  @UseGuards(OptionalAuthGuard)
+  get(@Param('id') id:string,@Req() req:AuthedRequest) { return this.tournaments.get(uuidParam(id,'id'),req.auth?.actor??null); }
+  @Post()
+  @UseGuards(AuthGuard)
+  @UseInterceptors(IdempotencyInterceptor)
+  @HttpCode(201)
+  create(@Body() body:unknown,@Req() req:AuthedRequest) { return this.tournaments.create(need(req).actor,parseTournament(body)); }
+  @Patch(':id')
+  @UseGuards(AuthGuard)
+  @UseInterceptors(IdempotencyInterceptor)
+  update(@Param('id') id:string,@Body() body:unknown,@Req() req:AuthedRequest) { return this.tournaments.update(need(req).actor,uuidParam(id,'id'),parseTournament(body)); }
+  @Post(':id/status')
+  @UseGuards(AuthGuard)
+  @HttpCode(200)
+  transition(@Param('id') id:string,@Body() body:unknown,@Req() req:AuthedRequest) {
+    if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body as object).length!==1||typeof (body as any).status!=='string') throw new ApiError(400,'validation_error','Send only a status field.');
+    return this.tournaments.transition(need(req).actor,uuidParam(id,'id'),(body as any).status);
+  }
+  @Post(':id/registrations')
+  @UseGuards(AuthGuard)
+  @UseInterceptors(IdempotencyInterceptor)
+  @HttpCode(201)
+  register(@Param('id') id:string,@Req() req:AuthedRequest) { return this.tournaments.register(need(req).actor,uuidParam(id,'id')); }
+  @Delete(':id/registrations/me')
+  @UseGuards(AuthGuard)
+  @HttpCode(200)
+  withdraw(@Param('id') id:string,@Req() req:AuthedRequest) { return this.tournaments.withdraw(need(req).actor,uuidParam(id,'id')); }
 }

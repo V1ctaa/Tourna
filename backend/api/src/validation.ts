@@ -223,3 +223,41 @@ export function parseAdminOrgQuery(q: Record<string, unknown>): { q: string | nu
   let verified: boolean | null = null; if (q.verified !== undefined && q.verified !== '') { if (q.verified === 'true') verified = true; else if (q.verified === 'false') verified = false; else e.verified = 'must be true or false'; }
   finish(e); return { q: text, verified, limit: page.limit, cursor: page.cursor };
 }
+
+const TOURNAMENT_FORMATS = ['single_elimination','double_elimination','round_robin','double_round_robin','swiss','league','group_stage','group_knockout','best_of_series','ladder','battle_royale','time_trial','custom'];
+const TOURNAMENT_TYPES = ['individual','singles','doubles','teams','mixed_doubles','mixed_teams','multi_team','squad','custom'];
+export interface TournamentDto {
+  organisationId:string; name:string; description?:string; gameSlug:string; gameVersion?:string;
+  competitionType:string; format:string; visibility:'private'|'invite_only'|'public';
+  minParticipants:number; maxParticipants:number; registrationOpensAt?:string; registrationClosesAt?:string;
+  startsOn?:string; endsOn?:string; category?:string; countryCode?:string; venue?:string;
+  deliveryMode:'online'|'in_person'|'hybrid'; season?:string;
+}
+export function parseTournament(body:unknown):TournamentDto {
+  const errors:Record<string,string>={};
+  const allowed=['organisationId','name','description','gameSlug','gameVersion','competitionType','format','visibility','minParticipants','maxParticipants','registrationOpensAt','registrationClosesAt','startsOn','endsOn','category','countryCode','venue','deliveryMode','season'];
+  const o=obj(body,allowed,errors);
+  const text=(k:string,max:number,required=false)=>str(o,k,errors,{required,max,min:required?1:0});
+  const organisationId=text('organisationId',36,true); if(organisationId && !isUuid(organisationId)) errors.organisationId='must be a UUID';
+  const name=text('name',120,true); if(name && !name.trim()) errors.name='must not be blank';
+  const description=text('description',3000), gameSlug=text('gameSlug',80,true), gameVersion=text('gameVersion',80);
+  if(gameSlug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(gameSlug)) errors.gameSlug='must be a catalogue slug using lowercase letters, digits and hyphens';
+  const competitionType=text('competitionType',30,true), format=text('format',30,true), visibility=text('visibility',20,true) as TournamentDto['visibility'];
+  if(competitionType && !TOURNAMENT_TYPES.includes(competitionType)) errors.competitionType='unsupported competition type';
+  if(format && !TOURNAMENT_FORMATS.includes(format)) errors.format='unsupported competition format';
+  if(visibility && !['private','public'].includes(visibility)) errors.visibility='must be private or public';
+  const integer=(k:string,def:number)=>{const v=o[k]===undefined?def:o[k]; if(!Number.isInteger(v)||Number(v)<(k==='minParticipants'?2:1)||Number(v)>10000){errors[k]='must be a valid integer';return def;} return Number(v);};
+  const minParticipants=integer('minParticipants',2),maxParticipants=integer('maxParticipants',64); if(maxParticipants<minParticipants) errors.maxParticipants='must be at least minParticipants';
+  const date=(k:string)=>{const v=text(k,40); if(v!==undefined && Number.isNaN(Date.parse(v))) errors[k]='must be a valid date/time'; return v;};
+  const registrationOpensAt=date('registrationOpensAt'),registrationClosesAt=date('registrationClosesAt');
+  const startsOn=text('startsOn',10),endsOn=text('endsOn',10);
+  for(const k of ['startsOn','endsOn']) if(o[k]!==undefined) { const v=String(o[k]); const parsed=new Date(`${v}T00:00:00Z`); if(typeof o[k]!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||Number.isNaN(parsed.getTime())||parsed.toISOString().slice(0,10)!==v) errors[k]='must be a real calendar date in YYYY-MM-DD format'; }
+  if(startsOn && endsOn && endsOn<startsOn) errors.endsOn='must not be before startsOn';
+  if(registrationOpensAt&&registrationClosesAt&&Date.parse(registrationClosesAt)<=Date.parse(registrationOpensAt)) errors.registrationClosesAt='must be after registrationOpensAt';
+  const category=text('category',80),countryCode=text('countryCode',2),venue=text('venue',160),season=text('season',40);
+  if(countryCode && !/^[A-Za-z]{2}$/.test(countryCode)) errors.countryCode='must be a two-letter country code';
+  const deliveryMode=text('deliveryMode',20) as TournamentDto['deliveryMode'] ?? 'online';
+  if(!['online','in_person','hybrid'].includes(deliveryMode)) errors.deliveryMode='must be online, in_person or hybrid';
+  finish(errors);
+  return {organisationId:organisationId!,name:name!.trim(),description,gameSlug:gameSlug!,gameVersion,competitionType:competitionType!,format:format!,visibility,minParticipants,maxParticipants,registrationOpensAt,registrationClosesAt,startsOn,endsOn,category,countryCode:countryCode?.toUpperCase(),venue,deliveryMode,season};
+}

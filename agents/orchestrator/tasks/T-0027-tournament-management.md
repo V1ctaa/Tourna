@@ -1,0 +1,19 @@
+# Task T-0027
+- Parent: Stage 3 — Tournament engine; authorised out-of-order work under the Stage 3 waiver in `docs/product/ROADMAP.json`.
+- Objective: Expose the existing tournament persistence model through a secure organiser API and initial web workflows for discovery, creation, publishing, registration and lifecycle management.
+- Assigned agent: Implementation agent (ChatGPT-assisted authoring).
+- Reviewer (must differ): Independent Verification Agent / human reviewer; not yet assigned.
+- Dependencies: Existing identity/session/RBAC, organisation membership, games seed, tournament schema (`0005_tournaments.sql`), API runtime and Next.js server-rendered web app.
+- Research sources (registry IDs): Existing project blueprint §6.2 and §7; existing RBAC matrix and database schema. No external rules claims introduced.
+- Expected outputs: Migration `0014_tournament_management.sql`; tournament service/controller; strict request validation; public and authenticated Next.js pages/actions; tests and status documentation.
+- Acceptance criteria:
+  - Organiser can create a tournament draft tied to an organisation and a catalogue game.
+  - Public tournament listing and visibility-aware detail endpoint.
+  - Organiser can publish, open/close registration, start, suspend/resume, complete or cancel within the defined lifecycle.
+  - Authenticated eligible participant can self-register; duplicate/full/closed/deadline cases are rejected.
+  - RBAC and audit events protect organiser actions; no tournament or participant hard deletes.
+  - Web navigation, discovery, creation and detail pages work with API-backed server rendering.
+- Test requirements: Catalogue/knowledge/roadmap validators; DTO validation tests; API integration tests; DB migration and lifecycle tests; web typecheck/build and end-to-end tests; GitHub CI.
+- Version: Stage 27 (incremental implementation package).
+- Status: IMPLEMENTING / author checks incomplete; NOT independently verified.
+- Evidence: Full source archive supplied as `Tourna-main.zip`; project architecture, blueprint §6.2, migration `0005_tournaments.sql`, RBAC matrix and current API/web patterns inspected. `npm run check` passed; 34 targeted unit/validator tests passed; modified TypeScript service/controller syntax checks and shell `bash -n` checks passed. Dependency installation timed out; full API TypeScript build, database migration/integration tests, Next.js typecheck/build and GitHub CI remain unrun.

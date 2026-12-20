@@ -1,0 +1,8 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+import { api, ApiFail } from '@/lib/api';
+import { Unavailable } from '@/components/ui';
+import {sessionToken} from '@/lib/session';
+export const metadata:Metadata={title:'Tournaments'};
+type Tournament={id:string;name:string;gameName:string;format:string;status:string;startsOn:string|null;organisationName:string;participantCount:number;visibility:string};
+export default async function TournamentsPage(){let data:{items:Tournament[]};let mine:{items:Tournament[]}|null=null;const token=await sessionToken();try{data=await api<{items:Tournament[]}>('/api/v1/tournaments');if(token){try{mine=await api<{items:Tournament[]}>('/api/v1/tournaments/mine',{token});}catch(e){if(!(e instanceof ApiFail&&e.status===401))throw e;}}}catch(e){if(e instanceof ApiFail&&e.status>=500)return <Unavailable/>;throw e;}return <><h1>Tournaments</h1><p>Discover public competitions or <Link href="/tournaments/new">create a tournament</Link> for an organisation you manage.</p>{mine?.items.length?<section><h2>Your organisation tournaments</h2><ul className="plain">{mine.items.map(t=><li className="card" key={t.id}><Link href={`/tournaments/${t.id}`}>{t.name}</Link> · {t.status.replaceAll('_',' ')} · {t.participantCount} participants</li>)}</ul></section>:null}{data.items.length?<ul className="plain">{data.items.map(t=><li className="card" key={t.id}><h2><Link href={`/tournaments/${t.id}`}>{t.name}</Link></h2><p>{t.gameName} · {t.format.replaceAll('_',' ')} · {t.status.replaceAll('_',' ')}</p><p>Organised by {t.organisationName} · {t.participantCount} participants{t.startsOn?` · Starts ${t.startsOn}`:''}</p></li>)}</ul>:<p>No public tournaments have been published yet.</p>}</>;}

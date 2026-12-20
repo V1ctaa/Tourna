@@ -51,8 +51,8 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <p><Link href="/organisations">{isOrganiser ? 'Manage organisations' : 'View or create organisations'}</Link></p>
       </section>
       <section className="card" aria-labelledby="soon-h">
-        <h2 id="soon-h">Coming next</h2>
-        <p>Tournaments, games and rules, live matches, teams, training and rankings are planned. They appear in the menu as unavailable until they are built.</p>
+        <h2 id="soon-h">Tournament platform</h2>
+        <p><Link href="/tournaments">Browse tournaments and create competitions</Link>.</p>
       </section>
     </>
   );

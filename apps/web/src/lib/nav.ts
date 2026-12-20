@@ -3,7 +3,7 @@
 export interface NavItem { key: string; label: string; href?: string; stage: number; auth?: boolean }
 export const NAV: NavItem[] = [
   { key: 'dashboard', label: 'Dashboard', href: '/dashboard', stage: 1, auth: true },
-  { key: 'tournaments', label: 'Tournaments', stage: 3 },
+  { key: 'tournaments', label: 'Tournaments', href: '/tournaments', stage: 3 },
   { key: 'games', label: 'Games', stage: 2 },
   { key: 'live', label: 'Live Matches', stage: 4 },
   { key: 'teams', label: 'Teams & Players', stage: 7 },

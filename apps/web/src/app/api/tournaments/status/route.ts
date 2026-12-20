@@ -1,0 +1,2 @@
+import type {NextRequest} from 'next/server';import {api} from '@/lib/api';import {authedForm} from '@/lib/actions';import {redirectTo} from '@/lib/http';
+export const POST=(req:NextRequest)=>authedForm(req,'/tournaments',async({token,f,ip})=>{const id=f.tournamentId??'';if(!/^[0-9a-f-]{36}$/i.test(id))return redirectTo(req,'/tournaments?e=validation_error');await api(`/api/v1/tournaments/${id}/status`,{method:'POST',token,body:{status:f.status??''},ip});return redirectTo(req,`/tournaments/${id}?m=status_updated`);});

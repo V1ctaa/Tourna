@@ -33,6 +33,20 @@ export const ERRORS: Record<string, string> = {
   role_already_granted: 'That user already has that role.',
   not_a_member: 'Add the user to the organisation first.',
   user_not_active: 'That account is not active.',
+  unknown_game: 'Choose a game that exists in the current catalogue.',
+  tournament_locked: 'Only draft tournaments can be edited.',
+  invalid_transition: 'That tournament status change is not allowed.',
+  registration_closed: 'Registration is closed or its deadline has passed.',
+  registration_not_open_yet: 'Registration has not opened yet.',
+  registration_window_expired: 'The configured registration window has expired.',
+  withdrawal_closed: 'Registration cannot be withdrawn after the tournament starts or ends.',
+  already_registered: 'You are already registered for this tournament.',
+  tournament_full: 'This tournament has reached its participant limit.',
+  organisation_immutable: 'A tournament cannot be moved to another organisation.',
+  registration_rejected: 'Registration could not be completed. Check that the competition is still open and has space.',
+  transition_rejected: 'The tournament could not change status. Check its participant minimum and current status.',
+  invalid_status: 'The requested tournament status is not supported.',
+  registration_not_found: 'No active registration was found for your account.',
   unknown: 'Something went wrong. Please try again.',
 };
 export const NOTICES: Record<string, string> = {
@@ -55,6 +69,10 @@ export const NOTICES: Record<string, string> = {
   member_removed: 'Member removed.',
   role_granted: 'Role granted.',
   role_revoked: 'Role removed.',
+  created: 'Tournament draft created.',
+  status_updated: 'Tournament status updated.',
+  tournament_registered: 'You are registered for this tournament.',
+  withdrawn: 'Your registration has been withdrawn.',
 };
 export const errorText = (code: unknown) => (typeof code === 'string' ? ERRORS[code] ?? ERRORS.unknown : undefined);
 export const noticeText = (code: unknown) => (typeof code === 'string' ? NOTICES[code] : undefined);
