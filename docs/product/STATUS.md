@@ -6,6 +6,11 @@
 
 Out-of-order work already done (Stages 2, 3, 4) is recorded as **waivers awaiting the owner's approval** in ROADMAP.json. Approve them by filling in `approvedBy` and `approvedOn`, or tell me to stop and I will.
 
+## Stage 23 (on top of stage 22)
+- **Football Law 12** read in full (SRC-039, The FA's copy of the IFAB text). The fouls-and-penalties and disqualification sections now list the real direct/indirect free kick offences, handball, the eight-second goalkeeper rule, cautions, sending-off offences, DOGSO and team-official sanctions, plus the 28 Apr 2026 optional offences.
+- Still not read: main text of Laws 13-17, Circular 34 body. Football 17/24 sections; overall 40/576. Everything is author-read, not independently reviewed.
+- Next, in order: independent review of Stage 2 content (needs a person other than me); I can keep filling sections meanwhile.
+
 ## Stage 22 (on top of stage 21)
 - **Football:** read IFAB's 'Law changes 2026/27' (updated July 2026, SRC-038) in full. Football profile sections now include the 10-second substitution rule, eight substitutes in senior friendlies, the 5-second throw-in/goal-kick countdown, the penalty double-touch rule, the fewer-than-seven-players forfeit and the two optional sending-off offences added 28 Apr 2026. Football ruleset claims updated.
 - **Correction:** the registry described Circular 33 as 'Laws 3 and 7 (covering mouths)'. Wrong: mouth-covering is Law 12; the Laws 3 and 7 change is the fewer-than-seven forfeit. Fixed.
