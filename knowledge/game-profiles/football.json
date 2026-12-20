@@ -42,11 +42,12 @@
       "key": "equipment",
       "title": "Equipment requirements",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "Players must wear a sleeved shirt, shorts, socks, shinguards (covered by the socks) and footwear (Law 4.2). The captain wears an armband. The ball must be spherical, 68-70 cm in circumference, 410-450 g at the start, pressure 0.6-1.1 atmosphere (Law 2.1). Dangerous items are banned. Political, religious or personal slogans are not allowed. Players may not use electronic communication equipment, except approved EPTS.",
+      "content": "Players must wear a sleeved shirt, shorts, socks, shinguards (covered by the socks) and footwear (Law 4.2). The captain wears an armband. The ball must be spherical, 68-70 cm in circumference, 410-450 g at the start, pressure 0.6-1.1 atmosphere (Law 2.1). Dangerous items are banned. Political, religious or personal slogans are not allowed. Players may not use electronic communication equipment, except approved EPTS. Accessories are allowed if they are not dangerous and are safely and securely covered; dangerous items must be removed, not taped (Law 4, 2026/27).",
       "sources": [
-        "SRC-023"
+        "SRC-023",
+        "SRC-038"
       ],
-      "note": "Laws 2 and 4 only. FIFA Quality Programme marks for balls apply to FIFA, confederation and some national competitions; their technical specs were not read. Author-read (SRC-023), not independently reviewed."
+      "note": "Author-read from SRC-023 (Laws 1-12) and SRC-038 (2026/27 changes incl. the 28 Apr 2026 additions), not independently reviewed. SRC-038 gives only changed text; Laws 13-17 main text not read."
     },
     {
       "n": 5,
@@ -64,11 +65,12 @@
       "key": "number_of_participants",
       "title": "Number of participants",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "Each team has at most eleven players, one of them the goalkeeper. A match cannot start or continue if either team has fewer than seven players (Law 3.1). The competition rules state how many substitutes may be named (three to fifteen).",
+      "content": "Each team has at most eleven players, one the goalkeeper. A match cannot start or continue if either team has fewer than seven players, not counting temporary dismissals or the one-minute periods off the field under the substitution and injury-treatment protocols. In principle a team responsible for the match not continuing because it has fewer than seven players forfeits, subject to competition regulations (Law 3.1, added 28 Apr 2026). Competition rules set how many substitutes may be named.",
       "sources": [
-        "SRC-023"
+        "SRC-023",
+        "SRC-038"
       ],
-      "note": "Law 3.1-3.2 only. Author-read from the IFAB 2026/27 booklet (SRC-023), not independently reviewed. IFAB Circular 33 (SRC-024) later changed Laws 3 and 7; those changes are not applied to this text yet."
+      "note": "Author-read from SRC-023 (Laws 1-12) and SRC-038 (2026/27 changes incl. the 28 Apr 2026 additions), not independently reviewed. SRC-038 gives only changed text; Laws 13-17 main text not read."
     },
     {
       "n": 7,
@@ -86,11 +88,12 @@
       "key": "duration",
       "title": "Game duration",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "Two equal halves of 45 minutes; shorter only if the referee and both teams agree before the match and competition rules allow (Law 7.1). Half-time interval at most 15 minutes, set by competition rules. The referee adds time lost to substitutions, injuries, time-wasting, discipline, VAR checks and goal celebrations, and the fourth official shows the minimum added time (Law 7.3). A penalty is completed even if time has run out (Law 7.4). An abandoned match is replayed unless competition rules say otherwise (Law 7.5).",
+      "content": "Two equal halves of 45 minutes; shorter only if the referee and both teams agree before the match and competition rules allow (Law 7.1). Half-time interval at most 15 minutes, set by competition rules. The referee adds time lost to substitutions, injuries, time-wasting, discipline, VAR checks and goal celebrations, and the fourth official shows the minimum added time (Law 7.3). A penalty is completed even if time has run out (Law 7.4). An abandoned match is replayed unless competition rules or organisers decide otherwise; in principle a team responsible for abandonment because it has fewer than seven players forfeits (Law 7.5, 28 Apr 2026).",
       "sources": [
-        "SRC-023"
+        "SRC-023",
+        "SRC-038"
       ],
-      "note": "Law 7 only. Author-read from the IFAB 2026/27 booklet (SRC-023), not independently reviewed. IFAB Circular 33 (SRC-024) later changed Laws 3 and 7; those changes are not applied to this text yet."
+      "note": "Author-read from SRC-023 (Laws 1-12) and SRC-038 (2026/27 changes incl. the 28 Apr 2026 additions), not independently reviewed. SRC-038 gives only changed text; Laws 13-17 main text not read."
     },
     {
       "n": 9,
@@ -130,55 +133,60 @@
       "key": "tie_break_procedures",
       "title": "Tie-break procedures",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "Only away goals, extra time (two equal periods, 15 minutes each at most) and penalties are permitted (Law 10.2). Penalties: coin tosses decide the goal and who kicks first. Each side takes five kicks alternately, stopping early if one side can no longer catch up. If level after five, kicks continue until one side leads after equal kicks. Every eligible player kicks once before anyone kicks twice. Sent-off players cannot take part. Cautions do not carry into the shoot-out. The two substitution and goalkeeper-replacement rules in Law 10.3 apply.",
+      "content": "Only away goals, extra time (two equal periods, 15 minutes each at most) and penalties are permitted (Law 10.2). Penalties: coin tosses decide the goal and who kicks first. Each side takes five kicks alternately, stopping early if one side can no longer catch up. If level after five, kicks continue until one side leads after equal kicks. Every eligible player kicks once before anyone kicks twice. Sent-off players cannot take part. Cautions do not carry into the shoot-out. The two substitution and goalkeeper-replacement rules in Law 10.3 apply. In 2026/27 text: if the kicker accidentally touches the ball twice, the kick is retaken if it went in and recorded as missed if not; if goalkeeper and kicker offend together, the kick is recorded as missed and the kicker is cautioned (Law 10.3).",
       "sources": [
-        "SRC-023"
+        "SRC-023",
+        "SRC-038"
       ],
-      "note": "Law 10.2-10.3 only. The booklet's 2026/27 change summary lists a confirmed rule on accidental double touches during penalties and removal of an automatic caution for the kicker in one case; the details were not checked line by line. Author-read (SRC-023), not independently reviewed."
+      "note": "Law 10.2-10.3 from SRC-023 plus SRC-038 changes. Author-read, not independently reviewed."
     },
     {
       "n": 13,
       "key": "fouls_penalties",
       "title": "Fouls and penalties",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "A direct free kick (or penalty kick inside the penalty area) is given for careless, reckless or excessive-force charging, jumping at, kicking, pushing, striking, tackling or tripping an opponent, for holding, impeding with contact, biting or spitting, and for handball offences (Law 12.1). Careless: no card. Reckless: yellow card. Excessive force: red card. An indirect free kick is given for dangerous play, impeding without contact, dissent or abusive language, and certain goalkeeper offences (Law 12.2). A goalkeeper who holds the ball for more than eight seconds concedes a corner (Law 12.3). Cautionable offences include delaying the restart, dissent, unsporting behaviour and persistent offences (Law 12.4).",
+      "content": "A direct free kick (or penalty kick inside the penalty area) is given for careless, reckless or excessive-force charging, jumping at, kicking, pushing, striking, tackling or tripping an opponent, for holding, impeding with contact, biting or spitting, and for handball offences (Law 12.1). Careless: no card. Reckless: yellow card. Excessive force: red card. An indirect free kick is given for dangerous play, impeding without contact, dissent or abusive language, and certain goalkeeper offences (Law 12.2). A goalkeeper who holds the ball for more than eight seconds concedes a corner (Law 12.3). Cautionable offences include delaying the restart, dissent, unsporting behaviour and persistent offences (Law 12.4). 2026/27 changes: if advantage is played after a denial of an obvious goal-scoring opportunity and the attackers score, there is no caution; a handball in an unsuccessful attempt to stop a goal still draws a caution unless advantage is played. Delay at a throw-in is penalised by a visual five-second countdown, after which the throw-in goes to the opponents; the same countdown at a goal kick gives the opponents a corner (Laws 15-17). At a penalty kick, an accidental double touch by the kicker means a retake if the ball goes in and an indirect free kick if not; if goalkeeper and kicker offend together the kicker is cautioned and the defending team gets an indirect free kick (Law 14).",
       "sources": [
-        "SRC-023"
+        "SRC-023",
+        "SRC-038"
       ],
-      "note": "Read: Law 12.1-12.4 up to the cautions list. Not read: the sending-off offences list, Law 13 (free kicks), Law 14 (penalty kick). Author-read (SRC-023), not independently reviewed."
+      "note": "Author-read from SRC-023 (Laws 1-12) and SRC-038 (2026/27 changes incl. the 28 Apr 2026 additions), not independently reviewed. SRC-038 gives only changed text; Laws 13-17 main text not read."
     },
     {
       "n": 14,
       "key": "substitutions",
       "title": "Substitutions, where applicable",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "Up to five substitutes in official competitions, as set by FIFA, the confederation or the national association; with five allowed, each team has at most three substitution opportunities plus half-time (Law 3.2). Substitutes must be named before the match. The replaced player leaves at the nearest boundary point within ten seconds of the board; the substitute enters at the halfway line during a stoppage with the referee's signal (Law 3.3). Return substitutes are only for youth, veterans, disability and grassroots football. Competitions may allow additional permanent concussion substitutes.",
+      "content": "Substitutes are limited by competition rules: up to five in official competitions set by FIFA, confederations or national associations, with at most three substitution opportunities plus half-time when five are allowed; in senior 'A' international friendlies up to eight (eleven if both teams agree and tell the referee beforehand), still with three opportunities (Law 3.2). Substitutes are named beforehand. The referee must be told before any substitution. The player leaving must be off the field within ten seconds of the substitution board (or the referee's signal), by the nearest boundary point unless the referee says otherwise. If late, the player must still leave, the substitute may not enter until the first stoppage after one minute has passed since the restart, play restarts, and the substitution cannot be cancelled (Law 3.3, 3.5, 2026/27). The 'only the captain' protocol becomes compulsory for all competitions from 1 July 2027. Return substitutes are only for youth, veterans, disability and grassroots football.",
       "sources": [
-        "SRC-023"
+        "SRC-023",
+        "SRC-038"
       ],
-      "note": "Law 3.2-3.3. Author-read from the IFAB 2026/27 booklet (SRC-023), not independently reviewed. IFAB Circular 33 (SRC-024) later changed Laws 3 and 7; those changes are not applied to this text yet."
+      "note": "Author-read from SRC-023 (Laws 1-12) and SRC-038 (2026/27 changes incl. the 28 Apr 2026 additions), not independently reviewed. SRC-038 gives only changed text; Laws 13-17 main text not read."
     },
     {
       "n": 15,
       "key": "disqualification_rules",
       "title": "Disqualification rules",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "A player sent off after the kick-off cannot be replaced (Law 3.6). A player sent off before the team list is submitted cannot be named in any role. A player sent off before kick-off may be replaced by a named substitute. Two cautions in one match mean a sending-off, except where the competition uses temporary dismissals under System A (a second caution gives a second temporary dismissal, then no further part).",
+      "content": "A player sent off after the kick-off cannot be replaced (Law 3.6). A player sent off before the team list is submitted cannot be named in any role. A player sent off before kick-off may be replaced by a named substitute. Two cautions in one match mean a sending-off, except where the competition uses temporary dismissals under System A (a second caution gives a second temporary dismissal, then no further part). Two competition options added on 28 Apr 2026: leaving the field in protest at a referee decision (including after a video review), or telling or encouraging other players to do so, is a sending-off offence for players and substitutes; encouraging a walk-off is also a team-official sending-off offence. Covering the mouth to hide abusive comments toward an opponent, in a provocative or inflammatory way, is a further optional sending-off offence.",
       "sources": [
-        "SRC-023"
+        "SRC-023",
+        "SRC-038"
       ],
-      "note": "Law 3.6 and the sin-bin guidelines. The list of sending-off offences (Law 12.5) was not read. Author-read (SRC-023), not independently reviewed."
+      "note": "Author-read from SRC-023 (Laws 1-12) and SRC-038 (2026/27 changes incl. the 28 Apr 2026 additions), not independently reviewed. SRC-038 gives only changed text; Law 12.5 list of sending-off offences otherwise not read; Laws 13-17 main text not read."
     },
     {
       "n": 16,
       "key": "referee_responsibilities",
       "title": "Referee responsibilities",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "One referee has full authority to enforce the Laws, acts as timekeeper, keeps the match record and files the report (Law 5). Decisions on facts, including whether a goal was scored and the result, are final. A VAR may assist only for a clear and obvious error or serious missed incident in goal/no goal, penalty/no penalty, red card and mistaken identity. Assistant referees, a fourth official, additional assistant referees and VAR officials may be appointed (Law 6).",
+      "content": "One referee has full authority to enforce the Laws, acts as timekeeper, keeps the match record and files the report (Law 5). Decisions on facts, including whether a goal was scored and the result, are final. A VAR may assist only for a clear and obvious error or serious missed incident in goal/no goal, penalty/no penalty, red card and mistaken identity. Assistant referees, a fourth official, additional assistant referees and VAR officials may be appointed (Law 6). 2026/27: advantage may also be played when a restart is wrongly taken. Players treated or assessed on the field, or who stop play through injury, must leave and stay off for one minute after the restart, with exceptions (e.g. goalkeepers, injuries from a carded offence). VAR may also review a clearly wrong red from a second yellow, mistaken identity for a yellow or red card, and (competition option) a clearly wrongly awarded corner. Competitions may allow body cameras and technology for ball in/out and offside.",
       "sources": [
-        "SRC-023"
+        "SRC-023",
+        "SRC-038"
       ],
-      "note": "Laws 5 and 6. Author-read (SRC-023), not independently reviewed."
+      "note": "Author-read from SRC-023 (Laws 1-12) and SRC-038 (2026/27 changes incl. the 28 Apr 2026 additions), not independently reviewed. SRC-038 gives only changed text; Laws 13-17 main text not read."
     },
     {
       "n": 17,
@@ -250,10 +258,11 @@
       "key": "last_verification_date",
       "title": "Last verification date",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "2026-12-20 (football sections 3-16 author-read from IFAB 2026/27 booklet Laws 1-12 only; not independently reviewed; Laws 13-17 and circular changes to Laws 3 and 7 not yet applied).",
+      "content": "2026-12-20 (football sections 3-16 author-read from IFAB booklet Laws 1-12 and the July 2026 Law changes document; not independently reviewed; Laws 13-17 main text not read).",
       "sources": [
         "SRC-022",
-        "SRC-023"
+        "SRC-023",
+        "SRC-038"
       ]
     }
   ]

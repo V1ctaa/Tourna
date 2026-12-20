@@ -6,6 +6,12 @@
 
 Out-of-order work already done (Stages 2, 3, 4) is recorded as **waivers awaiting the owner's approval** in ROADMAP.json. Approve them by filling in `approvedBy` and `approvedOn`, or tell me to stop and I will.
 
+## Stage 22 (on top of stage 21)
+- **Football:** read IFAB's 'Law changes 2026/27' (updated July 2026, SRC-038) in full. Football profile sections now include the 10-second substitution rule, eight substitutes in senior friendlies, the 5-second throw-in/goal-kick countdown, the penalty double-touch rule, the fewer-than-seven-players forfeit and the two optional sending-off offences added 28 Apr 2026. Football ruleset claims updated.
+- **Correction:** the registry described Circular 33 as 'Laws 3 and 7 (covering mouths)'. Wrong: mouth-covering is Law 12; the Laws 3 and 7 change is the fewer-than-seven forfeit. Fixed.
+- Still not read: the main text of Laws 13-17 (free kicks, penalty kick, throw-in, goal kick, corner kick), the sending-off list in Law 12.5, Circular 34's body. Profiles stay 40/576.
+- Next, in order: independent review of Stage 2 content (needs a person other than the author), then fill the remaining football/chess sections.
+
 ## Stage 21 (on top of stage 20)
 - **DLS:** App Store listing (SRC-031, retrieved 2026-12-18) shows Dream League Soccer 2027, version 27.000 released 2026-12-01 (latest 27.030). This resolves the earlier conflict over whether DLS 27 shipped (iOS only; Android not checked). DLS profile now 7/24 sections; ruleset dls-27-config is VERIFIED WITH LIMITATIONS. Still no official tournament rules or result API found, so DLS stays manual-with-evidence.
 - Overall profiles: 40/576 sections (6.9%).

@@ -16,6 +16,10 @@
     {
       "date": "2026-12-13",
       "change": "Initial record from IFAB circulars 32-34 and booklet cover; law text not ingested"
+    },
+    {
+      "date": "2026-12-20",
+      "change": "Read the July 2026 Law changes document; corrected the description of Circular 33; replaced the not-ingested claim with a limited one."
     }
   ],
   "claims": [
@@ -35,12 +39,13 @@
       ]
     },
     {
-      "statement": "Additional changes to Laws 3 and 7 (players covering their mouths) were approved 28 April 2026 and apply to competitions starting on or after 1 July 2026; they are not in the printed booklet.",
-      "classification": "VERIFIED",
+      "statement": "Additional changes approved 28 April 2026 apply to competitions starting on or after 1 July 2026 and are not in the printed booklet: a team responsible for a match not continuing with fewer than seven players forfeits in principle (Laws 3, 7), and, as competition options, leaving the field in protest or encouraging it, and covering the mouth to hide abuse, are sending-off offences (Law 12).",
+      "classification": "VERIFIED WITH LIMITATIONS",
       "sources": [
-        "SRC-024"
+        "SRC-024",
+        "SRC-038"
       ],
-      "note": "Platform rules library must not rely on the booklet alone."
+      "note": "Platform rules library must not rely on the booklet alone. Earlier record described these as 'Laws 3 and 7 (covering mouths)'; corrected."
     },
     {
       "statement": "A further circular (27 July 2026) clarifies the 2026/27 Laws and reports trials on tactical goalkeeper injuries and the VAR protocol.",
@@ -59,10 +64,12 @@
       "note": "The permitted-modification list must be retrieved before organiser-level rule editing is built."
     },
     {
-      "statement": "Specific rule content (substitution procedure, time-limited substitutions, countdown protocols, tie-break procedures) has NOT been ingested.",
-      "classification": "UNVERIFIED",
-      "sources": [],
-      "note": "Do not present any specific football rule as official until ingested."
+      "statement": "The 2026/27 changes document (updated July 2026) was read in full: 10-second substitution exit with a one-minute wait for the substitute if late; eight substitutes in senior 'A' friendlies; 5-second countdown protocol for throw-ins and goal kicks; penalty double-touch and simultaneous-offence rules; VAR additions; one-minute off-field after injury treatment.",
+      "classification": "VERIFIED WITH LIMITATIONS",
+      "sources": [
+        "SRC-038"
+      ],
+      "note": "Amended text only. Full Laws 13-17 text and the notes-and-modifications protocols are not ingested; Circular 34 body not read. Author-read, not independently reviewed."
     }
   ]
 }
