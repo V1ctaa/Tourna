@@ -13,9 +13,14 @@
       "n": 1,
       "key": "introduction",
       "title": "Game introduction",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "Association football: two teams of up to eleven players try to score in the opponents' goal; the team with more goals wins. The rules ('Laws of the Game') are kept by The IFAB (Zurich) and republished each year, with the 2026/27 edition effective from 1 July 2026. Competitions and national associations apply them with limited local options.",
+      "sources": [
+        "SRC-022",
+        "SRC-023",
+        "SRC-026"
+      ],
+      "note": "Author-read, not independently reviewed. Governance wording from the booklet cover and IFAB circulars; history of the game not researched."
     },
     {
       "n": 2,
@@ -202,9 +207,15 @@
       "n": 17,
       "key": "tournament_regulations",
       "title": "Tournament-specific regulations",
-      "status": "UNVERIFIED",
-      "content": null,
-      "sources": []
+      "status": "VERIFIED WITH LIMITATIONS",
+      "content": "The Laws leave several tournament matters to competition rules: how many substitutes may be named (three to fifteen), the half-time interval (up to 15 minutes), whether a drawn match or two-leg tie is decided by away goals, extra time or penalties, whether an abandoned match is replayed, and options such as temporary dismissals, return substitutes and the optional 2026/27 sending-off offences for walking off or covering the mouth. National FAs, confederations and FIFA may modify certain organisational Laws; the Laws are otherwise not to be changed without IFAB permission. A platform organiser must therefore record these choices per tournament and label them organiser-specific, not official.",
+      "sources": [
+        "SRC-023",
+        "SRC-024",
+        "SRC-026",
+        "SRC-038"
+      ],
+      "note": "Author-read, not independently reviewed. The exact list of modifications the IFAB permits (SRC-026) has not been retrieved, so organiser-level rule editing must not be built from this text. The last sentence is the author's design note."
     },
     {
       "n": 18,
@@ -268,7 +279,7 @@
       "key": "last_verification_date",
       "title": "Last verification date",
       "status": "VERIFIED WITH LIMITATIONS",
-      "content": "2026-12-20 (football sections 3-16 author-read: Laws 10 and 12-17 in full, Laws 1-9 and 11 from the IFAB booklet extract and the July 2026 Law changes; not independently reviewed; the notes-and-modifications protocols and Circular 34 body not read).",
+      "content": "2026-12-20 (football sections 1-16 author-read; not independently reviewed; sections 18-21 not researched; protocols in notes-and-modifications and Circular 34 body not read).",
       "sources": [
         "SRC-022",
         "SRC-023",
